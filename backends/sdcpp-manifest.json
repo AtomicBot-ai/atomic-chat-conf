@@ -1,75 +1,75 @@
 {
   "$schema": "./sdcpp-schema.json",
-  "updated_at": "2026-11-16T11:16:22Z",
+  "updated_at": "2026-12-02T13:23:49Z",
   "upstream_repo": "AtomicBot-ai/stable-diffusion.cpp",
-  "tag_name": "master-1106-532d2c1-a0572d3d",
+  "tag_name": "master-1163-0915ceb-a9043053",
   "download_base": "https://github.com/AtomicBot-ai/atomic-chat-conf/releases/download",
   "assets": [
     {
       "backend": "linux-cpu-arm64",
-      "name": "sd-master-532d2c1-bin-Linux-Ubuntu-24.04-aarch64.zip",
-      "sha256": "104e8760bbb6af2bed20880b6391bf3e7c1aecd6cc2a24b5bf1a787a549c2970",
-      "size": 22840557
+      "name": "sd-master-0915ceb-bin-Linux-Ubuntu-24.04-aarch64.zip",
+      "sha256": "4dc8a242784fa4e51054779378ebc6ce266c092c06241ae541ff2fa92501c318",
+      "size": 25112885
     },
     {
       "backend": "linux-cpu-x64",
-      "name": "sd-master-532d2c1-bin-Linux-Ubuntu-24.04-x86_64.zip",
-      "sha256": "1b2ee8ee13742b5256bb06cd90f12f6a654823b3a269d2dd04140a7cc6b99602",
-      "size": 26825474
+      "name": "sd-master-0915ceb-bin-Linux-Ubuntu-24.04-x86_64.zip",
+      "sha256": "1a1aaa78f5145116f8905e3c72d75ab21f3cb4940ca4170f49a8cb29d7efd28e",
+      "size": 29376450
     },
     {
       "backend": "linux-cuda12-x64",
-      "name": "sd-master-532d2c1-bin-Linux-Ubuntu-24.04-x86_64-cuda12.zip",
-      "sha256": "57be8d81ba922f46fc65293dc991273d7646f0aaa870a506e55461943dbacd49",
-      "size": 745555494
+      "name": "sd-master-0915ceb-bin-Linux-Ubuntu-24.04-x86_64-cuda12.zip",
+      "sha256": "cdbda64b295f7f7ad83aaf7ef1edb71bad4f9e39d6c09ed8f13ce70b93848d53",
+      "size": 750882406
     },
     {
       "backend": "linux-cuda13-arm64",
-      "name": "sd-master-532d2c1-bin-Linux-Ubuntu-24.04-aarch64-cuda13.zip",
-      "sha256": "bc6fdaf7ac9d914e290129051db7d0cd8573c1cd4ba9e939cd5eac95d9b0e9c3",
-      "size": 615344575
+      "name": "sd-master-0915ceb-bin-Linux-Ubuntu-24.04-aarch64-cuda13.zip",
+      "sha256": "879335bad956417297d4fd768d3d41c861828ed8289ee0ae0256e4911911994b",
+      "size": 618494068
     },
     {
       "backend": "linux-vulkan-x64",
-      "name": "sd-master-532d2c1-bin-Linux-Ubuntu-24.04-x86_64-vulkan.zip",
-      "sha256": "e067cd1688f75f432be2553a10d7a9762faeca3fbd8e3523a965dcd82d2725bc",
-      "size": 37210937
+      "name": "sd-master-0915ceb-bin-Linux-Ubuntu-24.04-x86_64-vulkan.zip",
+      "sha256": "eae7f304b4c1199deb2ffea7d489b48f12e1c170f8fbdb4eaee887a21681f961",
+      "size": 39789896
     },
     {
       "backend": "macos-arm64",
-      "name": "sd-master-532d2c1-bin-Darwin-macOS-26.7.2-arm64.zip",
-      "sha256": "f21563cd01ef0e2e99766211d981a4d5ec356603dde8224b3e14dd544b03a653",
-      "size": 38494929
+      "name": "sd-master-0915ceb-bin-Darwin-macOS-26.7.2-arm64.zip",
+      "sha256": "f08883d8adce85829545896fd767f84318228faab2f04e9936b7d5d103865ed9",
+      "size": 43594648
     },
     {
       "backend": "win-cpu-arm64",
-      "name": "sd-master-532d2c1-bin-win-cpu-arm64.zip",
-      "sha256": "59f8e077dcb2f35166047c031848f35a690c714da921c0cc5cdc3eae0876f350",
-      "size": 17291635
+      "name": "sd-master-0915ceb-bin-win-cpu-arm64.zip",
+      "sha256": "fba440c799b3a2670849673dce3a35e7b65686f4abf2cb7c30315db28f00dd54",
+      "size": 20618881
     },
     {
       "backend": "win-cpu-x64",
-      "name": "sd-master-532d2c1-bin-win-cpu-x64.zip",
-      "sha256": "0c7ae34b00d952cbc83e8ec7cd697fc9f502b8d1de9319b7cd8a12819976cbe0",
-      "size": 18887924
+      "name": "sd-master-0915ceb-bin-win-cpu-x64.zip",
+      "sha256": "a4cab5a966fda45cd0fe544e6c2f4725f5f04b4c47262b2fc77e61caea8e138c",
+      "size": 19713871
     },
     {
       "backend": "win-cuda12-x64",
-      "name": "sd-master-532d2c1-bin-win-cuda12-x64.zip",
-      "sha256": "bf0c799fcf1404bed581456cb3fa085c3f09ced16474478de25a898d22b0bd23",
-      "size": 412904510
+      "name": "sd-master-0915ceb-bin-win-cuda12-x64.zip",
+      "sha256": "ba2c313a7b562dd13b97e38a6ab3813375a20fb1733665008d075cbc30ccba6c",
+      "size": 428774044
     },
     {
       "backend": "win-cuda13-arm64",
-      "name": "sd-master-532d2c1-bin-win-cuda13-arm64.zip",
-      "sha256": "1b5c3351f323696128a08ce9b9d212ce4437f7437ea59befa30817fe46d917b5",
-      "size": 217571743
+      "name": "sd-master-0915ceb-bin-win-cuda13-arm64.zip",
+      "sha256": "3ddcdb96f716a6285344b01669b4fc55dbf945de32b5dd1d4ca67c55d6d16668",
+      "size": 220896007
     },
     {
       "backend": "win-cuda13-x64",
-      "name": "sd-master-532d2c1-bin-win-cuda13-x64.zip",
-      "sha256": "faee8764b956b90eaa93d554e691eda1b5b375e7b68c73d535c47b93d701f258",
-      "size": 553939369
+      "name": "sd-master-0915ceb-bin-win-cuda13-x64.zip",
+      "sha256": "c6e133bf03b47196aa935ffa08796675f0b5f0bad5693bc4311a7524228e6b5d",
+      "size": 557192404
     },
     {
       "backend": "win-cudart-cu12",
@@ -80,9 +80,9 @@
     },
     {
       "backend": "win-vulkan-x64",
-      "name": "sd-master-532d2c1-bin-win-vulkan-x64.zip",
-      "sha256": "77795f137c91e7aea12bbd1faaaf74da0dcb49cb29b8c2c76eedc96b0127333f",
-      "size": 30849951
+      "name": "sd-master-0915ceb-bin-win-vulkan-x64.zip",
+      "sha256": "c48df2e27457791f1cbcf4c133d4e7e1b9fb68cad45661853143b337c8e2647e",
+      "size": 31746214
     }
   ]
 }
