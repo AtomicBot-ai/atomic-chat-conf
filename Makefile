@@ -173,6 +173,8 @@ validate:
 	python3 -m unittest discover -s .github/scripts/strata -p test_package.py
 	python3 -m unittest discover -s .github/scripts/strata -p test_atomic_owner_patch.py
 	python3 -m unittest discover -s .github/scripts/strata -p test_atomic_owner_runtime.py
+	npx --yes ajv-cli@5 validate -s backends/atomic-engine-schema.json -d backends/atomic-engine-manifest.json --strict=false
+	node --test .github/scripts/atomic-engine-manifest.test.mjs
 	npx --yes ajv-cli@5 validate -s backends/strata-schema.json -d backends/strata-manifest.json --strict=false
 	npx --yes ajv-cli@5 validate -s backends/strata-candidate-schema.json -d backends/strata-manifest.candidate.json --strict=false
 	node --test .github/scripts/fastflowlm-upstream.test.mjs
