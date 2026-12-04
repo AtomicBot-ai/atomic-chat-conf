@@ -1,0 +1,207 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Atomic Engine qualified releases",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "releases"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "releases": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/release"
+      }
+    }
+  },
+  "definitions": {
+    "file": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "size",
+        "sha256"
+      ],
+      "properties": {
+        "size": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "archive": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "size",
+        "sha256"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^[\\w-][\\w.-]*$"
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "quant": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "model_repo",
+        "model_id",
+        "weights",
+        "context_length",
+        "tools",
+        "reasoning",
+        "mtp"
+      ],
+      "properties": {
+        "model_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-][\\w.-]*/[a-zA-Z0-9_-][\\w.-]*$"
+        },
+        "weights": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/file"
+          },
+          "minItems": 1
+        },
+        "context_length": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "resident_weight_bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "tools": {
+          "type": "boolean"
+        },
+        "reasoning": {
+          "type": "boolean"
+        },
+        "mtp": {
+          "type": "boolean"
+        },
+        "model_repo": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-][\\w.-]*/[a-zA-Z0-9_-][\\w.-]*$"
+        }
+      }
+    },
+    "variant": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "target",
+        "engine",
+        "executable",
+        "gpu_architectures",
+        "quants",
+        "args",
+        "mtp_args"
+      ],
+      "properties": {
+        "target": {
+          "enum": [
+            "macos-arm64-metal",
+            "windows-x86_64-cuda12",
+            "windows-x86_64-cuda13",
+            "linux-x86_64-cuda12",
+            "linux-x86_64-cuda13"
+          ]
+        },
+        "engine": {
+          "$ref": "#/definitions/archive"
+        },
+        "executable": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-][\\w.-]*(?:/[A-Za-z0-9_-][\\w.-]*)*$"
+        },
+        "minimum_driver": {
+          "type": "string",
+          "pattern": "^\\d+(?:\\.\\d+)*$"
+        },
+        "gpu_architectures": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^(apple-gpu|sm_[0-9]+)$"
+          },
+          "minItems": 1
+        },
+        "quants": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/quant"
+          },
+          "minItems": 1
+        },
+        "args": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^(?:[^{}\\u0000]+|\\{weights\\}|\\{context\\})$"
+          }
+        },
+        "mtp_args": {
+          "$ref": "#/definitions/variant/properties/args"
+        },
+        "mtp_off_args": {
+          "$ref": "#/definitions/variant/properties/args"
+        }
+      }
+    },
+    "release": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tag",
+        "adapter_version",
+        "variants",
+        "minimum_core_version"
+      ],
+      "properties": {
+        "tag": {
+          "type": "string",
+          "pattern": "^atomic-v\\d+\\.\\d+\\.\\d+-r[1-9]\\d*$"
+        },
+        "adapter_version": {
+          "const": 2
+        },
+        "variants": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/variant"
+          },
+          "minItems": 1
+        },
+        "minimum_core_version": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+\\.\\d+$"
+        }
+      }
+    }
+  }
+}

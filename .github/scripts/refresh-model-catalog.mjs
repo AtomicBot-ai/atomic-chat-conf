@@ -32,6 +32,7 @@ async function visit(value, active = false) {
   if (active && typeof name === 'string' && ('bytes' in value || 'size' in value || 'sha256' in value)) {
     const file = metadata.siblings?.find(f => f.rfilename === name)
     if (!file) throw new Error(`Missing ${name} at ${revision}`)
+    if (value.lazy_tensor_bytes !== undefined && value.sha256 !== file.lfs?.sha256) delete value.lazy_tensor_bytes
     if ('bytes' in value) value.bytes = file.lfs?.size ?? file.size
     if ('size' in value) value.size = file.lfs?.size ?? file.size
     if ('sha256' in value || file.lfs?.sha256) {

@@ -1,0 +1,386 @@
+{
+  "$schema": "./atomic-engine-schema.json",
+  "schema_version": 1,
+  "releases": [
+    {
+      "tag": "atomic-v0.1.66-r2",
+      "minimum_core_version": "0.24.16",
+      "adapter_version": 2,
+      "variants": [
+        {
+          "target": "macos-arm64-metal",
+          "engine": {
+            "name": "atomic-engine-0.1.66-macos-arm64-metal.tar.gz",
+            "size": 4161310,
+            "sha256": "772c9fec9a1be9246185db21e56c1148d326afcc52532ab7ad71a74fc9b31a86"
+          },
+          "executable": "strata-poly",
+          "gpu_architectures": [
+            "apple-gpu"
+          ],
+          "quants": [
+            {
+              "model_repo": "AtomicChat/Qwen4-35B-A3B-GGUF",
+              "model_id": "AtomicChat/Qwen4-35B-A3B-AD-IQ2_XS",
+              "weights": [
+                {
+                  "size": 24229947680,
+                  "sha256": "25aeccd8ed49780348d9f926efc6c87090d09f29e73f61d256cbf6a2be580f52"
+                }
+              ],
+              "context_length": 131072,
+              "tools": true,
+              "reasoning": true,
+              "mtp": true,
+              "resident_weight_bytes": 12709689632
+            },
+            {
+              "model_repo": "AtomicChat/Qwen4-35B-A3B-GGUF",
+              "model_id": "AtomicChat/Qwen4-35B-A3B-AD-IQ3_S",
+              "weights": [
+                {
+                  "size": 31088349472,
+                  "sha256": "662ef4b8404f8c6246d0bc491f6810bfdc85e517ffa1f7da06a454a3cbed93fc"
+                }
+              ],
+              "context_length": 131072,
+              "tools": true,
+              "reasoning": true,
+              "mtp": true,
+              "resident_weight_bytes": 19568091424
+            },
+            {
+              "model_repo": "AtomicChat/Qwen4-35B-A3B-GGUF",
+              "model_id": "AtomicChat/Qwen4-35B-A3B-AD-Q4_K_M-Compact",
+              "weights": [
+                {
+                  "size": 36016656672,
+                  "sha256": "26caec88e4c5435f0ba5c9faac93670b16fd5e7428f4372f8c597a1f4551a2e1"
+                }
+              ],
+              "context_length": 131072,
+              "tools": true,
+              "reasoning": true,
+              "mtp": true,
+              "resident_weight_bytes": 24496398624
+            }
+          ],
+          "args": [
+            "--model",
+            "{weights}",
+            "--max-context",
+            "{context}",
+            "--qwen4-metal-fast"
+          ],
+          "mtp_args": [
+            "--qwen4-mtp",
+            "--window",
+            "2",
+            "--lookup",
+            "0"
+          ],
+          "mtp_off_args": [
+            "--no-draft"
+          ]
+        },
+        {
+          "target": "windows-x86_64-cuda13",
+          "engine": {
+            "name": "atomic-engine-0.1.66-windows-x86_64-cuda13.zip",
+            "size": 600620964,
+            "sha256": "5abacdcb060de13ff176bdc84783f52580560167ec72699af949749dfe1597d9"
+          },
+          "executable": "strata-poly.exe",
+          "gpu_architectures": [
+            "sm_120"
+          ],
+          "quants": [
+            {
+              "model_repo": "AtomicChat/Qwen4-35B-A3B-GGUF",
+              "model_id": "AtomicChat/Qwen4-35B-A3B-AD-IQ2_XS",
+              "weights": [
+                {
+                  "size": 24229947680,
+                  "sha256": "25aeccd8ed49780348d9f926efc6c87090d09f29e73f61d256cbf6a2be580f52"
+                }
+              ],
+              "context_length": 131072,
+              "tools": true,
+              "reasoning": true,
+              "mtp": true,
+              "resident_weight_bytes": 12709689632
+            },
+            {
+              "model_repo": "AtomicChat/Qwen4-35B-A3B-GGUF",
+              "model_id": "AtomicChat/Qwen4-35B-A3B-AD-IQ3_S",
+              "weights": [
+                {
+                  "size": 31088349472,
+                  "sha256": "662ef4b8404f8c6246d0bc491f6810bfdc85e517ffa1f7da06a454a3cbed93fc"
+                }
+              ],
+              "context_length": 131072,
+              "tools": true,
+              "reasoning": true,
+              "mtp": true,
+              "resident_weight_bytes": 19568091424
+            },
+            {
+              "model_repo": "AtomicChat/Qwen4-35B-A3B-GGUF",
+              "model_id": "AtomicChat/Qwen4-35B-A3B-AD-Q4_K_M-Compact",
+              "weights": [
+                {
+                  "size": 36016656672,
+                  "sha256": "26caec88e4c5435f0ba5c9faac93670b16fd5e7428f4372f8c597a1f4551a2e1"
+                }
+              ],
+              "context_length": 131072,
+              "tools": true,
+              "reasoning": true,
+              "mtp": true,
+              "resident_weight_bytes": 24496398624
+            }
+          ],
+          "args": [
+            "--model",
+            "{weights}",
+            "--max-context",
+            "{context}"
+          ],
+          "mtp_args": [],
+          "minimum_driver": "580.65",
+          "mtp_off_args": [
+            "--no-draft"
+          ]
+        },
+        {
+          "target": "linux-x86_64-cuda13",
+          "engine": {
+            "name": "atomic-engine-0.1.66-linux-x86_64-cuda13.tar.gz",
+            "size": 619831764,
+            "sha256": "6a339c398a09332236ad0f78819c1d4d267306173ebfbc0fddac795aab629aca"
+          },
+          "executable": "strata-poly",
+          "gpu_architectures": [
+            "sm_120"
+          ],
+          "quants": [
+            {
+              "model_repo": "AtomicChat/Qwen4-35B-A3B-GGUF",
+              "model_id": "AtomicChat/Qwen4-35B-A3B-AD-IQ2_XS",
+              "weights": [
+                {
+                  "size": 24229947680,
+                  "sha256": "25aeccd8ed49780348d9f926efc6c87090d09f29e73f61d256cbf6a2be580f52"
+                }
+              ],
+              "context_length": 131072,
+              "tools": true,
+              "reasoning": true,
+              "mtp": true,
+              "resident_weight_bytes": 12709689632
+            },
+            {
+              "model_repo": "AtomicChat/Qwen4-35B-A3B-GGUF",
+              "model_id": "AtomicChat/Qwen4-35B-A3B-AD-IQ3_S",
+              "weights": [
+                {
+                  "size": 31088349472,
+                  "sha256": "662ef4b8404f8c6246d0bc491f6810bfdc85e517ffa1f7da06a454a3cbed93fc"
+                }
+              ],
+              "context_length": 131072,
+              "tools": true,
+              "reasoning": true,
+              "mtp": true,
+              "resident_weight_bytes": 19568091424
+            },
+            {
+              "model_repo": "AtomicChat/Qwen4-35B-A3B-GGUF",
+              "model_id": "AtomicChat/Qwen4-35B-A3B-AD-Q4_K_M-Compact",
+              "weights": [
+                {
+                  "size": 36016656672,
+                  "sha256": "26caec88e4c5435f0ba5c9faac93670b16fd5e7428f4372f8c597a1f4551a2e1"
+                }
+              ],
+              "context_length": 131072,
+              "tools": true,
+              "reasoning": true,
+              "mtp": true,
+              "resident_weight_bytes": 24496398624
+            }
+          ],
+          "args": [
+            "--model",
+            "{weights}",
+            "--max-context",
+            "{context}"
+          ],
+          "mtp_args": [],
+          "minimum_driver": "580.65",
+          "mtp_off_args": [
+            "--no-draft"
+          ]
+        }
+      ]
+    },
+    {
+      "tag": "atomic-v0.1.66-r1",
+      "adapter_version": 2,
+      "minimum_core_version": "0.24.16",
+      "variants": [
+        {
+          "target": "macos-arm64-metal",
+          "engine": {
+            "name": "atomic-engine-0.1.66-macos-arm64-metal.tar.gz",
+            "size": 4150831,
+            "sha256": "495057a23e6e320654ea9b30cc36c96588f25681d6055faadc6fa50b737d657c"
+          },
+          "executable": "strata-poly",
+          "gpu_architectures": [
+            "apple-gpu"
+          ],
+          "quants": [
+            {
+              "model_repo": "AtomicChat/Qwen4-35B-A3B-GGUF",
+              "model_id": "AtomicChat/Qwen4-35B-A3B-AD-IQ2_XS",
+              "weights": [
+                {
+                  "size": 24229947680,
+                  "sha256": "25aeccd8ed49780348d9f926efc6c87090d09f29e73f61d256cbf6a2be580f52"
+                }
+              ],
+              "context_length": 4096,
+              "tools": true,
+              "reasoning": true,
+              "mtp": true
+            }
+          ],
+          "args": [
+            "--model",
+            "{weights}",
+            "--max-context",
+            "{context}",
+            "--qwen4-metal-fast",
+            "--kv",
+            "fp16",
+            "--prompt-batch",
+            "64",
+            "--ple-io",
+            "mmap",
+            "--lookup",
+            "0",
+            "--window",
+            "1"
+          ],
+          "mtp_args": [
+            "--qwen4-mtp",
+            "--window",
+            "2"
+          ]
+        },
+        {
+          "target": "windows-x86_64-cuda13",
+          "engine": {
+            "name": "atomic-engine-0.1.66-windows-x86_64-cuda13.zip",
+            "size": 600580100,
+            "sha256": "b5bdff32042799a29b8885d2b846f144bc7a3459bf1cced6419d3c78f8268e98"
+          },
+          "executable": "strata-poly.exe",
+          "gpu_architectures": [
+            "sm_120"
+          ],
+          "quants": [
+            {
+              "model_repo": "AtomicChat/Qwen4-35B-A3B-GGUF",
+              "model_id": "AtomicChat/Qwen4-35B-A3B-AD-IQ2_XS",
+              "weights": [
+                {
+                  "size": 24229947680,
+                  "sha256": "25aeccd8ed49780348d9f926efc6c87090d09f29e73f61d256cbf6a2be580f52"
+                }
+              ],
+              "context_length": 4096,
+              "tools": true,
+              "reasoning": true,
+              "mtp": true
+            }
+          ],
+          "args": [
+            "--model",
+            "{weights}",
+            "--max-context",
+            "{context}",
+            "--kv",
+            "fp16",
+            "--prompt-batch",
+            "64",
+            "--ple-io",
+            "mmap",
+            "--lookup",
+            "0",
+            "--window",
+            "1"
+          ],
+          "mtp_args": [
+            "--qwen4-mtp",
+            "--window",
+            "2"
+          ],
+          "minimum_driver": "580.65"
+        },
+        {
+          "target": "linux-x86_64-cuda13",
+          "engine": {
+            "name": "atomic-engine-0.1.66-linux-x86_64-cuda13.tar.gz",
+            "size": 619811665,
+            "sha256": "19407cacde5a236a0efe239135c03a99e035a6e968d9fa02a8645d1d135c4e83"
+          },
+          "executable": "strata-poly",
+          "gpu_architectures": [
+            "sm_120"
+          ],
+          "quants": [
+            {
+              "model_repo": "AtomicChat/Qwen4-35B-A3B-GGUF",
+              "model_id": "AtomicChat/Qwen4-35B-A3B-AD-IQ2_XS",
+              "weights": [
+                {
+                  "size": 24229947680,
+                  "sha256": "25aeccd8ed49780348d9f926efc6c87090d09f29e73f61d256cbf6a2be580f52"
+                }
+              ],
+              "context_length": 4096,
+              "tools": true,
+              "reasoning": true,
+              "mtp": true
+            }
+          ],
+          "args": [
+            "--model",
+            "{weights}",
+            "--max-context",
+            "{context}",
+            "--kv",
+            "fp16",
+            "--prompt-batch",
+            "64",
+            "--ple-io",
+            "mmap",
+            "--lookup",
+            "0",
+            "--window",
+            "1"
+          ],
+          "mtp_args": [
+            "--qwen4-mtp",
+            "--window",
+            "2"
+          ],
+          "minimum_driver": "580.65"
+        }
+      ]
+    }
+  ]
+}

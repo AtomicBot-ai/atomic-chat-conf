@@ -1,8 +1,33 @@
 {
   "$schema": "./schema.staff-picks.json",
   "schema_version": 1,
-  "updated_at": "2026-08-19T18:55:00Z",
+  "updated_at": "2026-12-04T13:06:08Z",
   "picks": [
+    {
+      "model_name": "AtomicChat/Qwen4-35B-A3B-GGUF",
+      "title": "Qwen4 35B A3B",
+      "summary": "Multimodal Qwen4 mixture-of-experts model with an embedded multi-token prediction layer.",
+      "description_key": "hub:recVisionKnowledge",
+      "icon": "qwen",
+      "format": "gguf",
+      "categories": [
+        "general",
+        "vision"
+      ],
+      "order": -2
+    },
+    {
+      "model_name": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+      "title": "Qwen4 35B A3B Uncensored",
+      "summary": "Experimental Qwen4 35B A3B with edited weights.",
+      "icon": "qwen",
+      "format": "gguf",
+      "categories": [
+        "general",
+        "vision"
+      ],
+      "order": -1
+    },
     {
       "model_name": "AtomicChat/Qwen3.8-27B-GGUF",
       "title": "Qwen3.8 27B",
