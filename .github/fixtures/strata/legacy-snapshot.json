@@ -6,7 +6,7 @@
     "path": ".github/fixtures/fastflowlm/legacy-model-catalog.ts",
     "sha256": "f8e2df32d4d36db6d33181b8f8b433a465b5ef026156a4becdd92b9242bd73bb"
   },
-  "catalog_without_strata_sha256": "60759fb6045152f637945610af04f07ef30c48aab412f77a66c77ea8a2776e66",
+  "catalog_without_strata_sha256": "1c84f2693a6eda6c37c098ca2ae2281f4236e92ed26a516e85790921b8f4cc28",
   "legacy_files": {
     "models/recommended.json": "a40472d7a59c7f96ec9779155f9a0cedf744bf7dddadebe4dec20b810637c631",
     "models/audio.json": "c848d21045caa4d520f6ae4a6a5abeea703b8dcc2403790fa818a50ae89ada00",
@@ -24,6 +24,7 @@
     "AtomicChat Ternary Bonsai 2.5 27B Uncensored (Prism rules v4)",
     "Qwen4 35B A3B leads the Hub staff picks",
     "Refresh Qwen4 quantizations and record on-demand tensor sizes",
-    "Refresh Qwen4 XXS quantizations and list Qwen4 Uncensored second"
+    "Refresh Qwen4 XXS quantizations and list Qwen4 Uncensored second",
+    "Refresh Qwen4 Uncensored weights and add the split Q8_0 variant"
   ]
 }
