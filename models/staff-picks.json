@@ -1,7 +1,7 @@
 {
   "$schema": "./schema.staff-picks.json",
   "schema_version": 1,
-  "updated_at": "2026-12-04T07:13:21Z",
+  "updated_at": "2026-12-04T09:50:55Z",
   "picks": [
     {
       "model_name": "AtomicChat/Qwen4-35B-A3B-GGUF",

@@ -97,6 +97,11 @@
                 },
                 "model_id": {
                   "type": "string"
+              },
+              "lazy_tensor_bytes": {
+                "type": "integer",
+                "minimum": 1,
+                "description": "Bytes in tensors this pinned GGUF's upstream llama.cpp implementation can read on demand in its default lazy mode. Count only eligible tensors above the runtime threshold, within this shard."
                 }
               }
             }

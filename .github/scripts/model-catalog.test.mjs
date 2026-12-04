@@ -10,6 +10,24 @@ import { COLLECTION_FIELDS, validateCatalog, projectCollection } from './model-c
 const catalog = JSON.parse(readFileSync(new URL('../../models/catalog.json', import.meta.url), 'utf8'))
 const legacyCollections = ['recommended', ...Object.keys(COLLECTION_FIELDS)]
 
+test('lazy tensor sizes are bound to an immutable GGUF file', async () => {
+  const data = structuredClone(catalog)
+  const id = 'chat:AtomicChat/Qwen4-35B-A3B-GGUF'
+  const model = data.models[id]
+  const file = model.files.find(file => file.lazy_tensor_bytes)
+  model.files = [file]
+  const revision = 'b'.repeat(40)
+  const refresh = sha256 => refreshCatalogSource(data, id, model.definition.model_name, revision, {
+    fetch: async () => Response.json({ sha: revision, siblings: [
+      { rfilename: file.path, size: file.size, lfs: { size: file.size, sha256 } },
+    ] }),
+  })
+  assert.equal((await refresh(file.sha256)).models[id].files[0].lazy_tensor_bytes, file.lazy_tensor_bytes)
+  assert.equal((await refresh('f'.repeat(64))).models[id].files[0].lazy_tensor_bytes, undefined)
+  file.lazy_tensor_bytes = file.size + 1
+  assert.throws(() => validateCatalog(data), /lazy GGUF/)
+})
+
 test('every legacy export preserves the published shape and values', () => {
   validateCatalog(catalog)
   for (const name of legacyCollections) {
