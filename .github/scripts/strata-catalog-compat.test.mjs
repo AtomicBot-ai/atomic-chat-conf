@@ -16,7 +16,7 @@ const snapshot = read('.github/fixtures/strata/legacy-snapshot.json')
 const current = () => read('models/catalog.json')
 const withoutStrata = () => {
   const data = current()
-  for (const [id, model] of Object.entries(data.models)) if (['strata', 'strata-cuda', 'strata-profile'].includes(model.kind) || (model.kind === 'auxiliary' && model.definition.method === 'dspark')) delete data.models[id]
+  for (const [id, model] of Object.entries(data.models)) if (['strata', 'strata-cuda', 'strata-profile'].includes(model.kind) || (model.kind === 'auxiliary' && ['dspark', 'lora'].includes(model.definition.method))) delete data.models[id]
   // The Atomic Engine collection and its Qwen4 file selection were added after this snapshot.
   delete data.collections['atomic-engine-models']
   delete data.models['chat:AtomicChat/Qwen4-35B-A3B-GGUF'].variants['atomic-engine']
