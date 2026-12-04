@@ -26,6 +26,13 @@
       "variants": {
         "default": {
           "selection": "all-required-files"
+        },
+        "atomic-engine": {
+          "files": [
+            "Qwen4-35B-A3B-AD-IQ2_XS.gguf",
+            "Qwen4-35B-A3B-AD-IQ3_S.gguf",
+            "Qwen4-35B-A3B-AD-Q4_K_M-Compact.gguf"
+          ]
         }
       },
       "files": [
@@ -34871,6 +34878,17 @@
     }
   },
   "collections": {
+    "atomic-engine-models": {
+      "header": {
+        "schema_version": 1
+      },
+      "entries": [
+        {
+          "model": "chat:AtomicChat/Qwen4-35B-A3B-GGUF",
+          "variant": "atomic-engine"
+        }
+      ]
+    },
     "staff-picks": {
       "header": {
         "$schema": "./schema.staff-picks.json",

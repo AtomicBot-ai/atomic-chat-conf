@@ -61,7 +61,7 @@ export function projectCollection(catalog, name, pinned = false) {
     const entry = catalog.models[id]
     if (!entry) throw new Error(`Unknown model reference ${id}`)
     if (typeof variant !== 'string' || !record(entry.variants[variant])) throw new Error(`Unknown model variant ${variant} of ${id}`)
-    const expectedKind = name === 'recommended' || name === 'staff-picks' ? 'chat' : name === 'atomic-prism-models' ? 'prism' : name.replace(/-models$/, '')
+    const expectedKind = name === 'recommended' || name === 'staff-picks' || name === 'atomic-engine-models' ? 'chat' : name === 'atomic-prism-models' ? 'prism' : name.replace(/-models$/, '')
     if (entry.kind !== expectedKind) throw new Error(`Invalid model kind in ${name}`)
     const data = structuredClone(entry.definition)
     if (!pinned) for (const path of entry.omit_revisions ?? []) {
@@ -74,7 +74,7 @@ export function projectCollection(catalog, name, pinned = false) {
   }
   if (name !== 'recommended') {
     if (!Array.isArray(collection.entries)) throw new Error(`Invalid entries of ${name}`)
-    return { ...collection.header, [COLLECTION_FIELDS[name]]: collection.entries.map(ref => model(ref.model, ref.variant)) }
+    return { ...collection.header, [name === 'atomic-engine-models' ? 'models' : COLLECTION_FIELDS[name]]: collection.entries.map(ref => model(ref.model, ref.variant)) }
   }
   const recommendations = entries => entries.map(({ model: id, variant, projector_variant: projector, ...rest }) => {
     const data = model(id, variant)

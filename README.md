@@ -3469,3 +3469,47 @@ python3 -m unittest discover -s .github/scripts/strata -p test_package.py
 
 For offline schema tests, set `AJV_CLI` to an installed
 `ajv-cli@5/dist/index.js`; otherwise the tests use `npx --yes ajv-cli@5`.
+
+### Atomic Engine
+
+The Hub collection `atomic-engine-models` references a variant of the existing
+`AtomicChat/Qwen4-35B-A3B-GGUF` card in `models/catalog.json`. Its `files`
+list selects the exact GGUF paths shown under the engine filter.
+Publish a qualified build by appending a release to
+[the manifest](backends/atomic-engine-manifest.json) following
+[the release schema](backends/atomic-engine-schema.json). An empty list means no download is offered.
+
+Use a new immutable `atomic-vMAJOR.MINOR.PATCH-rN` tag in
+`AtomicBot-ai/atomic-engine` for every rebuild. For each tested platform,
+pin one asset by filename, size and SHA-256. A self-contained executable can
+be published directly (use the same filename for `engine.name` and `executable`).
+For CUDA libraries or Metal resources, publish a zip or tar.gz and set
+`executable` to the relative path inside it.
+
+Set `adapter_version` to 2 and `minimum_core_version` to the first released
+core that supports that build. Core owns the OpenAI endpoints and Qwen4
+tokenization. It starts the executable with `--serve` and uses its native
+READY/GEN/T/DONE protocol. A change to that protocol requires a compatible
+core adapter.
+
+Select the tested GPU architectures and minimum CUDA driver. Supply native
+argv with separate `{weights}` and `{context}` arguments. The core adds
+`mtp_args` when MTP is enabled and optional `mtp_off_args` when disabled.
+For the r2 CLI, prepare a candidate with
+`node .github/scripts/prepare-atomic-engine.mjs /path/to/manifest.json <tag-commit>`.
+Use the index from the engine release. The command prints a candidate for the
+three targets qualified on r1. CUDA applies its native defaults, Metal uses
+its fast path and explicit MTP flags. Verify each target and quant before
+adding the candidate to the public manifest. For each tested Qwen4 quant, set
+its catalog repository in `model_repo` and copy the size and
+SHA-256 of every GGUF shard in filename order from the canonical card.
+Set `context_length` to the largest supported window for that build and quant.
+The core selects an automatic window from 16,384 tokens up to this limit using
+device memory, resident weights and the Qwen4 KV cache. Older, smaller limits
+continue to apply. The candidate generator subtracts the catalog's lazily
+mapped tensor bytes from the GGUF size to populate `resident_weight_bytes`.
+Enable tools, reasoning and MTP after qualification on the target. Publish a new
+release entry to expand its allowed quants. To add another model using the same
+Qwen4 tokenizer and chat format, add its GGUF card to `atomic-engine-models`
+and pin its tested quants in the release. Another tokenizer or chat format
+requires a corresponding core adapter. Run `make validate` before publishing.
