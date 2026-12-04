@@ -85,7 +85,7 @@
         },
         "order": {
           "type": "number",
-          "description": "Lower sorts first. Entries without an order sort after those with one."
+          "description": "Lower sorts first. Negative ranks pin a pick above the regular recommendations even when it exceeds the Hub memory budget. Entries without an order sort after those with one."
         },
         "active": {
           "type": "boolean",

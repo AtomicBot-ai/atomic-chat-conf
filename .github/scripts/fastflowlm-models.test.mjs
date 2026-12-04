@@ -193,6 +193,19 @@ test('all legacy payload bytes match the pre-FLM git baseline', () => {
     const path = `models/${name}.json`
     const before = spawnSync('git', ['show', `5741fd4:${path}`])
     assert.equal(before.status, 0)
+    if (name === 'staff-picks') {
+      const baseline = JSON.parse(before.stdout)
+      const current = read(path)
+      const [featured] = current.picks
+      assert.equal(featured.model_name, 'AtomicChat/Qwen4-35B-A3B-GGUF')
+      assert.ok(featured.order < 0)
+      assert.equal(featured.platforms, undefined)
+      assert.ok(Date.parse(current.updated_at) > Date.parse(baseline.updated_at))
+      assert.deepEqual(current, {
+        ...baseline, updated_at: current.updated_at, picks: [featured, ...baseline.picks],
+      })
+      continue
+    }
     if (name === 'atomic-prism-models') {
       const baseline = JSON.parse(before.stdout)
       const current = read(path)
