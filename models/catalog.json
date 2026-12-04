@@ -1,7 +1,7 @@
 {
   "$schema": "./schema.catalog.json",
   "schema_version": 1,
-  "updated_at": "2026-12-04T09:50:55Z",
+  "updated_at": "2026-12-04T13:06:08Z",
   "models": {
     "chat:AtomicChat/Qwen4-35B-A3B-GGUF": {
       "kind": "chat",
@@ -16,8 +16,8 @@
           "general",
           "vision"
         ],
-        "order": -1,
-        "revision": "408521f14680309bbf5a4dc69dfecbdb156daa29"
+        "order": -2,
+        "revision": "14326d2a629c7cce4c7a60edd5414a91cfa5ea83"
       },
       "omit_revisions": [
         "revision"
@@ -34,6 +34,20 @@
           "size": 24229947680,
           "sha256": "25aeccd8ed49780348d9f926efc6c87090d09f29e73f61d256cbf6a2be580f52",
           "model_id": "AtomicChat/Qwen4-35B-A3B-AD-IQ2_XS",
+          "lazy_tensor_bytes": 11520258048
+        },
+        {
+          "path": "Qwen4-35B-A3B-AD-IQ2_XXS-Text.gguf",
+          "size": 23135234336,
+          "sha256": "3bd30f96fe8485933eea7cab84501e148f6e7e982d062a3358c716c309d52480",
+          "model_id": "AtomicChat/Qwen4-35B-A3B-AD-IQ2_XXS-Text",
+          "lazy_tensor_bytes": 11520258048
+        },
+        {
+          "path": "Qwen4-35B-A3B-AD-IQ2_XXS.gguf",
+          "size": 23139428640,
+          "sha256": "1c444512a11dd82bcc5d1f896b2c6a3ca1dce2eba80c7c3b4f4cb35dedc68c2a",
+          "model_id": "AtomicChat/Qwen4-35B-A3B-AD-IQ2_XXS",
           "lazy_tensor_bytes": 11520258048
         },
         {
@@ -126,7 +140,7 @@
       "metadata": {
         "author": "AtomicChat",
         "downloads": 0,
-        "likes": 5,
+        "likes": 6,
         "tags": [
           "gguf",
           "llama-cpp",
@@ -141,7 +155,126 @@
         ],
         "pipeline_tag": "image-text-to-text",
         "createdAt": "2026-12-04T06:14:07.000Z",
-        "lastModified": "2026-12-04T09:30:56.000Z",
+        "lastModified": "2026-12-04T11:04:21.000Z",
+        "library_name": "gguf"
+      }
+    },
+    "chat:AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF": {
+      "kind": "chat",
+      "definition": {
+        "model_name": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+        "title": "Qwen4 35B A3B Uncensored",
+        "summary": "Experimental Qwen4 35B A3B with edited weights.",
+        "icon": "qwen",
+        "format": "gguf",
+        "categories": [
+          "general",
+          "vision"
+        ],
+        "order": -1,
+        "revision": "7c98e79ff09132236e356ac1a8d6bbffee392109"
+      },
+      "omit_revisions": [
+        "revision"
+      ],
+      "format": "gguf",
+      "variants": {
+        "default": {
+          "selection": "all-required-files"
+        }
+      },
+      "files": [
+        {
+          "path": "Qwen4-35B-A3B-Uncensored-AD-IQ2_XS.gguf",
+          "size": 24229947680,
+          "sha256": "4a25098b480a78b6d3e6da14a8e0612217b36c590114fe45dc25255ad6c2eac0",
+          "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-AD-IQ2_XS",
+          "lazy_tensor_bytes": 11520258048
+        },
+        {
+          "path": "Qwen4-35B-A3B-Uncensored-AD-IQ2_XXS.gguf",
+          "size": 23139428640,
+          "sha256": "4be052b99242bc75618e9656d885e796812a4bcc63d6c5428fc9328faca1d7a3",
+          "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-AD-IQ2_XXS",
+          "lazy_tensor_bytes": 11520258048
+        },
+        {
+          "path": "Qwen4-35B-A3B-Uncensored-AD-IQ3_S.gguf",
+          "size": 31088349472,
+          "sha256": "08106ea1775785070017e3f0799a44925c46f0d34e67606d2e4fcb0f6b65bc0f",
+          "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-AD-IQ3_S",
+          "lazy_tensor_bytes": 11520258048
+        },
+        {
+          "path": "Qwen4-35B-A3B-Uncensored-AD-IQ4_XS.gguf",
+          "size": 35430220064,
+          "sha256": "0e8f3fdce3fed2ca62ea35f08e8c8eb49c47caed26ed4ed42f8841b44102b4ca",
+          "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-AD-IQ4_XS",
+          "lazy_tensor_bytes": 12800286720
+        },
+        {
+          "path": "Qwen4-35B-A3B-Uncensored-AD-Q4_K_M.gguf",
+          "size": 38576714016,
+          "sha256": "a66521e2dc9cc02d31932a0b73144990fffbf4fd7f2d45a429086aa49a84dcb5",
+          "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-AD-Q4_K_M",
+          "lazy_tensor_bytes": 14080315392
+        },
+        {
+          "path": "Qwen4-35B-A3B-Uncensored-AD-Q5_K_M.gguf",
+          "size": 43652587808,
+          "sha256": "ca67f28ae5172580ff74a7fc7dc27b2087e6a58fd12588e3867bd94f1db1a625",
+          "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-AD-Q5_K_M",
+          "lazy_tensor_bytes": 15360344064
+        },
+        {
+          "path": "Qwen4-35B-A3B-Uncensored-AD-Q6_K-00001-of-00002.gguf",
+          "size": 44791266816,
+          "sha256": "4637d1944161bbf11ac244243cd66ce411a1c047dabde226bea679a1791d0860",
+          "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-AD-Q6_K",
+          "lazy_tensor_bytes": 21760487424
+        },
+        {
+          "path": "Qwen4-35B-A3B-Uncensored-AD-Q6_K-00002-of-00002.gguf",
+          "size": 9350910976,
+          "sha256": "324c40e496bf31066fcd7637ad44b59fa54cee7d756cd07d1f05eed80969fe50",
+          "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-AD-Q6_K"
+        },
+        {
+          "path": "mmproj-Qwen4-35B-A3B-BF16.gguf",
+          "size": 902822048,
+          "sha256": "50f12922161be273b5c369663863f9e6f9d64023eaabc367905154fa5a8a7ae1",
+          "model_id": "mmproj-Qwen4-35B-A3B-BF16"
+        },
+        {
+          "path": "mmproj-Qwen4-35B-A3B-F16.gguf",
+          "size": 899283104,
+          "sha256": "2cbab98319622627295d8bc182e79e504e5417c868633119fe1c0037561f1855",
+          "model_id": "mmproj-Qwen4-35B-A3B-F16"
+        }
+      ],
+      "metadata": {
+        "author": "AtomicChat",
+        "downloads": 0,
+        "likes": 11,
+        "tags": [
+          "gguf",
+          "llama.cpp",
+          "qwen4",
+          "uncensored",
+          "abliteration",
+          "imatrix",
+          "atomic-chat",
+          "image-text-to-text",
+          "base_model:Qwen/Qwen4-35B-A3B",
+          "base_model:quantized:Qwen/Qwen4-35B-A3B",
+          "license:apache-2.0",
+          "endpoints_compatible",
+          "region:us",
+          "conversational"
+        ],
+        "pipeline_tag": "image-text-to-text",
+        "createdAt": "2026-12-04T06:23:33.000Z",
+        "lastModified": "2026-12-04T13:02:19.000Z",
         "library_name": "gguf"
       }
     },
@@ -34729,11 +34862,15 @@
       "header": {
         "$schema": "./schema.staff-picks.json",
         "schema_version": 1,
-        "updated_at": "2026-12-04T09:50:55Z"
+        "updated_at": "2026-12-04T13:06:08Z"
       },
       "entries": [
         {
           "model": "chat:AtomicChat/Qwen4-35B-A3B-GGUF",
+          "variant": "default"
+        },
+        {
+          "model": "chat:AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
           "variant": "default"
         },
         {

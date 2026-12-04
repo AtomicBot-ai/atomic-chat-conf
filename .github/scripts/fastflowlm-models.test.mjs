@@ -196,13 +196,15 @@ test('all legacy payload bytes match the pre-FLM git baseline', () => {
     if (name === 'staff-picks') {
       const baseline = JSON.parse(before.stdout)
       const current = read(path)
-      const [featured] = current.picks
+      const [featured, uncensored] = current.picks
       assert.equal(featured.model_name, 'AtomicChat/Qwen4-35B-A3B-GGUF')
-      assert.ok(featured.order < 0)
+      assert.equal(uncensored.model_name, 'AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF')
+      assert.ok(featured.order < uncensored.order && uncensored.order < baseline.picks[0].order)
       assert.equal(featured.platforms, undefined)
+      assert.equal(uncensored.platforms, undefined)
       assert.ok(Date.parse(current.updated_at) > Date.parse(baseline.updated_at))
       assert.deepEqual(current, {
-        ...baseline, updated_at: current.updated_at, picks: [featured, ...baseline.picks],
+        ...baseline, updated_at: current.updated_at, picks: [featured, uncensored, ...baseline.picks],
       })
       continue
     }

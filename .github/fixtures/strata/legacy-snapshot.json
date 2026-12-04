@@ -6,12 +6,12 @@
     "path": ".github/fixtures/fastflowlm/legacy-model-catalog.ts",
     "sha256": "f8e2df32d4d36db6d33181b8f8b433a465b5ef026156a4becdd92b9242bd73bb"
   },
-  "catalog_without_strata_sha256": "d9931f673ff90972bd994e4e7c393efb0d804a8deb02de219f3894ba1941ff31",
+  "catalog_without_strata_sha256": "60759fb6045152f637945610af04f07ef30c48aab412f77a66c77ea8a2776e66",
   "legacy_files": {
     "models/recommended.json": "a40472d7a59c7f96ec9779155f9a0cedf744bf7dddadebe4dec20b810637c631",
     "models/audio.json": "c848d21045caa4d520f6ae4a6a5abeea703b8dcc2403790fa818a50ae89ada00",
     "models/atomic-prism-models.json": "6fac16e2446450228e121d4382830d8989b959147dc5c718e805c9c19b17c034",
-    "models/staff-picks.json": "5533233ffdfc277988b980427e685ae28308b40aa8549008c2bf1d64eba79efb",
+    "models/staff-picks.json": "d9a4785de7e645651f8452332089f165755f86c70056b34dedb3360080d6642c",
     "models/diffusion.json": "483572f6f9cc0cb36f92d3be8bc7a15142098bc361df8436363a2ceaaeef62db",
     "models/embedding.json": "f2850a39fc203380ab83edc0a5bb3b0e9129cabd03ca3429c41da162d657098c",
     "models/decision.json": "b4ee0d93db9da9174b1b0bb5ef6df8741437a3d1aae786262a98050ea98ee4b1",
@@ -23,6 +23,7 @@
     "Ternary Bonsai 2.5 27B (Prism rules v3)",
     "AtomicChat Ternary Bonsai 2.5 27B Uncensored (Prism rules v4)",
     "Qwen4 35B A3B leads the Hub staff picks",
-    "Refresh Qwen4 quantizations and record on-demand tensor sizes"
+    "Refresh Qwen4 quantizations and record on-demand tensor sizes",
+    "Refresh Qwen4 XXS quantizations and list Qwen4 Uncensored second"
   ]
 }
