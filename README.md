@@ -3472,9 +3472,14 @@ For offline schema tests, set `AJV_CLI` to an installed
 
 ### Atomic Engine
 
-The Hub collection `atomic-engine-models` references a variant of the existing
-`AtomicChat/Qwen4-35B-A3B-GGUF` card in `models/catalog.json`. Its `files`
-list selects the exact GGUF paths shown under the engine filter.
+The Hub collection `atomic-engine-models` references exact GGUF files on two AtomicChat cards.
+In r3, Qwen4 35B A3B offers AD-IQ2_XS, AD-IQ3_S and AD-Q4_K_M-Compact.
+Qwen4 35B A3B Uncensored offers AD-IQ2_XS and AD-IQ3_S. Both Uncensored files
+have the same tokenizer, architecture metadata and tensor names, shapes and types
+as their corresponding base quants. Each has its own immutable file hash.
+The Hub also lists GGUF cards from the optional `atomic-engine-discovery` collection.
+These entries reference pinned weights documented by the native engine. The Run action
+and release generator use only `atomic-engine-models`.
 Publish a qualified build by appending a release to
 [the manifest](backends/atomic-engine-manifest.json) following
 [the release schema](backends/atomic-engine-schema.json). An empty list means no download is offered.

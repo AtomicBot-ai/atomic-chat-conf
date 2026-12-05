@@ -46,6 +46,7 @@ export function validateCatalog(catalog, options) {
     }
   }
   for (const name of ['recommended', ...Object.keys(COLLECTION_FIELDS)]) projectCollection(catalog, name)
+  if (catalog.collections['atomic-engine-discovery']) projectCollection(catalog, 'atomic-engine-discovery')
   projectFastflowlm(catalog, options)
   projectStrata(catalog, options?.strataCandidate)
   return catalog
@@ -57,11 +58,12 @@ export function projectCollection(catalog, name, pinned = false) {
   if (name === 'fastflowlm-models') return projectFastflowlm(catalog)
   const collection = catalog.collections[name]
   if (!record(collection) || !record(collection.header)) throw new Error(`Missing model collection ${name}`)
+  const atomic = name === 'atomic-engine-models' || name === 'atomic-engine-discovery'
   const model = (id, variant) => {
     const entry = catalog.models[id]
     if (!entry) throw new Error(`Unknown model reference ${id}`)
     if (typeof variant !== 'string' || !record(entry.variants[variant])) throw new Error(`Unknown model variant ${variant} of ${id}`)
-    const expectedKind = name === 'recommended' || name === 'staff-picks' || name === 'atomic-engine-models' ? 'chat' : name === 'atomic-prism-models' ? 'prism' : name.replace(/-models$/, '')
+    const expectedKind = name === 'recommended' || name === 'staff-picks' || atomic ? 'chat' : name === 'atomic-prism-models' ? 'prism' : name.replace(/-models$/, '')
     if (entry.kind !== expectedKind) throw new Error(`Invalid model kind in ${name}`)
     const data = structuredClone(entry.definition)
     if (!pinned) for (const path of entry.omit_revisions ?? []) {
@@ -74,7 +76,7 @@ export function projectCollection(catalog, name, pinned = false) {
   }
   if (name !== 'recommended') {
     if (!Array.isArray(collection.entries)) throw new Error(`Invalid entries of ${name}`)
-    return { ...collection.header, [name === 'atomic-engine-models' ? 'models' : COLLECTION_FIELDS[name]]: collection.entries.map(ref => model(ref.model, ref.variant)) }
+    return { ...collection.header, [atomic ? 'models' : COLLECTION_FIELDS[name]]: collection.entries.map(ref => model(ref.model, ref.variant)) }
   }
   const recommendations = entries => entries.map(({ model: id, variant, projector_variant: projector, ...rest }) => {
     const data = model(id, variant)
