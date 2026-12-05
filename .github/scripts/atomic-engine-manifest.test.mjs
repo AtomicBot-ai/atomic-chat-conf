@@ -5,6 +5,7 @@ import { prepareAtomicEngine } from './prepare-atomic-engine.mjs'
 
 const json = (path) => JSON.parse(readFileSync(new URL('../../' + path, import.meta.url), 'utf8'))
 const repo = 'AtomicChat/Qwen4-35B-A3B-GGUF'
+const uncensored = 'AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF'
 const catalog = json('models/catalog.json')
 const { releases } = json('backends/atomic-engine-manifest.json')
 const allowed = new Map(
@@ -60,7 +61,7 @@ test('Atomic Engine references the existing Qwen4 chat card and every released q
   }
 })
 
-test('prepares exact r2 launch options and three complete quant pins only from matching release assets', () => {
+test('prepares r2-compatible launch options and complete quant pins from matching release assets', () => {
   const [r1] = releases.filter((r) => r.tag === 'atomic-v0.1.66-r1')
   const revision = 'a'.repeat(40)
   const index = {
@@ -87,12 +88,15 @@ test('prepares exact r2 launch options and three complete quant pins only from m
     assert.ok(v.quants.every((q) => q.context_length === 131072))
     assert.deepEqual(
       v.quants.map((q) => q.model_id),
-      ['IQ2_XS', 'IQ3_S', 'Q4_K_M-Compact'].map((suffix) => 'AtomicChat/Qwen4-35B-A3B-AD-' + suffix)
+      [
+        ...['IQ2_XS', 'IQ3_S', 'Q4_K_M-Compact'].map((s) => 'AtomicChat/Qwen4-35B-A3B-AD-' + s),
+        ...['IQ2_XS', 'IQ3_S'].map((s) => 'AtomicChat/Qwen4-35B-A3B-Uncensored-AD-' + s),
+      ]
     )
     for (const q of v.quants)
       assert.deepEqual(
         q.weights,
-        catalog.models['chat:' + repo].files.filter((f) => f.model_id === q.model_id).map(pin)
+        catalog.models['chat:' + q.model_repo].files.filter((f) => f.model_id === q.model_id).map(pin)
       )
   }
   assert.throws(() => prepare({ ...index, tag: r1.tag }))
@@ -122,4 +126,36 @@ test('prepares exact r2 launch options and three complete quant pins only from m
   delete shard.lazy_tensor_bytes
   expanded.models[model].variants['atomic-engine'].files.pop()
   assert.throws(prepareExpanded, /Incomplete shard set/)
+})
+
+test('discovery weights have immutable downloads and grant no release eligibility', () => {
+  assert.deepEqual([...allowed.keys()], ['chat:' + repo, 'chat:' + uncensored])
+  const entries = catalog.collections['atomic-engine-discovery'].entries
+  for (const { model, variant } of entries) {
+    const card = catalog.models[model]
+    assert.equal(card.format, 'gguf')
+    assert.equal(card.kind, 'chat')
+    assert.equal(variant, 'default')
+    assert.ok(card.definition.summary && card.definition.title)
+    assert.match(card.definition.revision, /^[a-f0-9]{40}$/)
+    assert.ok(card.files.length > 0)
+    for (const file of card.files) {
+      assert.match(file.path, /\.gguf$/i)
+      assert.match(file.sha256, /^[a-f0-9]{64}$/)
+      assert.ok(file.size > 0)
+    }
+    assert.ok(!allowed.has(model))
+  }
+  assert.equal(new Set(entries.map(({ model }) => model)).size, entries.length)
+})
+
+test('r3 adds both Uncensored weights to each target while earlier releases retain the original card', () => {
+  for (const { tag, variants } of releases) {
+    for (const { quants } of variants) {
+      const files = quants.filter((q) => q.model_repo === uncensored).map((q) => q.model_id)
+      if (tag === 'atomic-v0.1.66-r3')
+        assert.deepEqual(files, ['IQ2_XS', 'IQ3_S'].map((s) => 'AtomicChat/Qwen4-35B-A3B-Uncensored-AD-' + s))
+      else if (['atomic-v0.1.66-r1', 'atomic-v0.1.66-r2'].includes(tag)) assert.deepEqual(files, [])
+    }
+  }
 })
