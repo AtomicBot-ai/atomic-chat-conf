@@ -373,6 +373,57 @@
           "sha256": "2cbab98319622627295d8bc182e79e504e5417c868633119fe1c0037561f1855"
         }
       ]
+    },
+    {
+      "repo": "AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
+      "revision": "08c8d66f208fc48bb0d801cd5374e38fc691cfd3",
+      "quants": [
+        {
+          "pin": "Q6_K",
+          "files": [
+            {
+              "path": "Inkling-2-Mini-Uncensored-AD-Q6_K.gguf",
+              "size": 23870638048,
+              "sha256": "5443f77c622a7e7f349a9cf33b3c7b9d620df43d5b8d7b8da8350de09bd34855"
+            }
+          ]
+        },
+        {
+          "pin": "Q8_0",
+          "files": [
+            {
+              "path": "Inkling-2-Mini-Uncensored-Q8_0.gguf",
+              "size": 27820099328,
+              "sha256": "6fd27246406fa346f4cf27f5253b2beec5da0586ee257801394fa39f6cc0ce1d"
+            }
+          ]
+        }
+      ],
+      "projectors": [
+        {
+          "pin": "F16",
+          "path": "mmproj-Inkling-2-Mini-Uncensored-F16.gguf",
+          "size": 639348448,
+          "sha256": "5a72e0b6e2bef13c3f455f4edb85df0c752b92ff76ab46af879eae088163efe6"
+        }
+      ]
+    },
+    {
+      "repo": "AtomicChat/LFM2.5-24B-A2B-Uncensored-GGUF",
+      "revision": "b0f357bb729bcf03269e7f138cd4d30060515dee",
+      "quants": [
+        {
+          "pin": "Q6_K",
+          "files": [
+            {
+              "path": "LFM2.5-24B-A2B-Uncensored-AD-Q6_K.gguf",
+              "size": 20912374496,
+              "sha256": "2eea8a0f214304357f45527b2bbc757a810445e8cbb38d7664115ac426aa0711"
+            }
+          ]
+        }
+      ],
+      "projectors": []
     }
   ]
 }

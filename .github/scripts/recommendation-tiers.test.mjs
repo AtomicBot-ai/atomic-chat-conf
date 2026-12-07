@@ -10,8 +10,8 @@ const staffPicks = read('../../models/staff-picks.json')
 const GiB = 1024 ** 3
 // Same nominal-128 tolerance and memory-pool limits as the client.
 const cases = [
-  ['64', 48.5, 49, 'AtomicChat/Qwen4-35B-A3B-GGUF', 'Q4_K_M'],
-  ['64_plus', 64.5, 65, 'AtomicChat/Qwen4-35B-A3B-GGUF', 'Q6_K'],
+  ['64', 48.5, 49, 'AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF', 'Q4_K_M'],
+  ['64_plus', 64.5, 65, 'AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF', 'Q6_K'],
   ['128', 127.5, 127, 'AtomicChat/Ling-3.0-flash-GGUF', 'IQ4_XS'],
   ['128_plus', 128.5, 129, 'unsloth/NVIDIA-Nemotron-3-Super-120B-A12B-GGUF', 'Q4_K_M'],
 ]
@@ -26,7 +26,7 @@ for (const [suffix, unifiedMin, vramMin, repo, pin] of cases) {
       assert.equal(list[0].quant, pin)
       assert.equal(list.length, 3)
       assert.equal(new Set(list.map((r) => r.model_name)).size, list.length)
-      for (const family of ['Qwen4-35B-A3B', 'Qwen4-35B-A3B-Uncensored']) {
+      for (const family of ['Qwen4-35B-A3B-Uncensored', 'Inkling-2-Mini-Uncensored']) {
         assert.ok(list.some((r) => r.model_name === `AtomicChat/${family}-GGUF` && r.mmproj_quant === 'F16'))
       }
       for (const rec of list) {
@@ -73,15 +73,25 @@ for (const model of evidence.models) {
   })
 }
 
-test('all desktop tiers pin two standard downloads and a first-party Uncensored alternative', () => {
+test('desktop tiers pin three distinct downloads including a first-party Uncensored alternative', () => {
   for (const [tier, list] of Object.entries(manifest.tiers)) {
     assert.equal(list.length, 3, tier)
-    assert.ok(list.slice(0, 2).every(r => !/Uncensored/i.test(r.model_name)), tier)
-    assert.match(list[2].model_name, /^AtomicChat\/(Qwen4|LFM).*?-Uncensored-GGUF$/, tier)
+    assert.equal(new Set(list.map(r => r.model_name)).size, list.length, tier)
+    assert.match(list[2].model_name, /^AtomicChat\/.+-Uncensored-GGUF$/, tier)
     assert.ok(list.every(r => r.quant && !r.model_name.includes('Ornith')), tier)
   }
   assert.ok(manifest.recommendations.every(r => !r.model_name.includes('Ornith')))
   assert.ok(manifest.recommendations.some(r => r.model_name === 'AtomicChat/LFM3-1.7B-Uncensored-GGUF'))
+})
+
+test('all Qwen4 and Inkling recommendations use the first-party Uncensored releases', () => {
+  const pools = [...Object.values(manifest.tiers), manifest.recommendations, manifest.low_spec_recommendations, staffPicks.picks]
+  for (const list of pools) {
+    for (const { model_name } of list) {
+      if (/Qwen4|Inkling/i.test(model_name))
+        assert.match(model_name, /^AtomicChat\/(Qwen4-35B-A3B|Inkling-2-Mini)-Uncensored-GGUF$/)
+    }
+  }
 })
 
 test('additive vocabulary keeps schema v1 and all existing ids', () => {

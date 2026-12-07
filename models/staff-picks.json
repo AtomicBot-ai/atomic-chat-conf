@@ -1,21 +1,8 @@
 {
   "$schema": "./schema.staff-picks.json",
   "schema_version": 1,
-  "updated_at": "2026-12-07T10:58:36Z",
+  "updated_at": "2026-12-07T15:03:57Z",
   "picks": [
-    {
-      "model_name": "AtomicChat/Qwen4-35B-A3B-GGUF",
-      "title": "Qwen4 35B A3B",
-      "summary": "Multimodal Qwen4 mixture-of-experts model with an embedded multi-token prediction layer.",
-      "description_key": "hub:recVisionKnowledge",
-      "icon": "qwen",
-      "format": "gguf",
-      "categories": [
-        "general",
-        "vision"
-      ],
-      "order": -20
-    },
     {
       "model_name": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
       "title": "Qwen4 35B A3B Uncensored",
@@ -70,17 +57,6 @@
       ],
       "order": -15,
       "icon": "qwen"
-    },
-    {
-      "model_name": "AtomicChat/Inkling-2-Mini-GGUF",
-      "title": "Inkling 2 Mini",
-      "format": "gguf",
-      "categories": [
-        "general",
-        "vision",
-        "reasoning"
-      ],
-      "order": -14
     },
     {
       "model_name": "AtomicChat/LFM3-1.7B-Uncensored-GGUF",

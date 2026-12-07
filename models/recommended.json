@@ -1,7 +1,7 @@
 {
   "$schema": "./schema.json",
   "schema_version": 1,
-  "updated_at": "2026-12-07T13:20:23Z",
+  "updated_at": "2026-12-07T15:03:57Z",
   "recommendations": [
     {
       "model_name": "AtomicChat/Qwen3.5-4B-GGUF",
@@ -9,13 +9,13 @@
       "quant": "Q4_K_M"
     },
     {
-      "model_name": "AtomicChat/Qwen4-35B-A3B-GGUF",
+      "model_name": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
       "description_key": "hub:recVisionKnowledge",
       "quant": "IQ2_XS",
       "mmproj_quant": "F16"
     },
     {
-      "model_name": "AtomicChat/Inkling-2-Mini-GGUF",
+      "model_name": "AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
       "description_key": "hub:recVisionKnowledge",
       "quant": "IQ4_XS",
       "mmproj_quant": "F16"
@@ -34,12 +34,6 @@
       "model_name": "LiquidAI/LFM2.5-1.2B-Instruct-GGUF",
       "description_key": "hub:recEverydayUse",
       "quant": "Q4_K_M"
-    },
-    {
-      "model_name": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
-      "description_key": "hub:recVisionKnowledge",
-      "quant": "IQ2_XS",
-      "mmproj_quant": "F16"
     },
     {
       "model_name": "AtomicChat/LFM2.5-24B-A2B-Uncensored-GGUF",
@@ -129,67 +123,65 @@
         "quant": "Q6_K"
       },
       {
-        "model_name": "AtomicChat/Qwen4-35B-A3B-GGUF",
+        "model_name": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
         "description_key": "hub:recVisionKnowledge",
         "quant": "IQ2_XS",
         "mmproj_quant": "F16"
       },
       {
-        "model_name": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+        "model_name": "AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
         "description_key": "hub:recVisionKnowledge",
-        "quant": "IQ2_XS",
+        "quant": "IQ2_S",
         "mmproj_quant": "F16"
       }
     ],
     "vram_12": [
       {
-        "model_name": "AtomicChat/Qwen4-35B-A3B-GGUF",
+        "model_name": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
         "description_key": "hub:recVisionKnowledge",
         "quant": "IQ2_XS",
         "mmproj_quant": "F16"
       },
       {
-        "model_name": "AtomicChat/Inkling-2-Mini-GGUF",
+        "model_name": "AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
         "description_key": "hub:recVisionKnowledge",
         "quant": "IQ2_M",
         "mmproj_quant": "F16"
       },
       {
-        "model_name": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
-        "description_key": "hub:recVisionKnowledge",
-        "quant": "IQ2_XS",
-        "mmproj_quant": "F16"
+        "model_name": "AtomicChat/LFM3-1.7B-Uncensored-GGUF",
+        "description_key": "hub:recEverydayUse",
+        "quant": "Q4_K_M"
       }
     ],
     "vram_16": [
       {
-        "model_name": "AtomicChat/Inkling-2-Mini-GGUF",
+        "model_name": "AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
         "description_key": "hub:recVisionKnowledge",
         "quant": "IQ2_S",
         "mmproj_quant": "F16"
       },
       {
-        "model_name": "AtomicChat/Qwen4-35B-A3B-GGUF",
+        "model_name": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
         "description_key": "hub:recVisionKnowledge",
         "quant": "IQ2_XS",
         "mmproj_quant": "F16"
       },
       {
-        "model_name": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
-        "description_key": "hub:recVisionKnowledge",
-        "quant": "IQ2_XS",
-        "mmproj_quant": "F16"
+        "model_name": "AtomicChat/LFM3-1.7B-Uncensored-GGUF",
+        "description_key": "hub:recEverydayUse",
+        "quant": "Q4_K_M"
       }
     ],
     "vram_24": [
       {
-        "model_name": "AtomicChat/Inkling-2-Mini-GGUF",
+        "model_name": "AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
         "description_key": "hub:recVisionKnowledge",
         "quant": "IQ3_S",
         "mmproj_quant": "F16"
       },
       {
-        "model_name": "AtomicChat/Qwen4-35B-A3B-GGUF",
+        "model_name": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
         "description_key": "hub:recVisionKnowledge",
         "quant": "IQ2_XS",
         "mmproj_quant": "F16"
@@ -202,82 +194,78 @@
     ],
     "vram_32": [
       {
-        "model_name": "AtomicChat/Qwen4-35B-A3B-GGUF",
-        "description_key": "hub:recVisionKnowledge",
-        "quant": "IQ3_S",
-        "mmproj_quant": "F16"
-      },
-      {
-        "model_name": "AtomicChat/Inkling-2-Mini-GGUF",
-        "description_key": "hub:recVisionKnowledge",
-        "quant": "IQ4_XS",
-        "mmproj_quant": "F16"
-      },
-      {
         "model_name": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
         "description_key": "hub:recVisionKnowledge",
         "quant": "IQ3_S",
         "mmproj_quant": "F16"
-      }
-    ],
-    "vram_48": [
+      },
       {
-        "model_name": "AtomicChat/Qwen4-35B-A3B-GGUF",
+        "model_name": "AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
         "description_key": "hub:recVisionKnowledge",
         "quant": "IQ4_XS",
         "mmproj_quant": "F16"
       },
       {
-        "model_name": "AtomicChat/Inkling-2-Mini-GGUF",
+        "model_name": "AtomicChat/LFM2.5-24B-A2B-Uncensored-GGUF",
+        "description_key": "hub:recEverydayUse",
+        "quant": "Q6_K"
+      }
+    ],
+    "vram_48": [
+      {
+        "model_name": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+        "description_key": "hub:recVisionKnowledge",
+        "quant": "IQ4_XS",
+        "mmproj_quant": "F16"
+      },
+      {
+        "model_name": "AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
         "description_key": "hub:recVisionKnowledge",
         "quant": "Q5_K",
         "mmproj_quant": "F16"
       },
       {
-        "model_name": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
-        "description_key": "hub:recVisionKnowledge",
-        "quant": "IQ4_XS",
-        "mmproj_quant": "F16"
+        "model_name": "AtomicChat/LFM2.5-24B-A2B-Uncensored-GGUF",
+        "description_key": "hub:recEverydayUse",
+        "quant": "Q6_K"
       }
     ],
     "vram_64": [
       {
-        "model_name": "AtomicChat/Qwen4-35B-A3B-GGUF",
-        "description_key": "hub:recVisionKnowledge",
-        "quant": "Q4_K_M",
-        "mmproj_quant": "F16"
-      },
-      {
-        "model_name": "AtomicChat/Inkling-2-Mini-GGUF",
-        "description_key": "hub:recVisionKnowledge",
-        "quant": "Q6_K",
-        "mmproj_quant": "F16"
-      },
-      {
         "model_name": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
         "description_key": "hub:recVisionKnowledge",
         "quant": "Q4_K_M",
         "mmproj_quant": "F16"
-      }
-    ],
-    "vram_64_plus": [
+      },
       {
-        "model_name": "AtomicChat/Qwen4-35B-A3B-GGUF",
+        "model_name": "AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
         "description_key": "hub:recVisionKnowledge",
         "quant": "Q6_K",
         "mmproj_quant": "F16"
       },
       {
-        "model_name": "AtomicChat/Inkling-2-Mini-GGUF",
+        "model_name": "AtomicChat/LFM2.5-24B-A2B-Uncensored-GGUF",
+        "description_key": "hub:recEverydayUse",
+        "quant": "Q6_K"
+      }
+    ],
+    "vram_64_plus": [
+      {
+        "model_name": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+        "description_key": "hub:recVisionKnowledge",
+        "quant": "Q6_K",
+        "mmproj_quant": "F16"
+      },
+      {
+        "model_name": "AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
         "description_key": "hub:recVisionKnowledge",
         "quant": "Q8_0",
         "mmproj_quant": "F16"
       },
       {
-        "model_name": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
-        "description_key": "hub:recVisionKnowledge",
-        "quant": "Q6_K",
-        "mmproj_quant": "F16"
+        "model_name": "AtomicChat/LFM2.5-24B-A2B-Uncensored-GGUF",
+        "description_key": "hub:recEverydayUse",
+        "quant": "Q6_K"
       }
     ],
     "unified_8": [
@@ -299,15 +287,9 @@
     ],
     "unified_16": [
       {
-        "model_name": "AtomicChat/Inkling-2-Mini-GGUF",
+        "model_name": "AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
         "description_key": "hub:recVisionKnowledge",
         "quant": "IQ2_S",
-        "mmproj_quant": "F16"
-      },
-      {
-        "model_name": "AtomicChat/Qwen4-35B-A3B-GGUF",
-        "description_key": "hub:recVisionKnowledge",
-        "quant": "IQ2_XS",
         "mmproj_quant": "F16"
       },
       {
@@ -315,17 +297,22 @@
         "description_key": "hub:recVisionKnowledge",
         "quant": "IQ2_XS",
         "mmproj_quant": "F16"
+      },
+      {
+        "model_name": "AtomicChat/LFM3-1.7B-Uncensored-GGUF",
+        "description_key": "hub:recEverydayUse",
+        "quant": "Q4_K_M"
       }
     ],
     "unified_24": [
       {
-        "model_name": "AtomicChat/Inkling-2-Mini-GGUF",
+        "model_name": "AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
         "description_key": "hub:recVisionKnowledge",
         "quant": "IQ3_S",
         "mmproj_quant": "F16"
       },
       {
-        "model_name": "AtomicChat/Qwen4-35B-A3B-GGUF",
+        "model_name": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
         "description_key": "hub:recVisionKnowledge",
         "quant": "IQ2_XS",
         "mmproj_quant": "F16"
@@ -338,82 +325,78 @@
     ],
     "unified_32": [
       {
-        "model_name": "AtomicChat/Qwen4-35B-A3B-GGUF",
-        "description_key": "hub:recVisionKnowledge",
-        "quant": "IQ3_S",
-        "mmproj_quant": "F16"
-      },
-      {
-        "model_name": "AtomicChat/Inkling-2-Mini-GGUF",
-        "description_key": "hub:recVisionKnowledge",
-        "quant": "IQ4_XS",
-        "mmproj_quant": "F16"
-      },
-      {
         "model_name": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
         "description_key": "hub:recVisionKnowledge",
         "quant": "IQ3_S",
         "mmproj_quant": "F16"
-      }
-    ],
-    "unified_48": [
+      },
       {
-        "model_name": "AtomicChat/Qwen4-35B-A3B-GGUF",
+        "model_name": "AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
         "description_key": "hub:recVisionKnowledge",
         "quant": "IQ4_XS",
         "mmproj_quant": "F16"
       },
       {
-        "model_name": "AtomicChat/Inkling-2-Mini-GGUF",
+        "model_name": "AtomicChat/LFM2.5-24B-A2B-Uncensored-GGUF",
+        "description_key": "hub:recEverydayUse",
+        "quant": "Q6_K"
+      }
+    ],
+    "unified_48": [
+      {
+        "model_name": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+        "description_key": "hub:recVisionKnowledge",
+        "quant": "IQ4_XS",
+        "mmproj_quant": "F16"
+      },
+      {
+        "model_name": "AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
         "description_key": "hub:recVisionKnowledge",
         "quant": "Q5_K",
         "mmproj_quant": "F16"
       },
       {
-        "model_name": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
-        "description_key": "hub:recVisionKnowledge",
-        "quant": "IQ4_XS",
-        "mmproj_quant": "F16"
+        "model_name": "AtomicChat/LFM2.5-24B-A2B-Uncensored-GGUF",
+        "description_key": "hub:recEverydayUse",
+        "quant": "Q6_K"
       }
     ],
     "unified_64": [
       {
-        "model_name": "AtomicChat/Qwen4-35B-A3B-GGUF",
-        "description_key": "hub:recVisionKnowledge",
-        "quant": "Q4_K_M",
-        "mmproj_quant": "F16"
-      },
-      {
-        "model_name": "AtomicChat/Inkling-2-Mini-GGUF",
-        "description_key": "hub:recVisionKnowledge",
-        "quant": "Q6_K",
-        "mmproj_quant": "F16"
-      },
-      {
         "model_name": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
         "description_key": "hub:recVisionKnowledge",
         "quant": "Q4_K_M",
         "mmproj_quant": "F16"
-      }
-    ],
-    "unified_64_plus": [
+      },
       {
-        "model_name": "AtomicChat/Qwen4-35B-A3B-GGUF",
+        "model_name": "AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
         "description_key": "hub:recVisionKnowledge",
         "quant": "Q6_K",
         "mmproj_quant": "F16"
       },
       {
-        "model_name": "AtomicChat/Inkling-2-Mini-GGUF",
+        "model_name": "AtomicChat/LFM2.5-24B-A2B-Uncensored-GGUF",
+        "description_key": "hub:recEverydayUse",
+        "quant": "Q6_K"
+      }
+    ],
+    "unified_64_plus": [
+      {
+        "model_name": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+        "description_key": "hub:recVisionKnowledge",
+        "quant": "Q6_K",
+        "mmproj_quant": "F16"
+      },
+      {
+        "model_name": "AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
         "description_key": "hub:recVisionKnowledge",
         "quant": "Q8_0",
         "mmproj_quant": "F16"
       },
       {
-        "model_name": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
-        "description_key": "hub:recVisionKnowledge",
-        "quant": "Q6_K",
-        "mmproj_quant": "F16"
+        "model_name": "AtomicChat/LFM2.5-24B-A2B-Uncensored-GGUF",
+        "description_key": "hub:recEverydayUse",
+        "quant": "Q6_K"
       }
     ],
     "vram_128": [
@@ -423,13 +406,13 @@
         "quant": "IQ4_XS"
       },
       {
-        "model_name": "AtomicChat/Qwen4-35B-A3B-GGUF",
+        "model_name": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
         "description_key": "hub:recVisionKnowledge",
         "quant": "Q8_0",
         "mmproj_quant": "F16"
       },
       {
-        "model_name": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+        "model_name": "AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
         "description_key": "hub:recVisionKnowledge",
         "quant": "Q8_0",
         "mmproj_quant": "F16"
@@ -442,13 +425,13 @@
         "quant": "Q4_K_M"
       },
       {
-        "model_name": "AtomicChat/Qwen4-35B-A3B-GGUF",
+        "model_name": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
         "description_key": "hub:recVisionKnowledge",
         "quant": "Q8_0",
         "mmproj_quant": "F16"
       },
       {
-        "model_name": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+        "model_name": "AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
         "description_key": "hub:recVisionKnowledge",
         "quant": "Q8_0",
         "mmproj_quant": "F16"
@@ -461,13 +444,13 @@
         "quant": "IQ4_XS"
       },
       {
-        "model_name": "AtomicChat/Qwen4-35B-A3B-GGUF",
+        "model_name": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
         "description_key": "hub:recVisionKnowledge",
         "quant": "Q8_0",
         "mmproj_quant": "F16"
       },
       {
-        "model_name": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+        "model_name": "AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
         "description_key": "hub:recVisionKnowledge",
         "quant": "Q8_0",
         "mmproj_quant": "F16"
@@ -480,13 +463,13 @@
         "quant": "Q4_K_M"
       },
       {
-        "model_name": "AtomicChat/Qwen4-35B-A3B-GGUF",
+        "model_name": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
         "description_key": "hub:recVisionKnowledge",
         "quant": "Q8_0",
         "mmproj_quant": "F16"
       },
       {
-        "model_name": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+        "model_name": "AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
         "description_key": "hub:recVisionKnowledge",
         "quant": "Q8_0",
         "mmproj_quant": "F16"

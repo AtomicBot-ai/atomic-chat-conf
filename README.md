@@ -345,12 +345,12 @@ Ship the client with the new vocabulary before publishing this manifest;
 schema version stays 1 because old clients ignore unknown tier keys and keep
 using `*_64_plus` and the original recommendation lists.
 
-Each tier pins two standard downloads followed by an AtomicChat Uncensored model.
-The desktop picker fills unavailable slots from the pinned recommendation pool.
-On an 8 GiB card, Qwen4 IQ2_XS and its Uncensored build can use system RAM
-for CPU offload. With 16 GiB of RAM the picker offers both. With 8 GiB it
-falls back to Qwen3.5 4B and LFM3 1.7B Uncensored. Shared GPU memory
-counts once. The 24 GiB tiers offer LFM2.5 24B Uncensored.
+Each tier pins three distinct downloads. Qwen4 and Inkling recommendations use
+AtomicChat Uncensored builds. On an 8 GiB card with 16 GiB of RAM the picker
+offers LFM3 1.7B, Qwen4 Uncensored IQ2_XS and Inkling 2 Mini Uncensored IQ2_S.
+With 8 GiB of RAM the last two slots fall back to Qwen3.5 4B and LFM3 1.7B
+Uncensored. Shared GPU memory counts once. The 24 GiB tiers also offer
+LFM2.5 24B Uncensored.
 
 [File evidence](.github/fixtures/high-tier-files.json) records exact HF file
 sizes, revision ids, LFS hashes, and the date of each selection, including every shard.
