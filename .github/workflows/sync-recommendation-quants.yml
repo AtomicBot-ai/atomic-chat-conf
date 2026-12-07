@@ -44,11 +44,11 @@ jobs:
       - name: Verify and publish the catalog
         if: steps.discover.outputs.changed == 'true'
         run: |
-          node .github/scripts/export-model-catalog.mjs
+          # make validate checks legacy projections without reserializing their pinned bytes.
           make validate
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- models/catalog.json models/recommended.json models/staff-picks.json .github/fixtures/strata/legacy-snapshot.json
+          git add -- models/catalog.json .github/fixtures/strata/legacy-snapshot.json
           git commit -m 'Update GGUF files for Hub recommendations'
           git push
 
