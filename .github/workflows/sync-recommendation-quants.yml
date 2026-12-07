@@ -1,0 +1,59 @@
+name: Sync recommendation quants
+
+on:
+  schedule:
+    - cron: '17 */12 * * *'
+  workflow_dispatch:
+  repository_dispatch:
+    types: [model-published]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-recommendation-quants
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Discover new GGUF files
+        id: discover
+        run: |
+          status=0
+          node .github/scripts/sync-recommendation-quants.mjs || status=$?
+          case "$status" in
+            0|2) echo "status=$status" >> "$GITHUB_OUTPUT" ;;
+            *) exit "$status" ;;
+          esac
+          if ! git diff --quiet -- models/catalog.json; then
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Verify and publish the catalog
+        if: steps.discover.outputs.changed == 'true'
+        run: |
+          node .github/scripts/export-model-catalog.mjs
+          make validate
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- models/catalog.json models/recommended.json models/staff-picks.json .github/fixtures/strata/legacy-snapshot.json
+          git commit -m 'Update GGUF files for Hub recommendations'
+          git push
+
+      - name: Report repositories that could not be refreshed
+        if: steps.discover.outputs.status == '2'
+        run: |
+          echo 'Some repositories kept their pinned revision. See the discovery log.'
+          exit 1

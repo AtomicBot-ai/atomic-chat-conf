@@ -8,24 +8,14 @@ import { parseAtomicModelCatalog, projectAtomicModelCollection } from '../fixtur
 import { validateCatalog, projectCollection } from './model-catalog.mjs'
 import { projectStrata } from './strata-catalog.mjs'
 import { checkStrataManifest } from './strata-manifest-check.mjs'
+import { withoutStrata as legacyCatalog } from './strata-legacy-catalog.mjs'
 import { canonicalJSON } from './runtime-descriptor-immutability.mjs'
 
 const read = path => JSON.parse(readFileSync(path, 'utf8'))
 const hash = bytes => createHash('sha256').update(bytes).digest('hex')
 const snapshot = read('.github/fixtures/strata/legacy-snapshot.json')
 const current = () => read('models/catalog.json')
-const withoutStrata = () => {
-  const data = current()
-  for (const [id, model] of Object.entries(data.models)) if (['strata', 'strata-cuda', 'strata-profile'].includes(model.kind) || (model.kind === 'auxiliary' && ['dspark', 'lora'].includes(model.definition.method))) delete data.models[id]
-  // The Atomic Engine collection and its Qwen4 file selection were added after this snapshot.
-  delete data.collections['atomic-engine-models']
-  delete data.models['chat:AtomicChat/Qwen4-35B-A3B-GGUF'].variants['atomic-engine']
-  delete data.models['chat:AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF'].variants['atomic-engine']
-  delete data.collections['strata-models']
-  delete data.collections['strata-cuda-models']
-  delete data.collections['strata-profile-models']
-  return data
-}
+const withoutStrata = () => legacyCatalog(current())
 
 test('strata-catalog-compat: existing catalog and every legacy export retain the pinned base bytes', () => {
   assert.equal(hash(canonicalJSON(withoutStrata())), snapshot.catalog_without_strata_sha256)

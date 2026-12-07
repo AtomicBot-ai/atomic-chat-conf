@@ -19,6 +19,8 @@ Their schemas carry `deprecated: true` as an editor annotation. The data files r
 
 Edit `catalog.json`, update selected HF metadata with `.github/scripts/refresh-model-catalog.mjs` when needed, then run `node .github/scripts/export-model-catalog.mjs` from the repository root. Run `make validate`; it checks semantic equality offline. Client bundled copies are generated with the same command's `--baseline` option.
 
+The **Sync recommendation quants** GitHub Actions workflow scans the GGUF chat repositories referenced by staff picks, recommendations and hardware tiers every 12 hours. It also accepts a manual run or a `model-published` repository dispatch to this repository. A successful update appends GGUF weights and projectors from one HF commit, preserves the curated default quants and engine file lists, and publishes the validated catalog to the default branch. If a pinned file changed or a shard set is incomplete, the job reports the affected repository and retains its previous revision. Other repositories can still update in that run.
+
 Deprecation ends independent authoring, not client support. Do not remove exports or stop generating them until a separate change explicitly ends support for every consumer. The core's Prism compatibility reader still consumes its generated export.
 
 Mobile catalogs and versioned engine/runtime descriptors retain their own supported contracts.

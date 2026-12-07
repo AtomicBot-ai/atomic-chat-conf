@@ -183,7 +183,7 @@ validate:
 	node --test .github/scripts/fastflowlm-candidates.test.mjs
 	node --test .github/scripts/fastflowlm-production.test.mjs
 	node .github/scripts/fastflowlm-manifest-check.mjs
-	node --test .github/scripts/model-catalog.test.mjs
+	node --test .github/scripts/model-catalog.test.mjs .github/scripts/sync-recommendation-quants.test.mjs
 	node .github/scripts/export-model-catalog.mjs --check
 	npx --yes ajv-cli@5 validate -s models/schema.catalog.json -d models/catalog.json --strict=false
 	node --test .github/scripts/recommendation-tiers.test.mjs
