@@ -187,16 +187,20 @@ jobs:
             }
           }
 
-          // The low-spec list REPLACES the standard one on clients that predate
-          // `tiers`, so a model in both would be offered on hardware the other
-          // list says it is wrong for.
+          // Older clients select one list. A shared recommendation must use a
+          // download already curated for one of the low-memory hardware tiers.
           const standard = new Set(
             (data.recommendations ?? []).map((r) => r.model_name)
           )
+          const lowMemoryPins = ['cpu_only', 'vram_2', 'vram_4', 'unified_8']
+            .flatMap((tier) => data.tiers?.[tier] ?? [])
           for (const r of data.low_spec_recommendations ?? []) {
-            if (standard.has(r.model_name)) {
+            if (standard.has(r.model_name) && !lowMemoryPins.some((pin) =>
+              pin.model_name === r.model_name && pin.quant === r.quant &&
+              pin.mmproj_quant === r.mmproj_quant
+            )) {
               errors.push(
-                `${r.model_name} appears in both recommendation lists`
+                `Shared recommendation ${r.model_name} has no matching low-memory pin`
               )
             }
           }
