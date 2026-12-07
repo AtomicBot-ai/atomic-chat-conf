@@ -1,7 +1,7 @@
 {
   "$schema": "./schema.catalog.json",
   "schema_version": 1,
-  "updated_at": "2026-12-05T20:25:00Z",
+  "updated_at": "2026-12-07T11:56:57.800Z",
   "models": {
     "chat:AtomicChat/Qwen4-35B-A3B-GGUF": {
       "kind": "chat",
@@ -17,7 +17,7 @@
           "vision"
         ],
         "order": -2,
-        "revision": "14326d2a629c7cce4c7a60edd5414a91cfa5ea83"
+        "revision": "ff74f23a1e0fba9f1c1e85a26db05fd56d7e9c55"
       },
       "omit_revisions": [
         "revision"
@@ -143,6 +143,136 @@
           "size": 899283104,
           "sha256": "2cbab98319622627295d8bc182e79e504e5417c868633119fe1c0037561f1855",
           "model_id": "mmproj-Qwen4-35B-A3B-F16"
+        },
+        {
+          "path": "Qwen4-35B-A3B-AD-IQ1-Quality-v2.gguf",
+          "size": 21271187744,
+          "sha256": "005b4831f4eb3cfac988137978aaa7ada67124b1e6198cac2036996d8615e076"
+        },
+        {
+          "path": "Qwen4-35B-A3B-AD-IQ1-Quality.gguf",
+          "size": 21271187744,
+          "sha256": "b4280dd15c96e190e1c18cf1ae44ddb9d8c94c2542f2d603516a4f91b4ec27f4"
+        },
+        {
+          "path": "Qwen4-35B-A3B-AD-IQ2-Quality-v2.gguf",
+          "size": 23393335584,
+          "sha256": "aa44944b7a419025d74c374946d73fc3c386e645e11960d7e6ae07abb01c8183"
+        },
+        {
+          "path": "Qwen4-35B-A3B-AD-IQ2-Quality.gguf",
+          "size": 23395432736,
+          "sha256": "40d827841887597c5cdb8e4f842561541671685945244756a3e8ab2b4e6f5f06"
+        },
+        {
+          "path": "Qwen4-35B-A3B-AD-IQ4_XS-v2.gguf",
+          "size": 35428143392,
+          "sha256": "b6063d1bc0101304ba9167d992ad7f9317da6bf95a3a7ebc7cfb2451ad24ceb1"
+        },
+        {
+          "path": "Qwen4-35B-A3B-AD-Q4-Quality.gguf",
+          "size": 36230934816,
+          "sha256": "f7b2efffe0e6e33266a730fa6363320f06aed3a1956bf73870849e8883d9430d"
+        },
+        {
+          "path": "Qwen4-35B-A3B-AD-Q4_K_M-Compact-v2.gguf",
+          "size": 36015345952,
+          "sha256": "5ed727a35b56102981f9a641149f95eb9b157e88d959fa5e10b2c46711847e4b"
+        },
+        {
+          "path": "Qwen4-35B-A3B-AD-Q4_K_M-v2.gguf",
+          "size": 38575968544,
+          "sha256": "33efeeea5a2053e0c886891d73798ecc06a473af5cb45e434fa131a381d16099"
+        },
+        {
+          "path": "split-ple/AD-IQ1-PLE4-Mixed-v1/Qwen4-35B-A3B-AD-IQ1-PLE4-Mixed-v1-00001-of-00002.gguf",
+          "size": 9750634592,
+          "sha256": "3955d16b75aa364f8778d66445c8be48f73d6e22444c21a7dabd2a887a0ae603"
+        },
+        {
+          "path": "split-ple/AD-IQ1-PLE4-Mixed-v1/Qwen4-35B-A3B-AD-IQ1-PLE4-Mixed-v1-00002-of-00002.gguf",
+          "size": 11520258240,
+          "sha256": "91833b8dc44bf4fb8fea11e86a67025c8dafe12b38bdf29aa80350a3918097f3"
+        },
+        {
+          "path": "split-ple/AD-IQ1-Quality-v3/Qwen4-35B-A3B-AD-IQ1-Quality-v3-00001-of-00002.gguf",
+          "size": 15511058720,
+          "sha256": "901d1020f92ca446a75c6d198b0e1e154bd26b78bc6a09cd866f03017efd3784"
+        },
+        {
+          "path": "split-ple/AD-IQ1-Quality-v3/Qwen4-35B-A3B-AD-IQ1-Quality-v3-00002-of-00002.gguf",
+          "size": 5760129216,
+          "sha256": "e7e7b2af14b9009b420b13f3818c7304644482188b6bd83efaf20ae4260998bb"
+        },
+        {
+          "path": "split-ple/AD-IQ1-Quality-v4/Qwen4-35B-A3B-AD-IQ1-Quality-v4-00001-of-00002.gguf",
+          "size": 15511058720,
+          "sha256": "e93475732ddbd1dc5d9b41015eb38ea37ebaf49a6ee2cd835e57ca917b65f6c9"
+        },
+        {
+          "path": "split-ple/AD-IQ1-Quality-v4/Qwen4-35B-A3B-AD-IQ1-Quality-v4-00002-of-00002.gguf",
+          "size": 5760129216,
+          "sha256": "e7e7b2af14b9009b420b13f3818c7304644482188b6bd83efaf20ae4260998bb"
+        },
+        {
+          "path": "split-ple/AD-IQ2-PLE4-Mixed-v1/Qwen4-35B-A3B-AD-IQ2-PLE4-Mixed-v1-00001-of-00002.gguf",
+          "size": 11870666848,
+          "sha256": "069079af4d06ee381a208b2933b7e126b7e3b837cafd3d76e5d7497d6d72b09f"
+        },
+        {
+          "path": "split-ple/AD-IQ2-PLE4-Mixed-v1/Qwen4-35B-A3B-AD-IQ2-PLE4-Mixed-v1-00002-of-00002.gguf",
+          "size": 11520258240,
+          "sha256": "91833b8dc44bf4fb8fea11e86a67025c8dafe12b38bdf29aa80350a3918097f3"
+        },
+        {
+          "path": "split-ple/AD-IQ2-Quality-v3/Qwen4-35B-A3B-AD-IQ2-Quality-v3-00001-of-00002.gguf",
+          "size": 17633206560,
+          "sha256": "955a9699add91ca29c4aa5378ed8e93a227a1c6fe5c1aec07fa855df99d72678"
+        },
+        {
+          "path": "split-ple/AD-IQ2-Quality-v3/Qwen4-35B-A3B-AD-IQ2-Quality-v3-00002-of-00002.gguf",
+          "size": 5760129216,
+          "sha256": "e7e7b2af14b9009b420b13f3818c7304644482188b6bd83efaf20ae4260998bb"
+        },
+        {
+          "path": "split-ple/AD-IQ2_XS/Qwen4-35B-A3B-AD-IQ2_XS-PLE-00001-of-00002.gguf",
+          "size": 12709689632,
+          "sha256": "aee3302719c1b15a98d1e4bceb8c24b7b5711a7a70d73dcf3fde92b4c900b2f0"
+        },
+        {
+          "path": "split-ple/AD-IQ2_XS/Qwen4-35B-A3B-AD-IQ2_XS-PLE-00002-of-00002.gguf",
+          "size": 11520258240,
+          "sha256": "864fccf96080ea16aad8d15b85bab4fdae8a193b28ff44f6907bf6b3f1f1fae2"
+        },
+        {
+          "path": "split-ple/AD-Q4-Quality/Qwen4-35B-A3B-AD-Q4-Quality-00001-of-00002.gguf",
+          "size": 24710676768,
+          "sha256": "9c1d7ba55ef421149a99e66a1c55385ca8e2ecbbe6664c42f8a8da76f42133cb"
+        },
+        {
+          "path": "split-ple/AD-Q4-Quality/Qwen4-35B-A3B-AD-Q4-Quality-00002-of-00002.gguf",
+          "size": 11520258240,
+          "sha256": "87f93c3fa7af32de696c7d4442e76a193217ffc8ea75f7839930dc4180dc4a13"
+        },
+        {
+          "path": "split-ple/AD-Q5-Quality/Qwen4-35B-A3B-AD-Q5-Quality-00001-of-00002.gguf",
+          "size": 31664685344,
+          "sha256": "4028501a2d35029393d586c0d9b44c6e756e2b38d7118d8d580e9c9bac9c680d"
+        },
+        {
+          "path": "split-ple/AD-Q5-Quality/Qwen4-35B-A3B-AD-Q5-Quality-00002-of-00002.gguf",
+          "size": 11520258240,
+          "sha256": "87f93c3fa7af32de696c7d4442e76a193217ffc8ea75f7839930dc4180dc4a13"
+        },
+        {
+          "path": "split-ple/AD-Q6-Quality/Qwen4-35B-A3B-AD-Q6-Quality-00001-of-00002.gguf",
+          "size": 36820926752,
+          "sha256": "ddaa738dc7f9505bd535ebfe8a2168513f2e34411f7e7d08798732568ee2b80e"
+        },
+        {
+          "path": "split-ple/AD-Q6-Quality/Qwen4-35B-A3B-AD-Q6-Quality-00002-of-00002.gguf",
+          "size": 15360344256,
+          "sha256": "769699c9873ea2d0e349315ccf3e75024e302c54a57fb6d240a701634bf60c6a"
         }
       ],
       "metadata": {
@@ -180,7 +310,7 @@
           "vision"
         ],
         "order": -1,
-        "revision": "7093e13efd2af1b1f07f020e6f8b34f5226e11b5"
+        "revision": "ba0c5c9d155d34392e68273e50d182deee651f1d"
       },
       "omit_revisions": [
         "revision"
@@ -278,6 +408,11 @@
           "size": 899283104,
           "sha256": "2cbab98319622627295d8bc182e79e504e5417c868633119fe1c0037561f1855",
           "model_id": "mmproj-Qwen4-35B-A3B-F16"
+        },
+        {
+          "path": "Qwen4-35B-A3B-Uncensored-LoRA.gguf",
+          "size": 107287392,
+          "sha256": "d9f44af775ba702c6f4ca89febedff25b2823865fab25c85a33622df9ffc9042"
         }
       ],
       "metadata": {
@@ -14926,7 +15061,7 @@
           "width": 2048,
           "height": 2048,
           "sigmas": [
-            1.0,
+            1,
             0.9675236940383911,
             0.8875485062599182,
             0.75,
@@ -15058,7 +15193,7 @@
           "width": 2048,
           "height": 2048,
           "sigmas": [
-            1.0,
+            1,
             0.984753,
             0.967905,
             0.951688,
@@ -19493,10 +19628,10 @@
         "featured": true,
         "default_packing": "pq2_0",
         "sampling": {
-          "temperature": 1.0,
+          "temperature": 1,
           "top_p": 0.95,
           "top_k": 20,
-          "min_p": 0.0
+          "min_p": 0
         },
         "default_ctx": 16384,
         "files": [
@@ -19610,10 +19745,10 @@
         "revision": "500fdfc33ca0baaa2e59230b8d20a9062ab188fa",
         "default_packing": "ptq1_0",
         "sampling": {
-          "temperature": 1.0,
+          "temperature": 1,
           "top_p": 0.95,
           "top_k": 20,
-          "min_p": 0.0
+          "min_p": 0
         },
         "default_ctx": 16384,
         "files": [
@@ -19663,7 +19798,7 @@
         "featured": true,
         "default_packing": "pq2_0",
         "sampling": {
-          "temperature": 1.0,
+          "temperature": 1,
           "top_p": 0.95,
           "top_k": 20,
           "min_p": 0.05
@@ -19748,10 +19883,10 @@
         "revision": "5b2abb02362efbed46bbe204014b02837778b2c2",
         "default_packing": "pq2_0",
         "sampling": {
-          "temperature": 1.0,
+          "temperature": 1,
           "top_p": 0.95,
           "top_k": 20,
-          "min_p": 0.0
+          "min_p": 0
         },
         "default_ctx": 16384,
         "files": [
@@ -19855,10 +19990,10 @@
         "revision": "8d6557168168f91ea6697a4a49ed2ef622b53adb",
         "default_packing": "pq2_0",
         "sampling": {
-          "temperature": 1.0,
+          "temperature": 1,
           "top_p": 0.95,
           "top_k": 20,
-          "min_p": 0.0
+          "min_p": 0
         },
         "default_ctx": 32768,
         "files": [
@@ -19962,10 +20097,10 @@
         "revision": "683f7be2629342a50987627b40881e54761a2430",
         "default_packing": "pq2_0",
         "sampling": {
-          "temperature": 1.0,
+          "temperature": 1,
           "top_p": 0.95,
           "top_k": 20,
-          "min_p": 0.0
+          "min_p": 0
         },
         "default_ctx": 32768,
         "files": [
