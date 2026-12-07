@@ -1,13 +1,13 @@
 {
   "$schema": "./schema.json",
   "schema_version": 1,
-  "updated_at": "2026-12-07T15:10:37Z",
-  "version": "2.6.5",
-  "tag": "v2.6.5",
-  "release_url": "https://github.com/AtomicBot-ai/Atomic-Chat/releases/tag/v2.6.5",
+  "updated_at": "2026-12-07T18:11:07Z",
+  "version": "2.6.6",
+  "tag": "v2.6.6",
+  "release_url": "https://github.com/AtomicBot-ai/Atomic-Chat/releases/tag/v2.6.6",
   "downloads": {
-    "macos": "https://github.com/AtomicBot-ai/Atomic-Chat/releases/download/v2.6.5/Atomic.Chat_2.6.5_universal.dmg",
-    "windows": "https://github.com/AtomicBot-ai/Atomic-Chat/releases/download/v2.6.5/Atomic.Chat_2.6.5_x64-setup.exe",
-    "linux": "https://github.com/AtomicBot-ai/Atomic-Chat/releases/download/v2.6.5/Atomic.Chat_2.6.5_amd64.AppImage"
+    "macos": "https://github.com/AtomicBot-ai/Atomic-Chat/releases/download/v2.6.6/Atomic.Chat_2.6.6_universal.dmg",
+    "windows": "https://github.com/AtomicBot-ai/Atomic-Chat/releases/download/v2.6.6/Atomic.Chat_2.6.6_x64-setup.exe",
+    "linux": "https://github.com/AtomicBot-ai/Atomic-Chat/releases/download/v2.6.6/Atomic.Chat_2.6.6_amd64.AppImage"
   }
 }
