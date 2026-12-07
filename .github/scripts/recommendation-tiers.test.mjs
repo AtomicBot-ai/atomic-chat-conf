@@ -10,13 +10,13 @@ const staffPicks = read('../../models/staff-picks.json')
 const GiB = 1024 ** 3
 // Same nominal-128 tolerance and memory-pool limits as the client.
 const cases = [
-  ['64', 48.5, 49, 'AtomicChat/Qwen3.6-35B-A3B-GGUF', 'Q6_K', 'Q4_K_M'],
-  ['64_plus', 64.5, 65, 'Qwen/Qwen3-Coder-Next-GGUF', 'Q4_K_M', 'Q6_K'],
-  ['128', 127.5, 127, 'unsloth/gpt-oss-120b-GGUF', 'Q8_0', 'Q8_0'],
-  ['128_plus', 128.5, 129, 'unsloth/NVIDIA-Nemotron-3-Super-120B-A12B-GGUF', 'Q4_K_M', 'Q8_0'],
+  ['64', 48.5, 49, 'AtomicChat/Qwen4-35B-A3B-GGUF', 'Q4_K_M'],
+  ['64_plus', 64.5, 65, 'AtomicChat/Qwen4-35B-A3B-GGUF', 'Q6_K'],
+  ['128', 127.5, 127, 'AtomicChat/Ling-3.0-flash-GGUF', 'IQ4_XS'],
+  ['128_plus', 128.5, 129, 'unsloth/NVIDIA-Nemotron-3-Super-120B-A12B-GGUF', 'Q4_K_M'],
 ]
 
-for (const [suffix, unifiedMin, vramMin, repo, pin, visionPin] of cases) {
+for (const [suffix, unifiedMin, vramMin, repo, pin] of cases) {
   for (const pool of ['unified', 'vram']) {
     const tier = `${pool}_${suffix}`
     test(`${tier}: ordered lead, alternatives, vision, and worst-edge fit`, () => {
@@ -24,9 +24,11 @@ for (const [suffix, unifiedMin, vramMin, repo, pin, visionPin] of cases) {
       const list = manifest.tiers[tier]
       assert.equal(list[0].model_name, repo)
       assert.equal(list[0].quant, pin)
-      assert.ok(list.length >= 3)
+      assert.equal(list.length, 3)
       assert.equal(new Set(list.map((r) => r.model_name)).size, list.length)
-      assert.ok(list.some((r) => r.model_name === 'AtomicChat/gemma-4-31B-it-GGUF' && r.quant === visionPin && r.mmproj_quant === 'F16'))
+      for (const family of ['Qwen4-35B-A3B', 'Qwen4-35B-A3B-Uncensored']) {
+        assert.ok(list.some((r) => r.model_name === `AtomicChat/${family}-GGUF` && r.mmproj_quant === 'F16'))
+      }
       for (const rec of list) {
         assert.ok(staffPicks.picks.some((m) => m.model_name === rec.model_name), 'candidate must come from local catalog')
         const proof = evidence.models.find((m) => m.repo === rec.model_name)
@@ -63,13 +65,24 @@ for (const model of evidence.models) {
       }
     }
     for (const projector of model.projectors) {
-      assert.match(projector.path, /^mmproj.*-f16\.gguf$/)
+      assert.match(projector.path, /^mmproj.*-f16\.gguf$/i)
       assert.equal(projector.pin, 'F16')
       assert.ok(projector.size > 0)
       assert.match(projector.sha256, /^[a-f0-9]{64}$/)
     }
   })
 }
+
+test('all desktop tiers pin two standard downloads and a first-party Uncensored alternative', () => {
+  for (const [tier, list] of Object.entries(manifest.tiers)) {
+    assert.equal(list.length, 3, tier)
+    assert.ok(list.slice(0, 2).every(r => !/Uncensored/i.test(r.model_name)), tier)
+    assert.match(list[2].model_name, /^AtomicChat\/(Qwen4|LFM).*?-Uncensored-GGUF$/, tier)
+    assert.ok(list.every(r => r.quant && !r.model_name.includes('Ornith')), tier)
+  }
+  assert.ok(manifest.recommendations.every(r => !r.model_name.includes('Ornith')))
+  assert.ok(manifest.recommendations.some(r => r.model_name === 'AtomicChat/LFM3-1.7B-Uncensored-GGUF'))
+})
 
 test('additive vocabulary keeps schema v1 and all existing ids', () => {
   assert.equal(manifest.schema_version, 1)

@@ -1,7 +1,7 @@
 {
   "$schema": "./schema.staff-picks.json",
   "schema_version": 1,
-  "updated_at": "2026-12-04T13:06:08Z",
+  "updated_at": "2026-12-07T10:58:36Z",
   "picks": [
     {
       "model_name": "AtomicChat/Qwen4-35B-A3B-GGUF",
@@ -14,7 +14,7 @@
         "general",
         "vision"
       ],
-      "order": -2
+      "order": -20
     },
     {
       "model_name": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
@@ -26,7 +26,231 @@
         "general",
         "vision"
       ],
-      "order": -1
+      "order": -19
+    },
+    {
+      "model_name": "AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
+      "title": "Inkling 2 Mini Uncensored",
+      "format": "gguf",
+      "categories": [
+        "general",
+        "vision"
+      ],
+      "order": -18
+    },
+    {
+      "model_name": "AtomicChat/LFM2.5-24B-A2B-Uncensored-GGUF",
+      "title": "LFM2.5 24B A2B Uncensored",
+      "format": "gguf",
+      "categories": [
+        "general",
+        "multilingual"
+      ],
+      "order": -17,
+      "icon": "lfm"
+    },
+    {
+      "model_name": "AtomicChat/MiniCPM-V-4.7-35B-A3B-Uncensored-GGUF",
+      "title": "MiniCPM-V 4.7 35B A3B Uncensored",
+      "format": "gguf",
+      "categories": [
+        "general",
+        "vision",
+        "reasoning"
+      ],
+      "order": -16
+    },
+    {
+      "model_name": "AtomicChat/Qwen3.8-Flash-Next-GGUF",
+      "title": "Qwen3.8 Flash Next",
+      "format": "gguf",
+      "categories": [
+        "general",
+        "vision"
+      ],
+      "order": -15,
+      "icon": "qwen"
+    },
+    {
+      "model_name": "AtomicChat/Inkling-2-Mini-GGUF",
+      "title": "Inkling 2 Mini",
+      "format": "gguf",
+      "categories": [
+        "general",
+        "vision",
+        "reasoning"
+      ],
+      "order": -14
+    },
+    {
+      "model_name": "AtomicChat/LFM3-1.7B-Uncensored-GGUF",
+      "title": "LFM3 1.7B Uncensored",
+      "format": "gguf",
+      "categories": [
+        "general",
+        "compact"
+      ],
+      "order": -13,
+      "icon": "lfm"
+    },
+    {
+      "model_name": "AtomicChat/Ripple-65B-Preview-GGUF",
+      "title": "Ripple 65B Preview",
+      "format": "gguf",
+      "categories": [
+        "coding"
+      ],
+      "order": -12
+    },
+    {
+      "model_name": "AtomicChat/Qwen3.8-Flash-Next-Uncensored-GGUF",
+      "title": "Qwen3.8 Flash Next Uncensored",
+      "format": "gguf",
+      "categories": [
+        "general",
+        "vision"
+      ],
+      "order": -11,
+      "icon": "qwen"
+    },
+    {
+      "model_name": "AtomicChat/Qwen3.8-27B-Uncensored-GGUF",
+      "title": "Qwen3.8 27B Uncensored",
+      "format": "gguf",
+      "categories": [
+        "general",
+        "vision",
+        "reasoning"
+      ],
+      "order": -10,
+      "icon": "qwen"
+    },
+    {
+      "model_name": "AtomicChat/LFM2.5-24B-A2B-GGUF",
+      "title": "LFM2.5 24B A2B",
+      "format": "gguf",
+      "categories": [
+        "general",
+        "multilingual"
+      ],
+      "order": -9,
+      "icon": "lfm"
+    },
+    {
+      "model_name": "AtomicChat/LFM3-1.7B-GGUF",
+      "title": "LFM3 1.7B",
+      "format": "gguf",
+      "categories": [
+        "general",
+        "compact",
+        "multilingual"
+      ],
+      "order": -8,
+      "icon": "lfm"
+    },
+    {
+      "model_name": "AtomicChat/Laguna-XS-2.1-MLX-8bit",
+      "title": "Laguna XS 2.1 · MLX 8-bit",
+      "format": "mlx",
+      "categories": [
+        "coding"
+      ],
+      "order": -7,
+      "icon": "poolside",
+      "platforms": [
+        "macos"
+      ],
+      "description_key": "hub:recForMlx"
+    },
+    {
+      "model_name": "AtomicChat/Qwen3.8-27B-MLX-AD-3.70bpw-DWQ-13.4GB",
+      "title": "Qwen3.8 27B · MLX 3.70 bpw DWQ",
+      "format": "mlx",
+      "categories": [
+        "general",
+        "vision"
+      ],
+      "order": -6,
+      "icon": "qwen",
+      "platforms": [
+        "macos"
+      ],
+      "description_key": "hub:recForMlx"
+    },
+    {
+      "model_name": "AtomicChat/Qwen3.8-27B-MLX-AD-4.50bpw-DWQ-16.0GB",
+      "title": "Qwen3.8 27B · MLX 4.50 bpw DWQ",
+      "format": "mlx",
+      "categories": [
+        "general",
+        "vision"
+      ],
+      "order": -5,
+      "icon": "qwen",
+      "platforms": [
+        "macos"
+      ],
+      "description_key": "hub:recForMlx"
+    },
+    {
+      "model_name": "AtomicChat/Qwen3.8-27B-MLX-AD-5.00bpw-DWQ-17.7GB",
+      "title": "Qwen3.8 27B · MLX 5.00 bpw DWQ",
+      "format": "mlx",
+      "categories": [
+        "general",
+        "vision"
+      ],
+      "order": -4,
+      "icon": "qwen",
+      "platforms": [
+        "macos"
+      ],
+      "description_key": "hub:recForMlx"
+    },
+    {
+      "model_name": "AtomicChat/Qwen3.8-27B-MLX-AD-3.50bpw-DWQ-12.7GB",
+      "title": "Qwen3.8 27B · MLX 3.50 bpw DWQ",
+      "format": "mlx",
+      "categories": [
+        "general",
+        "vision"
+      ],
+      "order": -3,
+      "icon": "qwen",
+      "platforms": [
+        "macos"
+      ],
+      "description_key": "hub:recForMlx"
+    },
+    {
+      "model_name": "AtomicChat/Qwen3.8-27B-MLX-AD-3.80bpw-DWQ-13.7GB",
+      "title": "Qwen3.8 27B · MLX 3.80 bpw DWQ",
+      "format": "mlx",
+      "categories": [
+        "general",
+        "vision"
+      ],
+      "order": -2,
+      "icon": "qwen",
+      "platforms": [
+        "macos"
+      ],
+      "description_key": "hub:recForMlx"
+    },
+    {
+      "model_name": "AtomicChat/Qwen3.8-27B-MLX-5bit",
+      "title": "Qwen3.8 27B · MLX 5-bit",
+      "format": "mlx",
+      "categories": [
+        "general",
+        "vision"
+      ],
+      "order": -1,
+      "icon": "qwen",
+      "platforms": [
+        "macos"
+      ],
+      "description_key": "hub:recForMlx"
     },
     {
       "model_name": "AtomicChat/Qwen3.8-27B-GGUF",
@@ -605,23 +829,6 @@
         "tools"
       ],
       "order": 150
-    },
-    {
-      "model_name": "AtomicChat/Laguna-S-2.1-MLX-4bit",
-      "title": "Laguna S 2.1 (MLX)",
-      "summary": "Poolside's Laguna S, built around software engineering work.",
-      "description_key": "hub:recForMlx",
-      "icon": "poolside",
-      "format": "mlx",
-      "categories": [
-        "coding",
-        "reasoning",
-        "tools"
-      ],
-      "platforms": [
-        "macos"
-      ],
-      "order": 155
     },
     {
       "model_name": "prism-ml/Bonsai-27B-gguf",

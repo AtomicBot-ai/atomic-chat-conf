@@ -345,19 +345,28 @@ Ship the client with the new vocabulary before publishing this manifest;
 schema version stays 1 because old clients ignore unknown tier keys and keep
 using `*_64_plus` and the original recommendation lists.
 
-Each high tier has an ordered lead, a Gemma 4 31B vision alternative with its
-F16 projector pinned, and another text/coding option. The larger options trade
-memory and download size for model capacity; this is not a throughput ranking.
-The AtomicChat Qwen3.6 mirrors have no projector and are offered for text.
+Each tier pins two standard downloads followed by an AtomicChat Uncensored model.
+The desktop picker fills unavailable slots from the pinned recommendation pool.
+On an 8 GiB card, Qwen4 IQ2_XS and its Uncensored build can use system RAM
+for CPU offload. With 16 GiB of RAM the picker offers both. With 8 GiB it
+falls back to Qwen3.5 4B and LFM3 1.7B Uncensored. Shared GPU memory
+counts once. The 24 GiB tiers offer LFM2.5 24B Uncensored.
 
 [File evidence](.github/fixtures/high-tier-files.json) records exact HF file
-sizes, revision ids, and LFS hashes checked on 2026-09-17, including every shard.
+sizes, revision ids, LFS hashes, and the date of each selection, including every shard.
 `node --test .github/scripts/recommendation-tiers.test.mjs` checks the pins,
 complete shard sets, local catalog membership, and weight-plus-projector fit
 at each tier's lower edge. macOS's load ceiling is 85% of unified memory;
 weights within 50% are comfortable by the client rule. Other platforms use the
 whole pool before warning about spill. Neither rule guarantees runtime fit at
 arbitrary context lengths. Refresh the evidence when rotating these choices.
+
+The December 2026 refresh uses the [December 1 Hub download snapshot](https://huggingface.co/datasets/cfahlgren1/hub-stats/tree/9e96c0a7630e523e44515b294700190788a5457d)
+to select AtomicChat chat GGUF builds with at least 50,000 monthly downloads for
+Staff Picks. Dedicated Strata, Prism and media models have their own catalogs.
+The hardware tiers also include smaller standard builds from the selected families.
+Inkling leads the 16 and 24 GiB tiers. Qwen4 leads the 32 through
+sub-128 GiB tiers, and Ling 3.0 Flash leads the nominal 128 GiB tier.
 
 ### How to add or update a recommendation
 
@@ -3477,8 +3486,12 @@ In r3, Qwen4 35B A3B offers AD-IQ2_XS, AD-IQ3_S and AD-Q4_K_M-Compact.
 Qwen4 35B A3B Uncensored offers AD-IQ2_XS and AD-IQ3_S. Both Uncensored files
 have the same tokenizer, architecture metadata and tensor names, shapes and types
 as their corresponding base quants. Each has its own immutable file hash.
-The Hub also lists GGUF cards from the optional `atomic-engine-discovery` collection.
-These entries reference pinned weights documented by the native engine. The Run action
+The Hub filter takes its other GGUF choices from the `strata-poly` families
+in the setup catalog of the pinned Atomic Engine release. A split weight set
+counts as one choice. Prefer an AtomicChat release of the same checkpoint and
+quant when its weight layout matches the loader. Use the discovery variant's
+`files` list when a shared repository also contains other weights.
+Keep the upstream source for sizes with a different layout. The Run action
 and release generator use only `atomic-engine-models`.
 Publish a qualified build by appending a release to
 [the manifest](backends/atomic-engine-manifest.json) following

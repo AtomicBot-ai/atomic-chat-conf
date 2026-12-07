@@ -135,11 +135,12 @@ test('discovery weights have immutable downloads and grant no release eligibilit
     const card = catalog.models[model]
     assert.equal(card.format, 'gguf')
     assert.equal(card.kind, 'chat')
-    assert.equal(variant, 'default')
-    assert.ok(card.definition.summary && card.definition.title)
+    const selection = card.variants[variant]
+    const files = variant === 'default' ? card.files : selection.files.map((path) => card.files.find((f) => f.path === path))
+    assert.ok((selection.summary ?? card.definition.summary) && card.definition.title)
+    assert.ok(files.length > 0)
     assert.match(card.definition.revision, /^[a-f0-9]{40}$/)
-    assert.ok(card.files.length > 0)
-    for (const file of card.files) {
+    for (const file of files) {
       assert.match(file.path, /\.gguf$/i)
       assert.match(file.sha256, /^[a-f0-9]{64}$/)
       assert.ok(file.size > 0)

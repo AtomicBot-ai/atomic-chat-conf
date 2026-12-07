@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-09-17",
+  "checked_at": "2026-12-07",
   "source": "Official Hugging Face model API with blobs=true; candidates from models/staff-picks.json. Sizes are bytes; all shards are included.",
   "models": [
     {
@@ -195,6 +195,184 @@
         }
       ],
       "projectors": []
+    },
+    {
+      "repo": "AtomicChat/Ripple-65B-Preview-GGUF",
+      "revision": "df550a7178a87bbfb6ee2bdbd37603c553d536ee",
+      "quants": [
+        {
+          "pin": "IQ4_XS",
+          "files": [
+            {
+              "path": "Ripple-65B-Preview-AD-IQ4_XS.gguf",
+              "size": 38722143712,
+              "sha256": "e62460658fecffc968d9ac28f494115a1d98ec018d1332d955c579bcebba1406"
+            }
+          ]
+        }
+      ],
+      "projectors": [],
+      "checked_at": "2026-12-07"
+    },
+    {
+      "repo": "AtomicChat/Ling-3.0-flash-GGUF",
+      "revision": "b0d27aaa5c1bfbc97f353fcb740b286d1de4754e",
+      "quants": [
+        {
+          "pin": "IQ4_XS",
+          "files": [
+            {
+              "path": "AD-IQ4_XS/Ling-3.0-flash-AD-IQ4_XS-00001-of-00002.gguf",
+              "size": 44948178752,
+              "sha256": "19423bfae3a098ca242a9cef14db0907fc8dbaf96c8561d98d64c6c4d87c230a"
+            },
+            {
+              "path": "AD-IQ4_XS/Ling-3.0-flash-AD-IQ4_XS-00002-of-00002.gguf",
+              "size": 29904519488,
+              "sha256": "09d26321361b12a6afd2fa86263eb3964ec7314e415c88c04e3c74a379c49a17"
+            }
+          ]
+        }
+      ],
+      "projectors": [],
+      "checked_at": "2026-12-07"
+    },
+    {
+      "repo": "AtomicChat/Qwen4-35B-A3B-GGUF",
+      "revision": "ff74f23a1e0fba9f1c1e85a26db05fd56d7e9c55",
+      "quants": [
+        {
+          "pin": "Q4_K_M",
+          "files": [
+            {
+              "path": "Qwen4-35B-A3B-AD-Q4_K_M.gguf",
+              "size": 38576714016,
+              "sha256": "9afff24ac4f94c61e651919bf5344e4a846a501410580dde046f3ab27a5fd3e4"
+            }
+          ]
+        },
+        {
+          "pin": "Q6_K",
+          "files": [
+            {
+              "path": "Qwen4-35B-A3B-AD-Q6_K.gguf",
+              "size": 54142177568,
+              "sha256": "19b44b986064b65b1f0a50d46d64d6d686b4ff83f2774e8061be3adaa1234b0c"
+            }
+          ]
+        },
+        {
+          "pin": "Q8_0",
+          "files": [
+            {
+              "path": "Qwen4-35B-A3B-Q8_0-00001-of-00002.gguf",
+              "size": 38232744032,
+              "sha256": "d2723a46a39ce2bedd3f047a9e368bc7607b3be661f12cd1949eb43e5f24536d"
+            },
+            {
+              "path": "Qwen4-35B-A3B-Q8_0-00002-of-00002.gguf",
+              "size": 21760487648,
+              "sha256": "f1ff5ab69df9530bbb40f7a534550e861a1d7acc10c3358c06c486273bf069c6"
+            }
+          ]
+        }
+      ],
+      "projectors": [
+        {
+          "pin": "F16",
+          "path": "mmproj-Qwen4-35B-A3B-F16.gguf",
+          "size": 899283104,
+          "sha256": "2cbab98319622627295d8bc182e79e504e5417c868633119fe1c0037561f1855"
+        }
+      ]
+    },
+    {
+      "repo": "AtomicChat/Inkling-2-Mini-GGUF",
+      "revision": "c598e1f549dbd06b8a5bb3141ca82db88258cfc5",
+      "quants": [
+        {
+          "pin": "Q6_K",
+          "files": [
+            {
+              "path": "Inkling-2-Mini-AD-Q6_K.gguf",
+              "size": 23787472864,
+              "sha256": "aebacd9044a55c69e4139f8a03f4ccac049f927bacc1c24c756ca39a761df9d0"
+            }
+          ]
+        },
+        {
+          "pin": "Q8_0",
+          "files": [
+            {
+              "path": "Inkling-2-Mini-Q8_0.gguf",
+              "size": 27736934144,
+              "sha256": "11672c705f0de2805fc6f67b0f185fd8417b40363641b26eb2654ad1216b45f8"
+            }
+          ]
+        }
+      ],
+      "projectors": [
+        {
+          "pin": "F16",
+          "path": "mmproj-Inkling-2-Mini-F16.gguf",
+          "size": 639348448,
+          "sha256": "5a72e0b6e2bef13c3f455f4edb85df0c752b92ff76ab46af879eae088163efe6"
+        }
+      ]
+    },
+    {
+      "repo": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+      "revision": "ba0c5c9d155d34392e68273e50d182deee651f1d",
+      "quants": [
+        {
+          "pin": "Q4_K_M",
+          "files": [
+            {
+              "path": "Qwen4-35B-A3B-Uncensored-AD-Q4_K_M.gguf",
+              "size": 38576714016,
+              "sha256": "3081f7e216cc65e1d07073a7df90917a175cc1d36a00b6f2aac5676d2d3ec683"
+            }
+          ]
+        },
+        {
+          "pin": "Q6_K",
+          "files": [
+            {
+              "path": "Qwen4-35B-A3B-Uncensored-AD-Q6_K-00001-of-00002.gguf",
+              "size": 44791266816,
+              "sha256": "0de606d6c622fb7ebc0b4e74eb2c399a9906a186cf9937c1cdd440a0b19d5a25"
+            },
+            {
+              "path": "Qwen4-35B-A3B-Uncensored-AD-Q6_K-00002-of-00002.gguf",
+              "size": 9350910976,
+              "sha256": "b0506541f9047ddbf5ab21ee180814ddbe436e052317e28b19ec96930757e5de"
+            }
+          ]
+        },
+        {
+          "pin": "Q8_0",
+          "files": [
+            {
+              "path": "Qwen4-35B-A3B-Uncensored-Q8_0-00001-of-00002.gguf",
+              "size": 44911526656,
+              "sha256": "bd743b3b5e435820f241c6e7cfe049d4e0af2f297e3051c02c1ffb7fa442def3"
+            },
+            {
+              "path": "Qwen4-35B-A3B-Uncensored-Q8_0-00002-of-00002.gguf",
+              "size": 15081705184,
+              "sha256": "09fdad04ff92f07e5acac8cdf9824e214c79d14ec5c2467419ee0df0cc12cfb8"
+            }
+          ]
+        }
+      ],
+      "projectors": [
+        {
+          "pin": "F16",
+          "path": "mmproj-Qwen4-35B-A3B-F16.gguf",
+          "size": 899283104,
+          "sha256": "2cbab98319622627295d8bc182e79e504e5417c868633119fe1c0037561f1855"
+        }
+      ]
     }
   ]
 }

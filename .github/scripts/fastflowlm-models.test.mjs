@@ -193,19 +193,30 @@ test('all legacy payload bytes match the pre-FLM git baseline', () => {
     const path = `models/${name}.json`
     const before = spawnSync('git', ['show', `5741fd4:${path}`])
     assert.equal(before.status, 0)
-    if (name === 'staff-picks') {
+    if (name === 'recommended' || name === 'staff-picks') {
       const baseline = JSON.parse(before.stdout)
       const current = read(path)
-      const [featured, uncensored] = current.picks
-      assert.equal(featured.model_name, 'AtomicChat/Qwen4-35B-A3B-GGUF')
-      assert.equal(uncensored.model_name, 'AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF')
-      assert.ok(featured.order < uncensored.order && uncensored.order < baseline.picks[0].order)
-      assert.equal(featured.platforms, undefined)
-      assert.equal(uncensored.platforms, undefined)
+      // These collections rotate. The reviewed payload hashes live in the Strata snapshot.
+      // Verify the exact released reader still projects the current legacy wire format.
+      assert.deepEqual(Object.keys(current), Object.keys(baseline))
+      assert.equal(current.schema_version, baseline.schema_version)
+      assert.deepEqual(projectAtomicModelCollection(consumerCatalog('production'), name, false), current)
       assert.ok(Date.parse(current.updated_at) > Date.parse(baseline.updated_at))
-      assert.deepEqual(current, {
-        ...baseline, updated_at: current.updated_at, picks: [featured, uncensored, ...baseline.picks],
-      })
+      if (name === 'recommended') assert.deepEqual(Object.keys(current.tiers), Object.keys(baseline.tiers))
+      else {
+        const [featured, uncensored] = current.picks
+        assert.equal(featured.model_name, 'AtomicChat/Qwen4-35B-A3B-GGUF')
+        assert.equal(uncensored.model_name, 'AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF')
+        assert.equal(featured.platforms, undefined)
+        assert.equal(uncensored.platforms, undefined)
+        assert.ok(featured.order < uncensored.order)
+        const retained = baseline.picks.filter((p) => p.model_name !== 'AtomicChat/Laguna-S-2.1-MLX-4bit')
+        const retainedNames = new Set(retained.map((p) => p.model_name))
+        assert.deepEqual(
+          current.picks.filter((p) => retainedNames.has(p.model_name)),
+          retained,
+        )
+      }
       continue
     }
     if (name === 'atomic-prism-models') {

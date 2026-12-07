@@ -12,3 +12,7 @@
 - Worktree preference: none. Work on branch `change/<change-id>` in place.
 - Verify with: `make validate`.
 - Bug fixes and small edits in this repository alone need no OpenSpec change.
+
+## Model selection
+
+Prefer an AtomicChat repository for curated recommendations and engine discovery when it supplies the same checkpoint, format and required features, including embedded MTP. Select the GGUFs offered by the shipped native worker for engine discovery. Verify first-party replacements against a supported file and the loader before listing them. Release manifests record the exact files qualified for launch on each target.

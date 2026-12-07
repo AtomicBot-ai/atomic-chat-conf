@@ -1,7 +1,7 @@
 {
   "$schema": "./schema.catalog.json",
   "schema_version": 1,
-  "updated_at": "2026-12-05T20:25:00Z",
+  "updated_at": "2026-12-07T13:20:23Z",
   "models": {
     "chat:AtomicChat/Qwen4-35B-A3B-GGUF": {
       "kind": "chat",
@@ -16,8 +16,8 @@
           "general",
           "vision"
         ],
-        "order": -2,
-        "revision": "14326d2a629c7cce4c7a60edd5414a91cfa5ea83"
+        "order": -20,
+        "revision": "ff74f23a1e0fba9f1c1e85a26db05fd56d7e9c55"
       },
       "omit_revisions": [
         "revision"
@@ -34,9 +34,58 @@
             "Qwen4-35B-A3B-AD-Q4_K_M-Compact.gguf"
           ],
           "summary": "Text generation with embedded MTP on Apple Silicon Metal and NVIDIA CUDA 13. The Hub launch action supports the three AtomicChat GGUF variants listed here."
+        },
+        "IQ2_XS": {
+          "quant": "IQ2_XS"
+        },
+        "F16": {
+          "quant": "F16"
+        },
+        "IQ3_S": {
+          "quant": "IQ3_S"
+        },
+        "IQ4_XS": {
+          "quant": "IQ4_XS"
+        },
+        "Q4_K_M": {
+          "quant": "Q4_K_M"
+        },
+        "Q6_K": {
+          "quant": "Q6_K"
+        },
+        "Q8_0": {
+          "quant": "Q8_0"
         }
       },
       "files": [
+        {
+          "path": "Qwen4-35B-A3B-AD-IQ1-Quality-v2.gguf",
+          "size": 21271187744,
+          "sha256": "005b4831f4eb3cfac988137978aaa7ada67124b1e6198cac2036996d8615e076",
+          "model_id": "AtomicChat/Qwen4-35B-A3B-AD-IQ1-Quality-v2",
+          "lazy_tensor_bytes": 5760129024
+        },
+        {
+          "path": "Qwen4-35B-A3B-AD-IQ1-Quality.gguf",
+          "size": 21271187744,
+          "sha256": "b4280dd15c96e190e1c18cf1ae44ddb9d8c94c2542f2d603516a4f91b4ec27f4",
+          "model_id": "AtomicChat/Qwen4-35B-A3B-AD-IQ1-Quality",
+          "lazy_tensor_bytes": 5760129024
+        },
+        {
+          "path": "Qwen4-35B-A3B-AD-IQ2-Quality-v2.gguf",
+          "size": 23393335584,
+          "sha256": "aa44944b7a419025d74c374946d73fc3c386e645e11960d7e6ae07abb01c8183",
+          "model_id": "AtomicChat/Qwen4-35B-A3B-AD-IQ2-Quality-v2",
+          "lazy_tensor_bytes": 5760129024
+        },
+        {
+          "path": "Qwen4-35B-A3B-AD-IQ2-Quality.gguf",
+          "size": 23395432736,
+          "sha256": "40d827841887597c5cdb8e4f842561541671685945244756a3e8ab2b4e6f5f06",
+          "model_id": "AtomicChat/Qwen4-35B-A3B-AD-IQ2-Quality",
+          "lazy_tensor_bytes": 5760129024
+        },
         {
           "path": "Qwen4-35B-A3B-AD-IQ2_XS.gguf",
           "size": 24229947680,
@@ -66,6 +115,13 @@
           "lazy_tensor_bytes": 11520258048
         },
         {
+          "path": "Qwen4-35B-A3B-AD-IQ4_XS-v2.gguf",
+          "size": 35428143392,
+          "sha256": "b6063d1bc0101304ba9167d992ad7f9317da6bf95a3a7ebc7cfb2451ad24ceb1",
+          "model_id": "AtomicChat/Qwen4-35B-A3B-AD-IQ4_XS-v2",
+          "lazy_tensor_bytes": 11520258048
+        },
+        {
           "path": "Qwen4-35B-A3B-AD-IQ4_XS.gguf",
           "size": 35430220064,
           "sha256": "d9215ed75d57d8026d11fdd832b273faa050149658faa5571b17944f46854759",
@@ -73,10 +129,31 @@
           "lazy_tensor_bytes": 12800286720
         },
         {
+          "path": "Qwen4-35B-A3B-AD-Q4-Quality.gguf",
+          "size": 36230934816,
+          "sha256": "f7b2efffe0e6e33266a730fa6363320f06aed3a1956bf73870849e8883d9430d",
+          "model_id": "AtomicChat/Qwen4-35B-A3B-AD-Q4-Quality",
+          "lazy_tensor_bytes": 11520258048
+        },
+        {
+          "path": "Qwen4-35B-A3B-AD-Q4_K_M-Compact-v2.gguf",
+          "size": 36015345952,
+          "sha256": "5ed727a35b56102981f9a641149f95eb9b157e88d959fa5e10b2c46711847e4b",
+          "model_id": "AtomicChat/Qwen4-35B-A3B-AD-Q4_K_M-Compact-v2",
+          "lazy_tensor_bytes": 11520258048
+        },
+        {
           "path": "Qwen4-35B-A3B-AD-Q4_K_M-Compact.gguf",
           "size": 36016656672,
           "sha256": "26caec88e4c5435f0ba5c9faac93670b16fd5e7428f4372f8c597a1f4551a2e1",
           "model_id": "AtomicChat/Qwen4-35B-A3B-AD-Q4_K_M-Compact",
+          "lazy_tensor_bytes": 11520258048
+        },
+        {
+          "path": "Qwen4-35B-A3B-AD-Q4_K_M-v2.gguf",
+          "size": 38575968544,
+          "sha256": "33efeeea5a2053e0c886891d73798ecc06a473af5cb45e434fa131a381d16099",
+          "model_id": "AtomicChat/Qwen4-35B-A3B-AD-Q4_K_M-v2",
           "lazy_tensor_bytes": 11520258048
         },
         {
@@ -143,27 +220,146 @@
           "size": 899283104,
           "sha256": "2cbab98319622627295d8bc182e79e504e5417c868633119fe1c0037561f1855",
           "model_id": "mmproj-Qwen4-35B-A3B-F16"
+        },
+        {
+          "path": "split-ple/AD-IQ1-PLE4-Mixed-v1/Qwen4-35B-A3B-AD-IQ1-PLE4-Mixed-v1-00001-of-00002.gguf",
+          "size": 9750634592,
+          "sha256": "3955d16b75aa364f8778d66445c8be48f73d6e22444c21a7dabd2a887a0ae603",
+          "model_id": "AtomicChat/split-ple/AD-IQ1-PLE4-Mixed-v1/Qwen4-35B-A3B-AD-IQ1-PLE4-Mixed-v1"
+        },
+        {
+          "path": "split-ple/AD-IQ1-PLE4-Mixed-v1/Qwen4-35B-A3B-AD-IQ1-PLE4-Mixed-v1-00002-of-00002.gguf",
+          "size": 11520258240,
+          "sha256": "91833b8dc44bf4fb8fea11e86a67025c8dafe12b38bdf29aa80350a3918097f3",
+          "model_id": "AtomicChat/split-ple/AD-IQ1-PLE4-Mixed-v1/Qwen4-35B-A3B-AD-IQ1-PLE4-Mixed-v1",
+          "lazy_tensor_bytes": 11520258048
+        },
+        {
+          "path": "split-ple/AD-IQ1-Quality-v3/Qwen4-35B-A3B-AD-IQ1-Quality-v3-00001-of-00002.gguf",
+          "size": 15511058720,
+          "sha256": "901d1020f92ca446a75c6d198b0e1e154bd26b78bc6a09cd866f03017efd3784",
+          "model_id": "AtomicChat/split-ple/AD-IQ1-Quality-v3/Qwen4-35B-A3B-AD-IQ1-Quality-v3"
+        },
+        {
+          "path": "split-ple/AD-IQ1-Quality-v3/Qwen4-35B-A3B-AD-IQ1-Quality-v3-00002-of-00002.gguf",
+          "size": 5760129216,
+          "sha256": "e7e7b2af14b9009b420b13f3818c7304644482188b6bd83efaf20ae4260998bb",
+          "model_id": "AtomicChat/split-ple/AD-IQ1-Quality-v3/Qwen4-35B-A3B-AD-IQ1-Quality-v3",
+          "lazy_tensor_bytes": 5760129024
+        },
+        {
+          "path": "split-ple/AD-IQ1-Quality-v4/Qwen4-35B-A3B-AD-IQ1-Quality-v4-00001-of-00002.gguf",
+          "size": 15511058720,
+          "sha256": "e93475732ddbd1dc5d9b41015eb38ea37ebaf49a6ee2cd835e57ca917b65f6c9",
+          "model_id": "AtomicChat/split-ple/AD-IQ1-Quality-v4/Qwen4-35B-A3B-AD-IQ1-Quality-v4"
+        },
+        {
+          "path": "split-ple/AD-IQ1-Quality-v4/Qwen4-35B-A3B-AD-IQ1-Quality-v4-00002-of-00002.gguf",
+          "size": 5760129216,
+          "sha256": "e7e7b2af14b9009b420b13f3818c7304644482188b6bd83efaf20ae4260998bb",
+          "model_id": "AtomicChat/split-ple/AD-IQ1-Quality-v4/Qwen4-35B-A3B-AD-IQ1-Quality-v4",
+          "lazy_tensor_bytes": 5760129024
+        },
+        {
+          "path": "split-ple/AD-IQ2-PLE4-Mixed-v1/Qwen4-35B-A3B-AD-IQ2-PLE4-Mixed-v1-00001-of-00002.gguf",
+          "size": 11870666848,
+          "sha256": "069079af4d06ee381a208b2933b7e126b7e3b837cafd3d76e5d7497d6d72b09f",
+          "model_id": "AtomicChat/split-ple/AD-IQ2-PLE4-Mixed-v1/Qwen4-35B-A3B-AD-IQ2-PLE4-Mixed-v1"
+        },
+        {
+          "path": "split-ple/AD-IQ2-PLE4-Mixed-v1/Qwen4-35B-A3B-AD-IQ2-PLE4-Mixed-v1-00002-of-00002.gguf",
+          "size": 11520258240,
+          "sha256": "91833b8dc44bf4fb8fea11e86a67025c8dafe12b38bdf29aa80350a3918097f3",
+          "model_id": "AtomicChat/split-ple/AD-IQ2-PLE4-Mixed-v1/Qwen4-35B-A3B-AD-IQ2-PLE4-Mixed-v1",
+          "lazy_tensor_bytes": 11520258048
+        },
+        {
+          "path": "split-ple/AD-IQ2-Quality-v3/Qwen4-35B-A3B-AD-IQ2-Quality-v3-00001-of-00002.gguf",
+          "size": 17633206560,
+          "sha256": "955a9699add91ca29c4aa5378ed8e93a227a1c6fe5c1aec07fa855df99d72678",
+          "model_id": "AtomicChat/split-ple/AD-IQ2-Quality-v3/Qwen4-35B-A3B-AD-IQ2-Quality-v3"
+        },
+        {
+          "path": "split-ple/AD-IQ2-Quality-v3/Qwen4-35B-A3B-AD-IQ2-Quality-v3-00002-of-00002.gguf",
+          "size": 5760129216,
+          "sha256": "e7e7b2af14b9009b420b13f3818c7304644482188b6bd83efaf20ae4260998bb",
+          "model_id": "AtomicChat/split-ple/AD-IQ2-Quality-v3/Qwen4-35B-A3B-AD-IQ2-Quality-v3",
+          "lazy_tensor_bytes": 5760129024
+        },
+        {
+          "path": "split-ple/AD-IQ2_XS/Qwen4-35B-A3B-AD-IQ2_XS-PLE-00001-of-00002.gguf",
+          "size": 12709689632,
+          "sha256": "aee3302719c1b15a98d1e4bceb8c24b7b5711a7a70d73dcf3fde92b4c900b2f0",
+          "model_id": "AtomicChat/split-ple/AD-IQ2_XS/Qwen4-35B-A3B-AD-IQ2_XS-PLE"
+        },
+        {
+          "path": "split-ple/AD-IQ2_XS/Qwen4-35B-A3B-AD-IQ2_XS-PLE-00002-of-00002.gguf",
+          "size": 11520258240,
+          "sha256": "864fccf96080ea16aad8d15b85bab4fdae8a193b28ff44f6907bf6b3f1f1fae2",
+          "model_id": "AtomicChat/split-ple/AD-IQ2_XS/Qwen4-35B-A3B-AD-IQ2_XS-PLE",
+          "lazy_tensor_bytes": 11520258048
+        },
+        {
+          "path": "split-ple/AD-Q4-Quality/Qwen4-35B-A3B-AD-Q4-Quality-00001-of-00002.gguf",
+          "size": 24710676768,
+          "sha256": "9c1d7ba55ef421149a99e66a1c55385ca8e2ecbbe6664c42f8a8da76f42133cb",
+          "model_id": "AtomicChat/split-ple/AD-Q4-Quality/Qwen4-35B-A3B-AD-Q4-Quality"
+        },
+        {
+          "path": "split-ple/AD-Q4-Quality/Qwen4-35B-A3B-AD-Q4-Quality-00002-of-00002.gguf",
+          "size": 11520258240,
+          "sha256": "87f93c3fa7af32de696c7d4442e76a193217ffc8ea75f7839930dc4180dc4a13",
+          "model_id": "AtomicChat/split-ple/AD-Q4-Quality/Qwen4-35B-A3B-AD-Q4-Quality",
+          "lazy_tensor_bytes": 11520258048
+        },
+        {
+          "path": "split-ple/AD-Q5-Quality/Qwen4-35B-A3B-AD-Q5-Quality-00001-of-00002.gguf",
+          "size": 31664685344,
+          "sha256": "4028501a2d35029393d586c0d9b44c6e756e2b38d7118d8d580e9c9bac9c680d",
+          "model_id": "AtomicChat/split-ple/AD-Q5-Quality/Qwen4-35B-A3B-AD-Q5-Quality"
+        },
+        {
+          "path": "split-ple/AD-Q5-Quality/Qwen4-35B-A3B-AD-Q5-Quality-00002-of-00002.gguf",
+          "size": 11520258240,
+          "sha256": "87f93c3fa7af32de696c7d4442e76a193217ffc8ea75f7839930dc4180dc4a13",
+          "model_id": "AtomicChat/split-ple/AD-Q5-Quality/Qwen4-35B-A3B-AD-Q5-Quality"
+        },
+        {
+          "path": "split-ple/AD-Q6-Quality/Qwen4-35B-A3B-AD-Q6-Quality-00001-of-00002.gguf",
+          "size": 36820926752,
+          "sha256": "ddaa738dc7f9505bd535ebfe8a2168513f2e34411f7e7d08798732568ee2b80e",
+          "model_id": "AtomicChat/split-ple/AD-Q6-Quality/Qwen4-35B-A3B-AD-Q6-Quality"
+        },
+        {
+          "path": "split-ple/AD-Q6-Quality/Qwen4-35B-A3B-AD-Q6-Quality-00002-of-00002.gguf",
+          "size": 15360344256,
+          "sha256": "769699c9873ea2d0e349315ccf3e75024e302c54a57fb6d240a701634bf60c6a",
+          "model_id": "AtomicChat/split-ple/AD-Q6-Quality/Qwen4-35B-A3B-AD-Q6-Quality"
         }
       ],
       "metadata": {
         "author": "AtomicChat",
-        "downloads": 0,
-        "likes": 6,
+        "downloads": 122171,
+        "likes": 146,
         "tags": [
           "gguf",
           "llama-cpp",
+          "atomic-chat",
+          "qwen4",
+          "moe",
+          "multimodal",
+          "imatrix",
           "image-text-to-text",
           "base_model:Qwen/Qwen4-35B-A3B",
           "base_model:quantized:Qwen/Qwen4-35B-A3B",
           "license:apache-2.0",
           "endpoints_compatible",
           "region:us",
-          "imatrix",
           "conversational"
         ],
         "pipeline_tag": "image-text-to-text",
         "createdAt": "2026-12-04T06:14:07.000Z",
-        "lastModified": "2026-12-04T11:04:21.000Z",
+        "lastModified": "2026-12-06T15:52:20.000Z",
         "library_name": "gguf"
       }
     },
@@ -179,8 +375,8 @@
           "general",
           "vision"
         ],
-        "order": -1,
-        "revision": "7093e13efd2af1b1f07f020e6f8b34f5226e11b5"
+        "order": -19,
+        "revision": "ba0c5c9d155d34392e68273e50d182deee651f1d"
       },
       "omit_revisions": [
         "revision"
@@ -196,6 +392,27 @@
             "Qwen4-35B-A3B-Uncensored-AD-IQ3_S.gguf"
           ],
           "summary": "Qwen4 35B A3B with edited weights. Atomic Engine r3 supports text chat with the AD-IQ2_XS and AD-IQ3_S files."
+        },
+        "IQ2_XS": {
+          "quant": "IQ2_XS"
+        },
+        "F16": {
+          "quant": "F16"
+        },
+        "IQ3_S": {
+          "quant": "IQ3_S"
+        },
+        "IQ4_XS": {
+          "quant": "IQ4_XS"
+        },
+        "Q4_K_M": {
+          "quant": "Q4_K_M"
+        },
+        "Q6_K": {
+          "quant": "Q6_K"
+        },
+        "Q8_0": {
+          "quant": "Q8_0"
         }
       },
       "files": [
@@ -282,8 +499,8 @@
       ],
       "metadata": {
         "author": "AtomicChat",
-        "downloads": 0,
-        "likes": 200,
+        "downloads": 1876298,
+        "likes": 1242,
         "tags": [
           "gguf",
           "llama.cpp",
@@ -302,7 +519,7 @@
         ],
         "pipeline_tag": "image-text-to-text",
         "createdAt": "2026-12-04T06:23:33.000Z",
-        "lastModified": "2026-12-04T21:53:27.000Z",
+        "lastModified": "2026-12-06T14:41:15.000Z",
         "library_name": "gguf"
       }
     },
@@ -578,6 +795,12 @@
       "variants": {
         "default": {
           "selection": "all-required-files"
+        },
+        "Q5_K_M": {
+          "quant": "Q5_K_M"
+        },
+        "F16": {
+          "quant": "F16"
         }
       },
       "files": [
@@ -1172,6 +1395,9 @@
       "variants": {
         "default": {
           "selection": "all-required-files"
+        },
+        "IQ4_XS": {
+          "quant": "IQ4_XS"
         }
       },
       "files": [
@@ -1614,6 +1840,18 @@
       "variants": {
         "default": {
           "selection": "all-required-files"
+        },
+        "Q5_K_M": {
+          "quant": "Q5_K_M"
+        },
+        "F16": {
+          "quant": "F16"
+        },
+        "IQ3_M": {
+          "quant": "IQ3_M"
+        },
+        "Q6_K": {
+          "quant": "Q6_K"
         }
       },
       "files": [
@@ -1762,6 +2000,12 @@
       "variants": {
         "default": {
           "selection": "all-required-files"
+        },
+        "Q5_K_M": {
+          "quant": "Q5_K_M"
+        },
+        "F16": {
+          "quant": "F16"
         }
       },
       "files": [
@@ -5734,171 +5978,6 @@
         "createdAt": "2026-07-22T04:38:05.000Z",
         "lastModified": "2026-10-28T08:52:55.000Z",
         "library_name": "gguf"
-      }
-    },
-    "chat:AtomicChat/Laguna-S-2.1-MLX-4bit": {
-      "kind": "chat",
-      "definition": {
-        "model_name": "AtomicChat/Laguna-S-2.1-MLX-4bit",
-        "title": "Laguna S 2.1 (MLX)",
-        "summary": "Poolside's Laguna S, built around software engineering work.",
-        "description_key": "hub:recForMlx",
-        "icon": "poolside",
-        "format": "mlx",
-        "categories": [
-          "coding",
-          "reasoning",
-          "tools"
-        ],
-        "platforms": [
-          "macos"
-        ],
-        "order": 155,
-        "revision": "04d2eafcd03a94fa2aa6b004faf52c0c52ae7e3c"
-      },
-      "omit_revisions": [
-        "revision"
-      ],
-      "format": "mlx",
-      "variants": {
-        "default": {
-          "selection": "all-required-files"
-        }
-      },
-      "files": [
-        {
-          "path": "chat_template.jinja",
-          "size": 3961
-        },
-        {
-          "path": "config.json",
-          "size": 17900
-        },
-        {
-          "path": "generation_config.json",
-          "size": 479
-        },
-        {
-          "path": "model-00001-of-00013.safetensors",
-          "size": 5345208519,
-          "sha256": "522b1bd2f8b57441648ad2bcdd19984233f74d32602d88d5cfaaa5c0b8846c57",
-          "model_id": "model"
-        },
-        {
-          "path": "model-00002-of-00013.safetensors",
-          "size": 5189212895,
-          "sha256": "86066cf280e947a3f841848360b8784b6e56db9ab871289df207db45d74a5dfa",
-          "model_id": "model"
-        },
-        {
-          "path": "model-00003-of-00013.safetensors",
-          "size": 5138881080,
-          "sha256": "59df029024300b42b89525ff07b973b78752860db90d7864fe8c5cd8ca4d03ad",
-          "model_id": "model"
-        },
-        {
-          "path": "model-00004-of-00013.safetensors",
-          "size": 5107864119,
-          "sha256": "978d969c701038b008d200244ccd79bb8264b1da9da8a3d8fc861ae557fb05b5",
-          "model_id": "model"
-        },
-        {
-          "path": "model-00005-of-00013.safetensors",
-          "size": 5138881164,
-          "sha256": "ef199e60e9cd123efc3bda587ddbc751e0c7b7feb0d29669673c22832924d471",
-          "model_id": "model"
-        },
-        {
-          "path": "model-00006-of-00013.safetensors",
-          "size": 5138881026,
-          "sha256": "4116daf8c5b1c425465759de748e8fc674b5b279212e8f02b7bf5b3eb87b2276",
-          "model_id": "model"
-        },
-        {
-          "path": "model-00007-of-00013.safetensors",
-          "size": 5097205790,
-          "sha256": "46417dfbce3ff984e527678f44598aad16dd423f52561bb537c724a7daff760f",
-          "model_id": "model"
-        },
-        {
-          "path": "model-00008-of-00013.safetensors",
-          "size": 5138881212,
-          "sha256": "0c290272f5c9de17bd3968fa8b5113ee697c256d1aeac79a900693daf2d98d9d",
-          "model_id": "model"
-        },
-        {
-          "path": "model-00009-of-00013.safetensors",
-          "size": 5138881078,
-          "sha256": "bbb9f6eccd2f7e913bc2da0c0c914076730ea7c10853b22d7ceded34006919ce",
-          "model_id": "model"
-        },
-        {
-          "path": "model-00010-of-00013.safetensors",
-          "size": 5097205810,
-          "sha256": "506512cc1436f2090c7f4b159782f3e751d5edb6a4325db52e1a9b201c6ad431",
-          "model_id": "model"
-        },
-        {
-          "path": "model-00011-of-00013.safetensors",
-          "size": 5138881176,
-          "sha256": "d0de29012400977f0e8408fb2f2ea4481087cec82b30655c8e152bfee49b2b13",
-          "model_id": "model"
-        },
-        {
-          "path": "model-00012-of-00013.safetensors",
-          "size": 5138881150,
-          "sha256": "f24a30ad75e0f36c85758b827b37bcd2b0442ff537628c90a61900c307634d69",
-          "model_id": "model"
-        },
-        {
-          "path": "model-00013-of-00013.safetensors",
-          "size": 4338955172,
-          "sha256": "8b238975616c0ee62c8bb51103a0a6e85c67ae3b58bdf8416686f5a88a93c5af",
-          "model_id": "model"
-        },
-        {
-          "path": "model.safetensors.index.json",
-          "size": 207451
-        },
-        {
-          "path": "special_tokens_map.json",
-          "size": 214
-        },
-        {
-          "path": "tokenizer.json",
-          "size": 7287677
-        },
-        {
-          "path": "tokenizer_config.json",
-          "size": 429
-        }
-      ],
-      "metadata": {
-        "author": "AtomicChat",
-        "downloads": 167,
-        "likes": 1,
-        "tags": [
-          "mlx",
-          "safetensors",
-          "laguna",
-          "atomic-chat",
-          "poolside",
-          "apple-silicon",
-          "quantized",
-          "text-generation",
-          "conversational",
-          "custom_code",
-          "base_model:poolside/Laguna-S-2.1",
-          "base_model:quantized:poolside/Laguna-S-2.1",
-          "license:openmdw-1.1",
-          "eval-results",
-          "4-bit",
-          "region:us"
-        ],
-        "pipeline_tag": "text-generation",
-        "createdAt": "2026-07-22T08:48:14.000Z",
-        "lastModified": "2026-10-28T08:53:00.000Z",
-        "library_name": "mlx"
       }
     },
     "chat:prism-ml/Bonsai-27B-gguf": {
@@ -11984,7 +12063,7 @@
           "tools"
         ],
         "order": 310,
-        "revision": "08d5a8a9741dd5c1a95d2d39e25253226aa1464e"
+        "revision": "240a43d5efe7bdcfa4205b0019bb95e4cc6e5315"
       },
       "omit_revisions": [
         "revision"
@@ -12074,10 +12153,10 @@
       ],
       "metadata": {
         "author": "ibm-granite",
-        "downloads": 9420,
+        "downloads": 32241,
         "likes": 29,
         "tags": [
-          "transformers",
+          "llama.cpp",
           "gguf",
           "language",
           "granite-4.0",
@@ -12089,8 +12168,8 @@
           "conversational"
         ],
         "createdAt": "2025-09-24T20:56:04.000Z",
-        "lastModified": "2026-04-23T19:43:01.000Z",
-        "library_name": "transformers"
+        "lastModified": "2026-11-19T18:47:57.000Z",
+        "library_name": "llama.cpp"
       }
     },
     "chat:mlx-community/granite-4.0-h-tiny-4bit": {
@@ -14926,7 +15005,7 @@
           "width": 2048,
           "height": 2048,
           "sigmas": [
-            1.0,
+            1,
             0.9675236940383911,
             0.8875485062599182,
             0.75,
@@ -15058,7 +15137,7 @@
           "width": 2048,
           "height": 2048,
           "sigmas": [
-            1.0,
+            1,
             0.984753,
             0.967905,
             0.951688,
@@ -19493,10 +19572,10 @@
         "featured": true,
         "default_packing": "pq2_0",
         "sampling": {
-          "temperature": 1.0,
+          "temperature": 1,
           "top_p": 0.95,
           "top_k": 20,
-          "min_p": 0.0
+          "min_p": 0
         },
         "default_ctx": 16384,
         "files": [
@@ -19610,10 +19689,10 @@
         "revision": "500fdfc33ca0baaa2e59230b8d20a9062ab188fa",
         "default_packing": "ptq1_0",
         "sampling": {
-          "temperature": 1.0,
+          "temperature": 1,
           "top_p": 0.95,
           "top_k": 20,
-          "min_p": 0.0
+          "min_p": 0
         },
         "default_ctx": 16384,
         "files": [
@@ -19663,7 +19742,7 @@
         "featured": true,
         "default_packing": "pq2_0",
         "sampling": {
-          "temperature": 1.0,
+          "temperature": 1,
           "top_p": 0.95,
           "top_k": 20,
           "min_p": 0.05
@@ -19748,10 +19827,10 @@
         "revision": "5b2abb02362efbed46bbe204014b02837778b2c2",
         "default_packing": "pq2_0",
         "sampling": {
-          "temperature": 1.0,
+          "temperature": 1,
           "top_p": 0.95,
           "top_k": 20,
-          "min_p": 0.0
+          "min_p": 0
         },
         "default_ctx": 16384,
         "files": [
@@ -19855,10 +19934,10 @@
         "revision": "8d6557168168f91ea6697a4a49ed2ef622b53adb",
         "default_packing": "pq2_0",
         "sampling": {
-          "temperature": 1.0,
+          "temperature": 1,
           "top_p": 0.95,
           "top_k": 20,
-          "min_p": 0.0
+          "min_p": 0
         },
         "default_ctx": 32768,
         "files": [
@@ -19962,10 +20041,10 @@
         "revision": "683f7be2629342a50987627b40881e54761a2430",
         "default_packing": "pq2_0",
         "sampling": {
-          "temperature": 1.0,
+          "temperature": 1,
           "top_p": 0.95,
           "top_k": 20,
-          "min_p": 0.0
+          "min_p": 0
         },
         "default_ctx": 32768,
         "files": [
@@ -34994,9 +35073,19 @@
       },
       "files": [
         {
+          "path": "Qwen3.6-35B-A3B-UD-Q3_K_M.gguf",
+          "size": 17104402720,
+          "sha256": "8966dd0cd8c543c4228490a2a8b0e0814fc4f1e6a8e199ceed4de6754ae7b8e1"
+        },
+        {
           "path": "Qwen3.6-35B-A3B-UD-Q2_K_XL.gguf",
           "size": 12574128416,
           "sha256": "ed7cda7e38985b4fcff76475865135039641d2bfbac3c169df15ca770f37fb0c"
+        },
+        {
+          "path": "Qwen3.6-35B-A3B-UD-Q4_K_M.gguf",
+          "size": 22663387424,
+          "sha256": "0b21525e972670ed59e1812e170b27c26355381f0656ecc4e25617ece7dac58b"
         }
       ]
     },
@@ -35016,9 +35105,19 @@
       },
       "files": [
         {
+          "path": "LFM2.5-24B-A2B-UD-Q4_K_XL.gguf",
+          "size": 14876901632,
+          "sha256": "a235d23638cc5549cb1ff61da7522c8a7e97f056f27093462a1e56f35aba91d8"
+        },
+        {
           "path": "LFM2.5-24B-A2B-UD-Q3_K_XL.gguf",
           "size": 10947100928,
           "sha256": "d54834c785c7e265f1cb7375e47aa6f55a0b7cfab75816254c4d2e0c82fd5efc"
+        },
+        {
+          "path": "LFM2.5-24B-A2B-UD-Q6_K_XL.gguf",
+          "size": 21861204224,
+          "sha256": "abcb7e21e006eb4c826a2b75fb91c0804db7b20f908a61beeebdbdd07c88f41d"
         }
       ]
     },
@@ -35029,7 +35128,7 @@
         "model_name": "unsloth/Inkling-2-Mini-GGUF",
         "title": "Inkling 2 Mini",
         "summary": "Thinking Machines’ multimodal model. Real-weight decoding was measured on M5 Ultra with UD-Q3_K_XL.",
-        "revision": "ea0c79b2ecd73669e774c8519b79bfabfddbc027"
+        "revision": "8078d149286eec7193795413b9e0643da6d11fa1"
       },
       "variants": {
         "default": {
@@ -35038,9 +35137,20 @@
       },
       "files": [
         {
-          "path": "Mainline_Support/Inkling-2-Mini-UD-Q3_K_XL.gguf",
+          "path": "Inkling-2-Mini-UD-Q4_K_XL.gguf",
+          "size": 17629760736,
+          "sha256": "e64276656f072e9b2197a61723667cbdb71da66a716ffd966e572c21088f3cd3"
+        },
+        {
+          "path": "Inkling-2-Mini-UD-Q3_K_XL.gguf",
           "size": 13631779296,
-          "sha256": "e2d03e8c92ac21cff0e3309b95f40dfd27d1825184f0d2bc09db249797273639"
+          "sha256": "e2d03e8c92ac21cff0e3309b95f40dfd27d1825184f0d2bc09db249797273639",
+          "model_id": "unsloth/Mainline_Support/Inkling-2-Mini-UD-Q3_K_XL"
+        },
+        {
+          "path": "Inkling-2-Mini-UD-Q2_K_XL.gguf",
+          "size": 9138716608,
+          "sha256": "b42841608ea380ddde5a3f1125081357128a3c71b80d006246de4e31292fc6c1"
         }
       ]
     },
@@ -35117,6 +35227,16 @@
           "path": "Ornith-1.5-35B-A3B-APEX-MTP-I-Compact.gguf",
           "size": 17437861408,
           "sha256": "67e6cdff678e67180d3cd4eef55277277563319057de287b8855c4d1fbff4165"
+        },
+        {
+          "path": "Ornith-1.5-35B-A3B-APEX-MTP-I-Mini.gguf",
+          "size": 14366220832,
+          "sha256": "09c342594abf0cb0cda9e899977956b61e37da79b5e5ffbe77874512dbe78148"
+        },
+        {
+          "path": "Ornith-1.5-35B-A3B-APEX-MTP-I-Quality.gguf",
+          "size": 23718411808,
+          "sha256": "2cedb760ebafb9f4943b4eac92628306110fc04eeea45dae2e1396aad626e691"
         }
       ]
     },
@@ -35139,6 +35259,16 @@
           "path": "gemma-4-26B-A4B-it-UD-Q3_K_M.gguf",
           "size": 12728497888,
           "sha256": "811882f6df81c8ea204a5d382f196d6bd601245091786912d4c70df41cdfa052"
+        },
+        {
+          "path": "gemma-4-26B-A4B-it-UD-Q2_K_XL.gguf",
+          "size": 10546934240,
+          "sha256": "2a1d26dfe6ea00a467940a5728316af6edb366bbdba950d65b85d232392fb658"
+        },
+        {
+          "path": "gemma-4-26B-A4B-it-UD-Q4_K_M.gguf",
+          "size": 16947541728,
+          "sha256": "f2c28b3dc4776931ac6f879e11f203dec637ea0f14267a86ec8f6165f63f293f"
         }
       ]
     },
@@ -35161,6 +35291,16 @@
           "path": "Tiel-Coder-35B-A3B-MTP-UD-Q3_K_XL.gguf",
           "size": 17234935648,
           "sha256": "46b8fbeba6e888c9a101e49cc717baa9bb8dfa0d203ec7b3185288159543ec14"
+        },
+        {
+          "path": "Tiel-Coder-35B-A3B-MTP-UD-IQ3_XXS.gguf",
+          "size": 13600579424,
+          "sha256": "a4d8ffc7f030466c67db289543871a8f9e6d5340241b300c09fbaf16642273ca"
+        },
+        {
+          "path": "Tiel-Coder-35B-A3B-MTP-UD-Q4_K_XL.gguf",
+          "size": 22749880160,
+          "sha256": "54f46c4ce544c225122b0f066c2336f10404be7bc53b0cc94d1dbbc5e826bdc1"
         }
       ]
     },
@@ -35183,6 +35323,16 @@
           "path": "MiniCPM-V-4_7-35B-A3B-Q4_K_M.gguf",
           "size": 21166255040,
           "sha256": "c729ae6c7bb16dd5b362cdb925c7fb09d744c95601f62b0f45ce51efb55bfe95"
+        },
+        {
+          "path": "MiniCPM-V-4_7-35B-A3B-mix_q3gud_im.gguf",
+          "size": 15503944928,
+          "sha256": "6bfeefbfc723ab6fe557fcea28b31253e14128efe8d8d5774e3256a547b3a946"
+        },
+        {
+          "path": "MiniCPM-V-4_7-35B-A3B-Q6_K.gguf",
+          "size": 28513556672,
+          "sha256": "159ce7d2fe4aab95233096ad007c23d86d99dd6c4a20d3f7c31e990d09aa71b7"
         }
       ]
     },
@@ -35202,9 +35352,19 @@
       },
       "files": [
         {
+          "path": "flint-UD-Q4_K_XL.gguf",
+          "size": 25054688704,
+          "sha256": "63c2ecc461ca545134b670c660e76fa20f47240f8d39b6510bfd21c4dd6e072f"
+        },
+        {
           "path": "flint-UD-Q3_K_XL.gguf",
           "size": 18494977472,
           "sha256": "91b8d85ab6ff7fb095d9a972f9afa6f3fa2b9acb642867a079f3e013ea3c350c"
+        },
+        {
+          "path": "flint-UD-Q6_K_XL.gguf",
+          "size": 36319999424,
+          "sha256": "086231093581c67f8bf2964f8b49198889c4f0775b39857ba63b4c37041279c2"
         }
       ]
     },
@@ -35227,6 +35387,11 @@
           "path": "Diffuspace-Clover-35B-A3B-Preview-Q3_K_M.gguf",
           "size": 16767725024,
           "sha256": "0111b1c86fe647064e2bb3606da63d80f991d8ff56cdb994134a1632439e15a2"
+        },
+        {
+          "path": "Diffuspace-Clover-35B-A3B-Preview-Q4_K_M.gguf",
+          "size": 21169718752,
+          "sha256": "fe113ac0eecfe5aba6103d23a52e71f593034e2aa326afe5af6c4be4d842f58f"
         }
       ]
     },
@@ -35249,6 +35414,16 @@
           "path": "GrootTeam_Groot-19B-A3B-261023-Q4_K_M.gguf",
           "size": 12484339584,
           "sha256": "c941e12a231b40b8fb9f6ad7f6601878d72db39c2c62aefb185fbe5c7d0c2e29"
+        },
+        {
+          "path": "GrootTeam_Groot-19B-A3B-261023-Q6_K.gguf",
+          "size": 16791324544,
+          "sha256": "f784a74600c6a2986006909330aed5eeb1b931893c84505077f2595ad8e861fc"
+        },
+        {
+          "path": "GrootTeam_Groot-19B-A3B-261023-Q8_0.gguf",
+          "size": 20230129536,
+          "sha256": "7e414a5e4dbb5aa3074a69b36104b2c8cdc188432527956a6ed9c916906a1882"
         }
       ]
     },
@@ -35268,9 +35443,19 @@
       },
       "files": [
         {
+          "path": "Kolibri-1-Q4_K_M.gguf",
+          "size": 47454113472,
+          "sha256": "c2ac1301424441ef210b6de50ce25e8ccf69f86494df53d6ba52ed558456062e"
+        },
+        {
           "path": "Kolibri-1-Q2_K.gguf",
           "size": 28634017760,
           "sha256": "de2fac5230621125f0309046175a17f8cc554ee2fc2a199c0e6528f2e4aadd79"
+        },
+        {
+          "path": "Kolibri-1-Q3_K_M.gguf",
+          "size": 37523996640,
+          "sha256": "b797de9cebb5f8b6e12e32a57c76776c83c2c077e6804fa4835aa6ab5e9e79da"
         }
       ]
     },
@@ -35303,6 +35488,2286 @@
           "path": "UD-Q3_K_XL/Ornith-1.5-122B-UD-Q3_K_XL-00003-of-00003.gguf",
           "size": 9958641536,
           "sha256": "1c4b52bbb1d45a21b5b7927429a5c80f264c688f2d14ed50ba0b6da0260d4028"
+        },
+        {
+          "path": "Ornith-1.5-122B-UD-Q2_K_XL.gguf",
+          "size": 44533952768,
+          "sha256": "93fb32cfb1c31b34df426b4a41d961bdaffcddbbd217d850262136cf3689ba66"
+        },
+        {
+          "path": "Ornith-1.5-122B-UD-IQ3_XXS.gguf",
+          "size": 49515667712,
+          "sha256": "027a9a480e8bcc6079fcf834e368467a169953561fb4b98dc9528d6185c8a438"
+        },
+        {
+          "path": "UD-Q4_K_XL/Ornith-1.5-122B-UD-Q4_K_XL-00001-of-00003.gguf",
+          "size": 10942929,
+          "sha256": "7159d31a6a6ce5528500b490880383844c3c9b21fcdaad94e66c9e65233ff359"
+        },
+        {
+          "path": "UD-Q4_K_XL/Ornith-1.5-122B-UD-Q4_K_XL-00002-of-00003.gguf",
+          "size": 49971099680,
+          "sha256": "e66952128394bb4c75554c7e10a12a8b63dd1c7f049d876a02885a946e30c1c3"
+        },
+        {
+          "path": "UD-Q4_K_XL/Ornith-1.5-122B-UD-Q4_K_XL-00003-of-00003.gguf",
+          "size": 29731729056,
+          "sha256": "21325ec18a9e3210eeffada0fc327a25a79171918f1d04f8f0a06b61866ac9ba"
+        },
+        {
+          "path": "Q8_0/Ornith-1.5-122B-Q8_0-00001-of-00004.gguf",
+          "size": 10942929,
+          "sha256": "e9dbc5401757506c6bbb04dba3bf65decc6435aaf0733f1e95cc58a9332166fc"
+        },
+        {
+          "path": "Q8_0/Ornith-1.5-122B-Q8_0-00002-of-00004.gguf",
+          "size": 49855668288,
+          "sha256": "c1ea340f63c932895417f7c2e7c4967b4b56f3e5a3f981242d0482c662aae2b8"
+        },
+        {
+          "path": "Q8_0/Ornith-1.5-122B-Q8_0-00003-of-00004.gguf",
+          "size": 49903347168,
+          "sha256": "644c26a3d8cab405186ef545e4071b433a23c2a359e45434c822d9c48884eb4c"
+        },
+        {
+          "path": "Q8_0/Ornith-1.5-122B-Q8_0-00004-of-00004.gguf",
+          "size": 32785752352,
+          "sha256": "43bdc1b0cb764b5531d320816fb6004245256a414bfd55f1fdb69e3db42eaa57"
+        }
+      ]
+    },
+    "chat:AtomicChat/Inkling-2-Mini-Uncensored-GGUF": {
+      "kind": "chat",
+      "definition": {
+        "model_name": "AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
+        "title": "Inkling 2 Mini Uncensored",
+        "format": "gguf",
+        "categories": [
+          "general",
+          "vision"
+        ],
+        "order": -18,
+        "revision": "08c8d66f208fc48bb0d801cd5374e38fc691cfd3"
+      },
+      "omit_revisions": [
+        "revision"
+      ],
+      "format": "gguf",
+      "variants": {
+        "default": {
+          "selection": "all-required-files"
+        },
+        "IQ3_XXS": {
+          "quant": "IQ3_XXS"
+        },
+        "F16": {
+          "quant": "F16"
+        }
+      },
+      "files": [
+        {
+          "path": "Inkling-2-Mini-Uncensored-AD-IQ2_M.gguf",
+          "size": 8665091680,
+          "sha256": "fca99d488bff5d401c8bc6b0110c5377c743f0ffb3a6d19c1ae4a3b9071fa2cd",
+          "model_id": "AtomicChat/Inkling-2-Mini-Uncensored-AD-IQ2_M"
+        },
+        {
+          "path": "Inkling-2-Mini-Uncensored-AD-IQ2_S.gguf",
+          "size": 11640047584,
+          "sha256": "a67cd38816f6eee5d34eca639d4ca6c0d320523e4ca6dfc35bdab1d9b27f0cc5",
+          "model_id": "AtomicChat/Inkling-2-Mini-Uncensored-AD-IQ2_S"
+        },
+        {
+          "path": "Inkling-2-Mini-Uncensored-AD-IQ2_XXS.gguf",
+          "size": 10508660320,
+          "sha256": "338f397ace85771f7b85231d0a44c6f63619b7888c0e6f0537b9780d08c9e3ae",
+          "model_id": "AtomicChat/Inkling-2-Mini-Uncensored-AD-IQ2_XXS"
+        },
+        {
+          "path": "Inkling-2-Mini-Uncensored-AD-IQ3_S.gguf",
+          "size": 13340510176,
+          "sha256": "23a8e6792481b6f1d0ebad51399e9ee2a2c2be8525b09ed1ae6737811159f892",
+          "model_id": "AtomicChat/Inkling-2-Mini-Uncensored-AD-IQ3_S"
+        },
+        {
+          "path": "Inkling-2-Mini-Uncensored-AD-IQ3_XXS.gguf",
+          "size": 12659263456,
+          "sha256": "0e7f25be9f26662e4c1dcaac39d513a93c42543603f8c7cd209f403dfd0a9b10",
+          "model_id": "AtomicChat/Inkling-2-Mini-Uncensored-AD-IQ3_XXS"
+        },
+        {
+          "path": "Inkling-2-Mini-Uncensored-AD-IQ4_XS.gguf",
+          "size": 15079901152,
+          "sha256": "a502159b19bc58ad4b06ad4976676de5b16f1cbbe11c99640adf7816faafab06",
+          "model_id": "AtomicChat/Inkling-2-Mini-Uncensored-AD-IQ4_XS"
+        },
+        {
+          "path": "Inkling-2-Mini-Uncensored-AD-Q4_K.gguf",
+          "size": 16525559776,
+          "sha256": "36e99f1f56ca33cb356f19d7e3822938f65af1cde978ad13170238928d4c955f",
+          "model_id": "AtomicChat/Inkling-2-Mini-Uncensored-AD-Q4_K"
+        },
+        {
+          "path": "Inkling-2-Mini-Uncensored-AD-Q5_K.gguf",
+          "size": 19156764640,
+          "sha256": "e46934b0ae498c2ea5081a595a299ff43377ddbda1940f589801e54c04300bfe",
+          "model_id": "AtomicChat/Inkling-2-Mini-Uncensored-AD-Q5_K"
+        },
+        {
+          "path": "Inkling-2-Mini-Uncensored-AD-Q6_K.gguf",
+          "size": 23870638048,
+          "sha256": "5443f77c622a7e7f349a9cf33b3c7b9d620df43d5b8d7b8da8350de09bd34855",
+          "model_id": "AtomicChat/Inkling-2-Mini-Uncensored-AD-Q6_K"
+        },
+        {
+          "path": "Inkling-2-Mini-Uncensored-Q8_0.gguf",
+          "size": 27820099328,
+          "sha256": "6fd27246406fa346f4cf27f5253b2beec5da0586ee257801394fa39f6cc0ce1d",
+          "model_id": "AtomicChat/Inkling-2-Mini-Uncensored-Q8_0"
+        },
+        {
+          "path": "experimental/2026-11-26/Inkling-2-Mini-Uncensored-AD-IQ1_M.gguf",
+          "size": 7346835040,
+          "sha256": "b767c3027350a8a222b2c43bb4a6180986f2527a45fa6bab3cfb6ecda48fb26c",
+          "model_id": "AtomicChat/experimental/2026-11-26/Inkling-2-Mini-Uncensored-AD-IQ1_M"
+        },
+        {
+          "path": "experimental/2026-11-26/Inkling-2-Mini-Uncensored-AD-IQ1_S.gguf",
+          "size": 6964629088,
+          "sha256": "0d6950393fe92a3b65a14adf2d88b3b39b8accda32401e364134e1135152415a",
+          "model_id": "AtomicChat/experimental/2026-11-26/Inkling-2-Mini-Uncensored-AD-IQ1_S"
+        },
+        {
+          "path": "experimental/2026-11-26/Inkling-2-Mini-Uncensored-AD-IQ2_M.gguf",
+          "size": 8748256864,
+          "sha256": "9e07f5832e82cbdc90c8e7b77e796b70a503f29b3a8b183376516acd17c5b79a",
+          "model_id": "AtomicChat/experimental/2026-11-26/Inkling-2-Mini-Uncensored-AD-IQ2_M"
+        },
+        {
+          "path": "experimental/2026-11-26/Inkling-2-Mini-Uncensored-AD-IQ2_XXS-Q2.gguf",
+          "size": 7983844960,
+          "sha256": "3602e1e4e5226f3c3ca2b5bcf708a6bb06a63721389029c3f902ddf1a42762a2",
+          "model_id": "AtomicChat/experimental/2026-11-26/Inkling-2-Mini-Uncensored-AD-IQ2_XXS-Q2"
+        },
+        {
+          "path": "mmproj-Inkling-2-Mini-Uncensored-BF16.gguf",
+          "size": 641806048,
+          "sha256": "7dd7fd3a59b501efce2fadbeaee9baf22972e1c751066a374bb90b49923735d6",
+          "model_id": "mmproj-Inkling-2-Mini-Uncensored-BF16"
+        },
+        {
+          "path": "mmproj-Inkling-2-Mini-Uncensored-F16.gguf",
+          "size": 639348448,
+          "sha256": "5a72e0b6e2bef13c3f455f4edb85df0c752b92ff76ab46af879eae088163efe6",
+          "model_id": "mmproj-Inkling-2-Mini-Uncensored-F16"
+        },
+        {
+          "path": "research/2026-11-26/Inkling-2-Mini-Uncensored-AD-IQ3_S.gguf",
+          "size": 13423675360,
+          "sha256": "feb36bbad6a525d26ab39490bfedb2b847a2d003b94e79999b8f8da2012e75a5",
+          "model_id": "AtomicChat/research/2026-11-26/Inkling-2-Mini-Uncensored-AD-IQ3_S"
+        },
+        {
+          "path": "research/2026-11-26/Inkling-2-Mini-Uncensored-AD-Q4_K.gguf",
+          "size": 16608724960,
+          "sha256": "2db8c699c5c57435d904818eec363ca0baf084851dca5059bfa65dfdc7fee971",
+          "model_id": "AtomicChat/research/2026-11-26/Inkling-2-Mini-Uncensored-AD-Q4_K"
+        }
+      ],
+      "metadata": {
+        "author": "AtomicChat",
+        "downloads": 2463065,
+        "likes": 1318,
+        "tags": [
+          "gguf",
+          "llama.cpp",
+          "inkling2",
+          "uncensored",
+          "lora",
+          "image-text-to-text",
+          "base_model:thinkingmachines/Inkling-2-Mini",
+          "base_model:adapter:thinkingmachines/Inkling-2-Mini",
+          "license:apache-2.0",
+          "endpoints_compatible",
+          "region:us",
+          "imatrix",
+          "conversational"
+        ],
+        "pipeline_tag": "image-text-to-text",
+        "createdAt": "2026-11-20T20:42:23.000Z",
+        "lastModified": "2026-11-29T02:53:56.000Z"
+      }
+    },
+    "chat:AtomicChat/LFM2.5-24B-A2B-Uncensored-GGUF": {
+      "kind": "chat",
+      "definition": {
+        "model_name": "AtomicChat/LFM2.5-24B-A2B-Uncensored-GGUF",
+        "title": "LFM2.5 24B A2B Uncensored",
+        "format": "gguf",
+        "categories": [
+          "general",
+          "multilingual"
+        ],
+        "order": -17,
+        "revision": "b0f357bb729bcf03269e7f138cd4d30060515dee",
+        "icon": "lfm"
+      },
+      "omit_revisions": [
+        "revision"
+      ],
+      "format": "gguf",
+      "variants": {
+        "default": {
+          "selection": "all-required-files"
+        },
+        "Q6_K": {
+          "quant": "Q6_K"
+        },
+        "IQ4_XS": {
+          "quant": "IQ4_XS"
+        }
+      },
+      "files": [
+        {
+          "path": "LFM2.5-24B-A2B-Uncensored-AD-IQ3_M.gguf",
+          "size": 12108661472,
+          "sha256": "e602a819e1d7a5896f58d6fd31545599f2aa94f50354bef7f211805f5830ebe4",
+          "model_id": "AtomicChat/LFM2.5-24B-A2B-Uncensored-AD-IQ3_M"
+        },
+        {
+          "path": "LFM2.5-24B-A2B-Uncensored-AD-IQ4_XS.gguf",
+          "size": 14496269024,
+          "sha256": "ae13aa260e2435b554db00ec41e9c404dbfe318f650ed42b8c4d282546eeae48",
+          "model_id": "AtomicChat/LFM2.5-24B-A2B-Uncensored-AD-IQ4_XS"
+        },
+        {
+          "path": "LFM2.5-24B-A2B-Uncensored-AD-Q4_K_M.gguf",
+          "size": 15359771360,
+          "sha256": "17a5de7f9718d8f6133ef08579d35845dd69bb51f329204ead0fc0ee97a75a41",
+          "model_id": "AtomicChat/LFM2.5-24B-A2B-Uncensored-AD-Q4_K_M"
+        },
+        {
+          "path": "LFM2.5-24B-A2B-Uncensored-AD-Q5_K_M.gguf",
+          "size": 17288102624,
+          "sha256": "429d853bdeec55ab31226508b5a6c7eb7709596497035e3af302f862c6830287",
+          "model_id": "AtomicChat/LFM2.5-24B-A2B-Uncensored-AD-Q5_K_M"
+        },
+        {
+          "path": "LFM2.5-24B-A2B-Uncensored-AD-Q6_K.gguf",
+          "size": 20912374496,
+          "sha256": "2eea8a0f214304357f45527b2bbc757a810445e8cbb38d7664115ac426aa0711",
+          "model_id": "AtomicChat/LFM2.5-24B-A2B-Uncensored-AD-Q6_K"
+        },
+        {
+          "path": "LFM2.5-24B-A2B-Uncensored-AD-Q8_0.gguf",
+          "size": 25739494112,
+          "sha256": "852b43bc93dfc776f702c9ef0661c1e8cf92eb2d6914def912c51a2a9d45a4d1",
+          "model_id": "AtomicChat/LFM2.5-24B-A2B-Uncensored-AD-Q8_0"
+        }
+      ],
+      "metadata": {
+        "author": "AtomicChat",
+        "downloads": 1228638,
+        "likes": 93,
+        "tags": [
+          "gguf",
+          "atomic-chat",
+          "liquid",
+          "lfm2.5",
+          "lfm2moe",
+          "moe",
+          "imatrix",
+          "llama.cpp",
+          "lora",
+          "abliteration",
+          "refusal-direction",
+          "text-generation",
+          "en",
+          "ar",
+          "zh",
+          "fr",
+          "de",
+          "ja",
+          "ko",
+          "es",
+          "pt",
+          "it",
+          "base_model:LiquidAI/LFM2.5-24B-A2B",
+          "base_model:finetune:LiquidAI/LFM2.5-24B-A2B",
+          "license:other",
+          "endpoints_compatible",
+          "region:us",
+          "conversational"
+        ],
+        "pipeline_tag": "text-generation",
+        "createdAt": "2026-10-09T13:38:34.000Z",
+        "lastModified": "2026-10-28T09:59:33.000Z",
+        "library_name": "gguf"
+      }
+    },
+    "chat:AtomicChat/MiniCPM-V-4.7-35B-A3B-Uncensored-GGUF": {
+      "kind": "chat",
+      "definition": {
+        "model_name": "AtomicChat/MiniCPM-V-4.7-35B-A3B-Uncensored-GGUF",
+        "title": "MiniCPM-V 4.7 35B A3B Uncensored",
+        "format": "gguf",
+        "categories": [
+          "general",
+          "vision",
+          "reasoning"
+        ],
+        "order": -16,
+        "revision": "e9a10697334708b3bec654bbf42429917c16271b"
+      },
+      "omit_revisions": [
+        "revision"
+      ],
+      "format": "gguf",
+      "variants": {
+        "default": {
+          "selection": "all-required-files"
+        },
+        "IQ4_XS": {
+          "quant": "IQ4_XS"
+        },
+        "F16": {
+          "quant": "F16"
+        }
+      },
+      "files": [
+        {
+          "path": "MiniCPM-V-4.7-35B-A3B-Uncensored-AD-Q4_K-IQ4_XS.gguf",
+          "size": 20125153792,
+          "sha256": "d093816e23b9cdd512d8b3dcb44a3fda22f656bf3c8b4f731ce8928e7ef7664c",
+          "model_id": "AtomicChat/MiniCPM-V-4.7-35B-A3B-Uncensored-AD-Q4_K-IQ4_XS"
+        },
+        {
+          "path": "MiniCPM-V-4.7-35B-A3B-Uncensored-AD-Q5_K-Q4_K.gguf",
+          "size": 22138419712,
+          "sha256": "edd3a4f200401fbddcf5abb9243ad34932fb0a7d37f92e457e32c9c6b3fd3339",
+          "model_id": "AtomicChat/MiniCPM-V-4.7-35B-A3B-Uncensored-AD-Q5_K-Q4_K"
+        },
+        {
+          "path": "MiniCPM-V-4.7-35B-A3B-Uncensored-AD-Q6_K.gguf",
+          "size": 29100964352,
+          "sha256": "b5a5bfa9c3bdbad6a7225ec63afa9eb0bcf3327881372649c44c5e9c4d32966b",
+          "model_id": "AtomicChat/MiniCPM-V-4.7-35B-A3B-Uncensored-AD-Q6_K"
+        },
+        {
+          "path": "mmproj-MiniCPM-V-4.7-35B-A3B-Uncensored-BF16.gguf",
+          "size": 1119575968,
+          "sha256": "ca746ac0b2d2ff3491e8a4994b04df7554fef2daea9ae4408a9765b81f8c30bc",
+          "model_id": "mmproj-MiniCPM-V-4.7-35B-A3B-Uncensored-BF16"
+        },
+        {
+          "path": "mmproj-MiniCPM-V-4.7-35B-A3B-Uncensored-F16.gguf",
+          "size": 1118221216,
+          "sha256": "d7ccc65bd9fbd13ad7e3b5773a530d875fe364d7b387e683f981918716139479",
+          "model_id": "mmproj-MiniCPM-V-4.7-35B-A3B-Uncensored-F16"
+        }
+      ],
+      "metadata": {
+        "author": "AtomicChat",
+        "downloads": 702143,
+        "likes": 59,
+        "tags": [
+          "gguf",
+          "atomic-chat",
+          "minicpm",
+          "minicpm-v",
+          "openbmb",
+          "moe",
+          "imatrix",
+          "llama.cpp",
+          "lora",
+          "abliteration",
+          "refusal-direction",
+          "image-text-to-text",
+          "base_model:openbmb/MiniCPM-V-4.7-35B-A3B",
+          "base_model:finetune:openbmb/MiniCPM-V-4.7-35B-A3B",
+          "license:apache-2.0",
+          "endpoints_compatible",
+          "region:us",
+          "conversational"
+        ],
+        "pipeline_tag": "image-text-to-text",
+        "createdAt": "2026-10-12T17:10:19.000Z",
+        "lastModified": "2026-10-28T10:33:51.000Z",
+        "library_name": "gguf"
+      }
+    },
+    "chat:AtomicChat/Qwen3.8-Flash-Next-GGUF": {
+      "kind": "chat",
+      "definition": {
+        "model_name": "AtomicChat/Qwen3.8-Flash-Next-GGUF",
+        "title": "Qwen3.8 Flash Next",
+        "format": "gguf",
+        "categories": [
+          "general",
+          "vision"
+        ],
+        "order": -15,
+        "revision": "84fd9c328d3324d03012b9096446aa2685b0a01f",
+        "icon": "qwen"
+      },
+      "omit_revisions": [
+        "revision"
+      ],
+      "format": "gguf",
+      "variants": {
+        "default": {
+          "selection": "all-required-files"
+        }
+      },
+      "files": [
+        {
+          "path": "Qwen3.8-Flash-Next-AD-3.84bpw-IQ4_XS-M64-00001-of-00003.gguf",
+          "size": 44889559520,
+          "sha256": "562d86197f856247e17aa648d60521470bedd9e18d907df21b01cc29a14fbf94",
+          "model_id": "AtomicChat/Qwen3.8-Flash-Next-AD-3.84bpw-IQ4_XS-M64"
+        },
+        {
+          "path": "Qwen3.8-Flash-Next-AD-3.84bpw-IQ4_XS-M64-00002-of-00003.gguf",
+          "size": 1641176992,
+          "sha256": "d32e5bbe3cb21066a93bdfa3b592152731825a261bad2a72e8d97929bd6a607b",
+          "model_id": "AtomicChat/Qwen3.8-Flash-Next-AD-3.84bpw-IQ4_XS-M64"
+        },
+        {
+          "path": "Qwen3.8-Flash-Next-AD-3.84bpw-IQ4_XS-M64-00003-of-00003.gguf",
+          "size": 38400184512,
+          "sha256": "7e3e597431774c0d1aef6cd6f72f6a55afa179e86538745087dc7fff6eb647e8",
+          "model_id": "AtomicChat/Qwen3.8-Flash-Next-AD-3.84bpw-IQ4_XS-M64"
+        },
+        {
+          "path": "Qwen3.8-Flash-Next-AD-4.27bpw-Q4_K_M-M64-00001-of-00003.gguf",
+          "size": 44866868384,
+          "sha256": "11f1dcede7c9cd2a431b7b45b52dc7a72c24a38ae36d39cd3ba6242b364fef39",
+          "model_id": "AtomicChat/Qwen3.8-Flash-Next-AD-4.27bpw-Q4_K_M-M64"
+        },
+        {
+          "path": "Qwen3.8-Flash-Next-AD-4.27bpw-Q4_K_M-M64-00002-of-00003.gguf",
+          "size": 11258338528,
+          "sha256": "1facceac7841b180b2f18b0be49af7321114084312289e44edd2164cf291b966",
+          "model_id": "AtomicChat/Qwen3.8-Flash-Next-AD-4.27bpw-Q4_K_M-M64"
+        },
+        {
+          "path": "Qwen3.8-Flash-Next-AD-4.27bpw-Q4_K_M-M64-00003-of-00003.gguf",
+          "size": 38400184512,
+          "sha256": "7e3e597431774c0d1aef6cd6f72f6a55afa179e86538745087dc7fff6eb647e8",
+          "model_id": "AtomicChat/Qwen3.8-Flash-Next-AD-4.27bpw-Q4_K_M-M64"
+        },
+        {
+          "path": "Qwen3.8-Flash-Next-AD-5.00bpw-Q5_K_M-M64-00001-of-00003.gguf",
+          "size": 44866868384,
+          "sha256": "99312afa27161c1b6498a45cae07ad12f6a567f2251c08b6c49114dd87015d0c",
+          "model_id": "AtomicChat/Qwen3.8-Flash-Next-AD-5.00bpw-Q5_K_M-M64"
+        },
+        {
+          "path": "Qwen3.8-Flash-Next-AD-5.00bpw-Q5_K_M-M64-00002-of-00003.gguf",
+          "size": 11258338528,
+          "sha256": "1facceac7841b180b2f18b0be49af7321114084312289e44edd2164cf291b966",
+          "model_id": "AtomicChat/Qwen3.8-Flash-Next-AD-5.00bpw-Q5_K_M-M64"
+        },
+        {
+          "path": "Qwen3.8-Flash-Next-AD-5.00bpw-Q5_K_M-M64-00003-of-00003.gguf",
+          "size": 54400261312,
+          "sha256": "290aab4357f46f61717e1caca3724dd1b722939b60e38a057e351e46dc95f901",
+          "model_id": "AtomicChat/Qwen3.8-Flash-Next-AD-5.00bpw-Q5_K_M-M64"
+        },
+        {
+          "path": "mmproj-Qwen3.8-Flash-Next-BF16.gguf",
+          "size": 907542784,
+          "sha256": "b115ede4c82c66393ed208015ad6ac9ec5094537051666be52a1d98e3f767344",
+          "model_id": "mmproj-Qwen3.8-Flash-Next-BF16"
+        },
+        {
+          "path": "mmproj-Qwen3.8-Flash-Next-F16.gguf",
+          "size": 904003840,
+          "sha256": "0e61454a76dd154a10aaa8fb1ada32615f55a13e4171014dacd06913e4aa6889",
+          "model_id": "mmproj-Qwen3.8-Flash-Next-F16"
+        }
+      ],
+      "metadata": {
+        "author": "AtomicChat",
+        "downloads": 799972,
+        "likes": 206,
+        "tags": [
+          "gguf",
+          "atomic-chat",
+          "qwen",
+          "qwen3.8",
+          "flash-next",
+          "moe",
+          "multimodal",
+          "imatrix",
+          "quantized",
+          "llama.cpp",
+          "text-generation",
+          "base_model:Qwen/Qwen3.8-Flash-Next",
+          "base_model:quantized:Qwen/Qwen3.8-Flash-Next",
+          "license:other",
+          "endpoints_compatible",
+          "region:us",
+          "conversational"
+        ],
+        "pipeline_tag": "text-generation",
+        "createdAt": "2026-08-26T13:19:05.000Z",
+        "lastModified": "2026-12-02T13:35:55.000Z",
+        "library_name": "gguf"
+      }
+    },
+    "chat:AtomicChat/Inkling-2-Mini-GGUF": {
+      "kind": "chat",
+      "definition": {
+        "model_name": "AtomicChat/Inkling-2-Mini-GGUF",
+        "title": "Inkling 2 Mini",
+        "format": "gguf",
+        "categories": [
+          "general",
+          "vision",
+          "reasoning"
+        ],
+        "order": -14,
+        "revision": "c598e1f549dbd06b8a5bb3141ca82db88258cfc5"
+      },
+      "omit_revisions": [
+        "revision"
+      ],
+      "format": "gguf",
+      "variants": {
+        "default": {
+          "selection": "all-required-files"
+        },
+        "IQ4_XS": {
+          "quant": "IQ4_XS"
+        },
+        "F16": {
+          "quant": "F16"
+        },
+        "IQ3_S": {
+          "quant": "IQ3_S"
+        },
+        "Q5_K": {
+          "quant": "Q5_K"
+        },
+        "IQ2_M": {
+          "quant": "IQ2_M"
+        },
+        "IQ2_S": {
+          "quant": "IQ2_S"
+        },
+        "Q6_K": {
+          "quant": "Q6_K"
+        },
+        "Q8_0": {
+          "quant": "Q8_0"
+        }
+      },
+      "files": [
+        {
+          "path": "BF16/Inkling-2-Mini-BF16-00001-of-00002.gguf",
+          "size": 45009715968,
+          "sha256": "5e9fb3f7be9d76d2af29d40d23578626d920213347bd88d184ab145c9532f9e2",
+          "model_id": "AtomicChat/BF16/Inkling-2-Mini-BF16"
+        },
+        {
+          "path": "BF16/Inkling-2-Mini-BF16-00002-of-00002.gguf",
+          "size": 7216793792,
+          "sha256": "b1b746e33d9a1f42f944c51c8fce248d033c00adc09a57c7901bb37de85c302d",
+          "model_id": "AtomicChat/BF16/Inkling-2-Mini-BF16"
+        },
+        {
+          "path": "Inkling-2-Mini-AD-IQ1_M.gguf",
+          "size": 7263669856,
+          "sha256": "53261931d91fa1547efa4288a7c596b8d4987db94252f08f316357cc67ea355f",
+          "model_id": "AtomicChat/Inkling-2-Mini-AD-IQ1_M"
+        },
+        {
+          "path": "Inkling-2-Mini-AD-IQ1_S.gguf",
+          "size": 6881463904,
+          "sha256": "4d3cab7e88016548136e13f7ec465db7fc49ab8cf9559a60f3daad1f3f15c9d5",
+          "model_id": "AtomicChat/Inkling-2-Mini-AD-IQ1_S"
+        },
+        {
+          "path": "Inkling-2-Mini-AD-IQ2_M.gguf",
+          "size": 8665091680,
+          "sha256": "7321d77bd62fb1b4ee620ec12e677a4b4b99668d083c1e6e350fd1c3376e29bf",
+          "model_id": "AtomicChat/Inkling-2-Mini-AD-IQ2_M"
+        },
+        {
+          "path": "Inkling-2-Mini-AD-IQ2_S.gguf",
+          "size": 11556882400,
+          "sha256": "5e3a34bb8fd537b16c525429216c65c7d987e75242055e8a5d8c0a8932989cd3",
+          "model_id": "AtomicChat/Inkling-2-Mini-AD-IQ2_S"
+        },
+        {
+          "path": "Inkling-2-Mini-AD-IQ2_XXS-Q2.gguf",
+          "size": 7900679776,
+          "sha256": "c24db415b264c8f0453988f7300f8a087340a5f3b2bf90a582b11f1528c45469",
+          "model_id": "AtomicChat/Inkling-2-Mini-AD-IQ2_XXS-Q2"
+        },
+        {
+          "path": "Inkling-2-Mini-AD-IQ2_XXS.gguf",
+          "size": 10425495136,
+          "sha256": "200bd7664a7574616ec5ef8407e43243e2b309ea639bbf755797437abbe9a0c1",
+          "model_id": "AtomicChat/Inkling-2-Mini-AD-IQ2_XXS"
+        },
+        {
+          "path": "Inkling-2-Mini-AD-IQ3_S.gguf",
+          "size": 13340510176,
+          "sha256": "1d4fd2839ee6094959f351c941ebf8ea7c7eccda5275e5d5f4dd068359ddc64e",
+          "model_id": "AtomicChat/Inkling-2-Mini-AD-IQ3_S"
+        },
+        {
+          "path": "Inkling-2-Mini-AD-IQ3_XXS.gguf",
+          "size": 12576098272,
+          "sha256": "4c0646204264788895b595704045a413f9ba13537aa8268b006428802bacaa9d",
+          "model_id": "AtomicChat/Inkling-2-Mini-AD-IQ3_XXS"
+        },
+        {
+          "path": "Inkling-2-Mini-AD-IQ4_XS.gguf",
+          "size": 14996735968,
+          "sha256": "dbedbc18d04fc667df5c17772f0091cf21c763c896f504c088f976f19bbe75c0",
+          "model_id": "AtomicChat/Inkling-2-Mini-AD-IQ4_XS"
+        },
+        {
+          "path": "Inkling-2-Mini-AD-Q4_K.gguf",
+          "size": 16525559776,
+          "sha256": "2bfc233e10925297cc79dffce5d9be4f2a2b43e499ea6a1bf03b9242867dce9e",
+          "model_id": "AtomicChat/Inkling-2-Mini-AD-Q4_K"
+        },
+        {
+          "path": "Inkling-2-Mini-AD-Q5_K.gguf",
+          "size": 19073599456,
+          "sha256": "d44f2a35ec34b7c989ffd92119d23e2c3ae002c83deb6a7d0f70882957ca3ac6",
+          "model_id": "AtomicChat/Inkling-2-Mini-AD-Q5_K"
+        },
+        {
+          "path": "Inkling-2-Mini-AD-Q6_K.gguf",
+          "size": 23787472864,
+          "sha256": "aebacd9044a55c69e4139f8a03f4ccac049f927bacc1c24c756ca39a761df9d0",
+          "model_id": "AtomicChat/Inkling-2-Mini-AD-Q6_K"
+        },
+        {
+          "path": "Inkling-2-Mini-Atomic-keep-down-tail.gguf",
+          "size": 10179575776,
+          "sha256": "63cf4dff43e98919483cc13a45b4583715959b435f5c641bbee1702befd58b5c",
+          "model_id": "AtomicChat/Inkling-2-Mini-Atomic-keep-down-tail"
+        },
+        {
+          "path": "Inkling-2-Mini-Atomic-outer-rebalance.gguf",
+          "size": 10197429472,
+          "sha256": "a0f0ceec36d86062c0db2457ad566a817ffe784cf3f4e37e070811612bf5857b",
+          "model_id": "AtomicChat/Inkling-2-Mini-Atomic-outer-rebalance"
+        },
+        {
+          "path": "Inkling-2-Mini-Atomic-reasoning-core.gguf",
+          "size": 10179538528,
+          "sha256": "d769d45c6b2b3a863aa362bef3b8ab324eff5777e9eb22de0b1e0f917a81dc17",
+          "model_id": "AtomicChat/Inkling-2-Mini-Atomic-reasoning-core"
+        },
+        {
+          "path": "Inkling-2-Mini-Atomic-reasoning-outer-rebalance.gguf",
+          "size": 10197429472,
+          "sha256": "3440c408c2f27c97bf8c10263003efd9a04a4d2ebbdaacd34c6616b3139d5334",
+          "model_id": "AtomicChat/Inkling-2-Mini-Atomic-reasoning-outer-rebalance"
+        },
+        {
+          "path": "Inkling-2-Mini-Q6_K.gguf",
+          "size": 23403247616,
+          "sha256": "3c2657ed35103b8b7313f4e3b02531f5a54601946d41648d3b0f0f23ca10b32a",
+          "model_id": "AtomicChat/Inkling-2-Mini-Q6_K"
+        },
+        {
+          "path": "Inkling-2-Mini-Q8_0.gguf",
+          "size": 27736934144,
+          "sha256": "11672c705f0de2805fc6f67b0f185fd8417b40363641b26eb2654ad1216b45f8",
+          "model_id": "AtomicChat/Inkling-2-Mini-Q8_0"
+        },
+        {
+          "path": "mmproj-Inkling-2-Mini-BF16.gguf",
+          "size": 641806048,
+          "sha256": "7dd7fd3a59b501efce2fadbeaee9baf22972e1c751066a374bb90b49923735d6",
+          "model_id": "mmproj-Inkling-2-Mini-BF16"
+        },
+        {
+          "path": "mmproj-Inkling-2-Mini-F16.gguf",
+          "size": 639348448,
+          "sha256": "5a72e0b6e2bef13c3f455f4edb85df0c752b92ff76ab46af879eae088163efe6",
+          "model_id": "mmproj-Inkling-2-Mini-F16"
+        },
+        {
+          "path": "mmproj-Inkling-2-Mini-Q8_0.gguf",
+          "size": 345911008,
+          "sha256": "f0c269cdbffdeb2d8bdabd9d859d1ea0874f58e7783913d7ce75028eb9425d97",
+          "model_id": "mmproj-Inkling-2-Mini-Q8_0"
+        }
+      ],
+      "metadata": {
+        "author": "AtomicChat",
+        "downloads": 287402,
+        "likes": 113,
+        "tags": [
+          "gguf",
+          "llama.cpp",
+          "inkling2",
+          "moe",
+          "image-text-to-text",
+          "base_model:thinkingmachines/Inkling-2-Mini",
+          "base_model:quantized:thinkingmachines/Inkling-2-Mini",
+          "license:apache-2.0",
+          "endpoints_compatible",
+          "region:us",
+          "imatrix",
+          "conversational"
+        ],
+        "pipeline_tag": "image-text-to-text",
+        "createdAt": "2026-11-20T20:42:21.000Z",
+        "lastModified": "2026-12-01T10:22:52.000Z"
+      }
+    },
+    "chat:AtomicChat/LFM3-1.7B-Uncensored-GGUF": {
+      "kind": "chat",
+      "definition": {
+        "model_name": "AtomicChat/LFM3-1.7B-Uncensored-GGUF",
+        "title": "LFM3 1.7B Uncensored",
+        "format": "gguf",
+        "categories": [
+          "general",
+          "compact"
+        ],
+        "order": -13,
+        "revision": "3ad712542eb9de349dbd28f2739b69c925cdec7d",
+        "icon": "lfm"
+      },
+      "omit_revisions": [
+        "revision"
+      ],
+      "format": "gguf",
+      "variants": {
+        "default": {
+          "selection": "all-required-files"
+        },
+        "Q4_K_M": {
+          "quant": "Q4_K_M"
+        }
+      },
+      "files": [
+        {
+          "path": "LFM3-1.7B-Uncensored-AD-Q4_K_M.gguf",
+          "size": 1132208000,
+          "sha256": "b22df65673b54ed326f18f74826d76f3b65dadc237ffd6306cd52be04544827d",
+          "model_id": "AtomicChat/LFM3-1.7B-Uncensored-AD-Q4_K_M"
+        },
+        {
+          "path": "LFM3-1.7B-Uncensored-AD-Q6_K.gguf",
+          "size": 1587969920,
+          "sha256": "4a7d91c094b9a0f8ed094093f3a0eb3cfeeb46b9bd491e33115689fc5d658b22",
+          "model_id": "AtomicChat/LFM3-1.7B-Uncensored-AD-Q6_K"
+        }
+      ],
+      "metadata": {
+        "author": "AtomicChat",
+        "downloads": 131673,
+        "likes": 366,
+        "tags": [
+          "gguf",
+          "quantized",
+          "lfm3",
+          "text-generation",
+          "en",
+          "zh",
+          "de",
+          "base_model:LiquidAI/LFM3-1.7B",
+          "base_model:quantized:LiquidAI/LFM3-1.7B",
+          "license:other",
+          "endpoints_compatible",
+          "region:us",
+          "imatrix",
+          "conversational"
+        ],
+        "pipeline_tag": "text-generation",
+        "createdAt": "2026-10-27T18:33:25.000Z",
+        "lastModified": "2026-10-28T08:47:07.000Z",
+        "library_name": "gguf"
+      }
+    },
+    "chat:AtomicChat/Ripple-65B-Preview-GGUF": {
+      "kind": "chat",
+      "definition": {
+        "model_name": "AtomicChat/Ripple-65B-Preview-GGUF",
+        "title": "Ripple 65B Preview",
+        "format": "gguf",
+        "categories": [
+          "coding"
+        ],
+        "order": -12,
+        "revision": "df550a7178a87bbfb6ee2bdbd37603c553d536ee"
+      },
+      "omit_revisions": [
+        "revision"
+      ],
+      "format": "gguf",
+      "variants": {
+        "default": {
+          "selection": "all-required-files"
+        },
+        "IQ4_XS": {
+          "quant": "IQ4_XS"
+        }
+      },
+      "files": [
+        {
+          "path": "Ripple-65B-Preview-AD-IQ1_M.gguf",
+          "size": 18493392352,
+          "sha256": "5c06288e7e0212765a338ad316c8a646d689328b5f549c9ba13e7df0f0129641",
+          "model_id": "AtomicChat/Ripple-65B-Preview-AD-IQ1_M"
+        },
+        {
+          "path": "Ripple-65B-Preview-AD-IQ2_S.gguf",
+          "size": 25310774752,
+          "sha256": "d70560609e411048eddc79b934928e01c2c8b4c0cac0015f4ce0e6586d308947",
+          "model_id": "AtomicChat/Ripple-65B-Preview-AD-IQ2_S"
+        },
+        {
+          "path": "Ripple-65B-Preview-AD-IQ2_XS.gguf",
+          "size": 22120482272,
+          "sha256": "b05fda60b2a64d57772fb79005b2d3655647b0712b278d9204f8e44ce2559151",
+          "model_id": "AtomicChat/Ripple-65B-Preview-AD-IQ2_XS"
+        },
+        {
+          "path": "Ripple-65B-Preview-AD-IQ2_XXS.gguf",
+          "size": 20007273952,
+          "sha256": "204f103868951ff6740faa549748120813bf29d0079b866cd145db9747d2c16f",
+          "model_id": "AtomicChat/Ripple-65B-Preview-AD-IQ2_XXS"
+        },
+        {
+          "path": "Ripple-65B-Preview-AD-IQ3_S.gguf",
+          "size": 32411600352,
+          "sha256": "b0fce8f76c789c83628d88d2dc98c105f6f3f2c2478c95cd5d99b49c89589177",
+          "model_id": "AtomicChat/Ripple-65B-Preview-AD-IQ3_S"
+        },
+        {
+          "path": "Ripple-65B-Preview-AD-IQ3_XXS.gguf",
+          "size": 27964982752,
+          "sha256": "0aca90d6d3062dcadbc5f7988504c2b53588d99f648b4e0b09107a72e427401a",
+          "model_id": "AtomicChat/Ripple-65B-Preview-AD-IQ3_XXS"
+        },
+        {
+          "path": "Ripple-65B-Preview-AD-IQ4_XS.gguf",
+          "size": 38722143712,
+          "sha256": "e62460658fecffc968d9ac28f494115a1d98ec018d1332d955c579bcebba1406",
+          "model_id": "AtomicChat/Ripple-65B-Preview-AD-IQ4_XS"
+        },
+        {
+          "path": "Ripple-65B-Preview-AD-Q4_K_M.gguf",
+          "size": 40426079712,
+          "sha256": "9016e260f93992f0acc7cb590b012fe21fffddf767b53774387fac1b30ca7bfc",
+          "model_id": "AtomicChat/Ripple-65B-Preview-AD-Q4_K_M"
+        },
+        {
+          "path": "Ripple-65B-Preview-AD-Q5_K_M.gguf",
+          "size": 47929624032,
+          "sha256": "f5dff4fa567d88de8f2e934b11b8ecce8d9466f08cac6f2ef46e48cc18206b02",
+          "model_id": "AtomicChat/Ripple-65B-Preview-AD-Q5_K_M"
+        },
+        {
+          "path": "Ripple-65B-Preview-AD-Q6_K-00001-of-00002.gguf",
+          "size": 45000893024,
+          "sha256": "70b15438a27e30b4546d9140d6f0825e41875a02f3dda7e09258598ed3ade085",
+          "model_id": "AtomicChat/Ripple-65B-Preview-AD-Q6_K"
+        },
+        {
+          "path": "Ripple-65B-Preview-AD-Q6_K-00002-of-00002.gguf",
+          "size": 12665332832,
+          "sha256": "608c4b571e24d27f4aaa81d1210b2cf39584de71c458dc9acb378fedbcdbba26",
+          "model_id": "AtomicChat/Ripple-65B-Preview-AD-Q6_K"
+        },
+        {
+          "path": "Ripple-65B-Preview-BF16-00001-of-00003.gguf",
+          "size": 44979232608,
+          "sha256": "ad646615386715d20d6a398465951375b777c2d3c00a841693a2c5f2419d0fe4",
+          "model_id": "AtomicChat/Ripple-65B-Preview-BF16"
+        },
+        {
+          "path": "Ripple-65B-Preview-BF16-00002-of-00003.gguf",
+          "size": 44745107328,
+          "sha256": "0c6d3d8bce6865e4be38392ff920fb67949e3151f6540abafdc96b63a1f3e51d",
+          "model_id": "AtomicChat/Ripple-65B-Preview-BF16"
+        },
+        {
+          "path": "Ripple-65B-Preview-BF16-00003-of-00003.gguf",
+          "size": 39847984992,
+          "sha256": "62dce5781966846ffcd6c9a2a1ce95462c3b5f3426c7cdf1e6992d1ce06a26cd",
+          "model_id": "AtomicChat/Ripple-65B-Preview-BF16"
+        },
+        {
+          "path": "Ripple-65B-Preview-Q4_K_M.gguf",
+          "size": 38798820576,
+          "sha256": "51de49f0833201d82e624c1273a0316dca6c281616371770213f0c6d277b8652",
+          "model_id": "AtomicChat/Ripple-65B-Preview-Q4_K_M"
+        },
+        {
+          "path": "Ripple-65B-Preview-Q8_0-00001-of-00002.gguf",
+          "size": 44906597984,
+          "sha256": "1fdbb76b6ffcc416b120d74257e2e4412f8b7bb99aac315d9b7088e47adf12b5",
+          "model_id": "AtomicChat/Ripple-65B-Preview-Q8_0"
+        },
+        {
+          "path": "Ripple-65B-Preview-Q8_0-00002-of-00002.gguf",
+          "size": 23933515584,
+          "sha256": "48c6dea463d63c471d7f6d225cd52b1c54f7fbfa56c7f03ae1a7aae3f16fa9a7",
+          "model_id": "AtomicChat/Ripple-65B-Preview-Q8_0"
+        }
+      ],
+      "metadata": {
+        "author": "AtomicChat",
+        "downloads": 127246,
+        "likes": 59,
+        "tags": [
+          "gguf",
+          "llama.cpp",
+          "ripple",
+          "ricursiveai",
+          "quantized",
+          "conversational",
+          "agentic-coding",
+          "atomic-chat",
+          "text-generation",
+          "base_model:ricursiveAI/Ripple-65B-Preview",
+          "base_model:quantized:ricursiveAI/Ripple-65B-Preview",
+          "license:apache-2.0",
+          "endpoints_compatible",
+          "region:us",
+          "imatrix"
+        ],
+        "pipeline_tag": "text-generation",
+        "createdAt": "2026-11-04T21:11:26.000Z",
+        "lastModified": "2026-11-06T11:28:22.000Z",
+        "library_name": "gguf"
+      }
+    },
+    "chat:AtomicChat/Qwen3.8-Flash-Next-Uncensored-GGUF": {
+      "kind": "chat",
+      "definition": {
+        "model_name": "AtomicChat/Qwen3.8-Flash-Next-Uncensored-GGUF",
+        "title": "Qwen3.8 Flash Next Uncensored",
+        "format": "gguf",
+        "categories": [
+          "general",
+          "vision"
+        ],
+        "order": -11,
+        "revision": "2a6816c498bad48856126911fb558761ad22259b",
+        "icon": "qwen"
+      },
+      "omit_revisions": [
+        "revision"
+      ],
+      "format": "gguf",
+      "variants": {
+        "default": {
+          "selection": "all-required-files"
+        }
+      },
+      "files": [
+        {
+          "path": "Qwen3.8-Flash-Next-Uncensored-AD-3.86bpw-IQ4_XS-00001-of-00003.gguf",
+          "size": 44946914912,
+          "sha256": "51f871b038bb1ea6f5123b01b2049827e41f08303018178970325da7143dc69d",
+          "model_id": "AtomicChat/Qwen3.8-Flash-Next-Uncensored-AD-3.86bpw-IQ4_XS"
+        },
+        {
+          "path": "Qwen3.8-Flash-Next-Uncensored-AD-3.86bpw-IQ4_XS-00002-of-00003.gguf",
+          "size": 8347137440,
+          "sha256": "a61a13c9bce5dac3e496756f0c10b9b138e758402e17030ac463bc2d180ef601",
+          "model_id": "AtomicChat/Qwen3.8-Flash-Next-Uncensored-AD-3.86bpw-IQ4_XS"
+        },
+        {
+          "path": "Qwen3.8-Flash-Next-Uncensored-AD-3.86bpw-IQ4_XS-00003-of-00003.gguf",
+          "size": 32000153792,
+          "sha256": "9e54ff562ca5165fe202a07d4350579b027fbecec492f2094d4db1bc1fe0f718",
+          "model_id": "AtomicChat/Qwen3.8-Flash-Next-Uncensored-AD-3.86bpw-IQ4_XS"
+        },
+        {
+          "path": "Qwen3.8-Flash-Next-Uncensored-AD-4.25bpw-Q4_K_M-00001-of-00003.gguf",
+          "size": 44896015360,
+          "sha256": "280910995a81940d994b8fd137f73a9b17fcca91cfd7e4993483ae5b92a324f9",
+          "model_id": "AtomicChat/Qwen3.8-Flash-Next-Uncensored-AD-4.25bpw-Q4_K_M"
+        },
+        {
+          "path": "Qwen3.8-Flash-Next-Uncensored-AD-4.25bpw-Q4_K_M-00002-of-00003.gguf",
+          "size": 17048788992,
+          "sha256": "7c4e9723b934e758b7ac3eddd547d84164fb37fc3781caced67d8de203876b19",
+          "model_id": "AtomicChat/Qwen3.8-Flash-Next-Uncensored-AD-4.25bpw-Q4_K_M"
+        },
+        {
+          "path": "Qwen3.8-Flash-Next-Uncensored-AD-4.25bpw-Q4_K_M-00003-of-00003.gguf",
+          "size": 32000153792,
+          "sha256": "9e54ff562ca5165fe202a07d4350579b027fbecec492f2094d4db1bc1fe0f718",
+          "model_id": "AtomicChat/Qwen3.8-Flash-Next-Uncensored-AD-4.25bpw-Q4_K_M"
+        },
+        {
+          "path": "Qwen3.8-Flash-Next-Uncensored-AD-4.85bpw-Q5_K_M-00001-of-00003.gguf",
+          "size": 44911166336,
+          "sha256": "16b642d1ce512afebfb17d53e645230666bad362e3af359ee6000615141c1949",
+          "model_id": "AtomicChat/Qwen3.8-Flash-Next-Uncensored-AD-4.85bpw-Q5_K_M"
+        },
+        {
+          "path": "Qwen3.8-Flash-Next-Uncensored-AD-4.85bpw-Q5_K_M-00002-of-00003.gguf",
+          "size": 30402982016,
+          "sha256": "aaa6ad14f19f578424edf0506031f8158085c65d2ef698cd4f1f16db02bfc4c9",
+          "model_id": "AtomicChat/Qwen3.8-Flash-Next-Uncensored-AD-4.85bpw-Q5_K_M"
+        },
+        {
+          "path": "Qwen3.8-Flash-Next-Uncensored-AD-4.85bpw-Q5_K_M-00003-of-00003.gguf",
+          "size": 32000153792,
+          "sha256": "9e54ff562ca5165fe202a07d4350579b027fbecec492f2094d4db1bc1fe0f718",
+          "model_id": "AtomicChat/Qwen3.8-Flash-Next-Uncensored-AD-4.85bpw-Q5_K_M"
+        },
+        {
+          "path": "mmproj-Qwen3.8-Flash-Next-Uncensored-BF16.gguf",
+          "size": 907542784,
+          "sha256": "b115ede4c82c66393ed208015ad6ac9ec5094537051666be52a1d98e3f767344",
+          "model_id": "mmproj-Qwen3.8-Flash-Next-Uncensored-BF16"
+        },
+        {
+          "path": "mmproj-Qwen3.8-Flash-Next-Uncensored-F16.gguf",
+          "size": 904003840,
+          "sha256": "0e61454a76dd154a10aaa8fb1ada32615f55a13e4171014dacd06913e4aa6889",
+          "model_id": "mmproj-Qwen3.8-Flash-Next-Uncensored-F16"
+        }
+      ],
+      "metadata": {
+        "author": "AtomicChat",
+        "downloads": 97864,
+        "likes": 48,
+        "tags": [
+          "gguf",
+          "atomic-chat",
+          "qwen",
+          "qwen3.8",
+          "flash-next",
+          "moe",
+          "imatrix",
+          "llama.cpp",
+          "lora",
+          "abliteration",
+          "refusal-direction",
+          "text-generation",
+          "base_model:Qwen/Qwen3.8-Flash-Next",
+          "base_model:finetune:Qwen/Qwen3.8-Flash-Next",
+          "license:other",
+          "region:us"
+        ],
+        "pipeline_tag": "text-generation",
+        "createdAt": "2026-10-07T17:33:37.000Z",
+        "lastModified": "2026-10-28T12:50:11.000Z",
+        "library_name": "gguf"
+      }
+    },
+    "chat:AtomicChat/Qwen3.8-27B-Uncensored-GGUF": {
+      "kind": "chat",
+      "definition": {
+        "model_name": "AtomicChat/Qwen3.8-27B-Uncensored-GGUF",
+        "title": "Qwen3.8 27B Uncensored",
+        "format": "gguf",
+        "categories": [
+          "general",
+          "vision",
+          "reasoning"
+        ],
+        "order": -10,
+        "revision": "bfc4118269aac8e4b5f6a1c703ed482ef0bfa4ae",
+        "icon": "qwen"
+      },
+      "omit_revisions": [
+        "revision"
+      ],
+      "format": "gguf",
+      "variants": {
+        "default": {
+          "selection": "all-required-files"
+        }
+      },
+      "files": [
+        {
+          "path": "Qwen3.8-27B-Uncensored-AD-IQ3_S.gguf",
+          "size": 13893441600,
+          "sha256": "86aa6c2b70bf58403d9d7756dcae172de2220abd5811416e4a1d327ce513c983",
+          "model_id": "AtomicChat/Qwen3.8-27B-Uncensored-AD-IQ3_S"
+        },
+        {
+          "path": "Qwen3.8-27B-Uncensored-AD-IQ4_XS.gguf",
+          "size": 16533989440,
+          "sha256": "ac3164ae313b89d62df8842a0cf6055e6855f21e82bb9bb0323b34563c08d89b",
+          "model_id": "AtomicChat/Qwen3.8-27B-Uncensored-AD-IQ4_XS"
+        },
+        {
+          "path": "Qwen3.8-27B-Uncensored-AD-Q4_K_M.gguf",
+          "size": 17134299200,
+          "sha256": "c710f4b0104cbe5261f355e62e08f0891f7bf53920ae094d74960fba5cb0c764",
+          "model_id": "AtomicChat/Qwen3.8-27B-Uncensored-AD-Q4_K_M"
+        },
+        {
+          "path": "Qwen3.8-27B-Uncensored-AD-Q5_K_M.gguf",
+          "size": 20204742720,
+          "sha256": "796c832914b7002afa12fff0cd94d7921957c8cbc075aefb180933b66986f96c",
+          "model_id": "AtomicChat/Qwen3.8-27B-Uncensored-AD-Q5_K_M"
+        },
+        {
+          "path": "Qwen3.8-27B-Uncensored-AD-Q6_K.gguf",
+          "size": 24926181440,
+          "sha256": "ff9f2f8648e38ac7edc8297851c3b2632f9aba245c3de13703853ac9e073ffe3",
+          "model_id": "AtomicChat/Qwen3.8-27B-Uncensored-AD-Q6_K"
+        },
+        {
+          "path": "Qwen3.8-27B-Uncensored-Q8_0.gguf",
+          "size": 28887832640,
+          "sha256": "c837774e81cf5f06e3cc3f393685dc43a4fb2a2dfebb88d1af790e02af2afb91",
+          "model_id": "AtomicChat/Qwen3.8-27B-Uncensored-Q8_0"
+        },
+        {
+          "path": "mmproj-Qwen3.8-27B-Uncensored-BF16.gguf",
+          "size": 931145888,
+          "sha256": "de2a49866988ea272c43dc2a43ee2662c25725a717ca5b9059ea420a97f53fe8",
+          "model_id": "mmproj-Qwen3.8-27B-Uncensored-BF16"
+        },
+        {
+          "path": "mmproj-Qwen3.8-27B-Uncensored-F16.gguf",
+          "size": 927606944,
+          "sha256": "d582a7d06c9cf9ed605f62b33c4c1127328c471ba53f16ee6ee447cf1c1977a5",
+          "model_id": "mmproj-Qwen3.8-27B-Uncensored-F16"
+        }
+      ],
+      "metadata": {
+        "author": "AtomicChat",
+        "downloads": 65679,
+        "likes": 15,
+        "tags": [
+          "gguf",
+          "atomic-chat",
+          "qwen",
+          "qwen3.8",
+          "imatrix",
+          "llama.cpp",
+          "mtp",
+          "reasoning",
+          "uncensored",
+          "abliteration",
+          "image-text-to-text",
+          "base_model:Qwen/Qwen3.8-27B",
+          "base_model:finetune:Qwen/Qwen3.8-27B",
+          "license:apache-2.0",
+          "endpoints_compatible",
+          "region:us",
+          "conversational"
+        ],
+        "pipeline_tag": "image-text-to-text",
+        "createdAt": "2026-10-23T18:46:28.000Z",
+        "lastModified": "2026-10-28T08:51:55.000Z",
+        "library_name": "gguf"
+      }
+    },
+    "chat:AtomicChat/LFM2.5-24B-A2B-GGUF": {
+      "kind": "chat",
+      "definition": {
+        "model_name": "AtomicChat/LFM2.5-24B-A2B-GGUF",
+        "title": "LFM2.5 24B A2B",
+        "format": "gguf",
+        "categories": [
+          "general",
+          "multilingual"
+        ],
+        "order": -9,
+        "revision": "dd911ee0b09c48d3c71eaaaa3f2729e7481c3072",
+        "icon": "lfm"
+      },
+      "omit_revisions": [
+        "revision"
+      ],
+      "format": "gguf",
+      "variants": {
+        "default": {
+          "selection": "all-required-files"
+        },
+        "Q4_K_M": {
+          "quant": "Q4_K_M"
+        },
+        "IQ4_XS": {
+          "quant": "IQ4_XS"
+        },
+        "atomic-engine-discovery": {
+          "files": [
+            "LFM2.5-24B-A2B-AD-Q8_0.gguf"
+          ],
+          "summary": "AtomicChat Q8_0. The tensor layout was checked against the native loader. Generation with these weights has not been measured."
+        }
+      },
+      "files": [
+        {
+          "path": "LFM2.5-24B-A2B-AD-IQ3_M.gguf",
+          "size": 12108660992,
+          "sha256": "ed955edabd170ad96420a3e860490ca107539f279e1f6b77120323bc848a3bc8",
+          "model_id": "AtomicChat/LFM2.5-24B-A2B-AD-IQ3_M"
+        },
+        {
+          "path": "LFM2.5-24B-A2B-AD-IQ3_XXS.gguf",
+          "size": 11124048128,
+          "sha256": "7f1dd73617286f6b8e718d9231a1799374645701c03f041834914d5bac9af699",
+          "model_id": "AtomicChat/LFM2.5-24B-A2B-AD-IQ3_XXS"
+        },
+        {
+          "path": "LFM2.5-24B-A2B-AD-IQ4_XS.gguf",
+          "size": 14496268544,
+          "sha256": "0ed0d4d453a96d6e64dad41b6df2c043665940309a96697bb4c570850697f67e",
+          "model_id": "AtomicChat/LFM2.5-24B-A2B-AD-IQ4_XS"
+        },
+        {
+          "path": "LFM2.5-24B-A2B-AD-Q4_K_M.gguf",
+          "size": 15359770880,
+          "sha256": "6cfa4cafd31b97cb008041fe9fc76f3d4c3793ec044cf996695fbff4d1d23140",
+          "model_id": "AtomicChat/LFM2.5-24B-A2B-AD-Q4_K_M"
+        },
+        {
+          "path": "LFM2.5-24B-A2B-AD-Q5_K_M.gguf",
+          "size": 17288102144,
+          "sha256": "42f3d588b46db4ecd3ce6a3965b28992454cb6dd82bf68022598655a37b37c84",
+          "model_id": "AtomicChat/LFM2.5-24B-A2B-AD-Q5_K_M"
+        },
+        {
+          "path": "LFM2.5-24B-A2B-AD-Q6_K.gguf",
+          "size": 20912374016,
+          "sha256": "911c3b16b4f0a18ddc88bd5787c75029c1c66f72842c112aed347d8c9402b6e7",
+          "model_id": "AtomicChat/LFM2.5-24B-A2B-AD-Q6_K"
+        },
+        {
+          "path": "LFM2.5-24B-A2B-AD-Q8_0.gguf",
+          "size": 25739493376,
+          "sha256": "ff6b3ebda3118a0ff148cc29b56f6c04939a1730e13ff474bbfe23a1e214cc21",
+          "model_id": "AtomicChat/LFM2.5-24B-A2B-AD-Q8_0"
+        },
+        {
+          "path": "LFM2.5-24B-A2B-BF16.gguf",
+          "size": 47962095616,
+          "sha256": "86f8c5c6e20cb23362164b5b75c504962c30988e9b29be3c975dbac5c41412b1",
+          "model_id": "AtomicChat/LFM2.5-24B-A2B-BF16"
+        }
+      ],
+      "metadata": {
+        "author": "AtomicChat",
+        "downloads": 12957,
+        "likes": 9,
+        "tags": [
+          "gguf",
+          "atomic-chat",
+          "liquid",
+          "lfm2.5",
+          "lfm2moe",
+          "moe",
+          "imatrix",
+          "llama.cpp",
+          "text-generation",
+          "en",
+          "ar",
+          "zh",
+          "fr",
+          "de",
+          "ja",
+          "ko",
+          "es",
+          "pt",
+          "it",
+          "base_model:LiquidAI/LFM2.5-24B-A2B",
+          "base_model:quantized:LiquidAI/LFM2.5-24B-A2B",
+          "license:other",
+          "endpoints_compatible",
+          "region:us",
+          "conversational"
+        ],
+        "pipeline_tag": "text-generation",
+        "createdAt": "2026-10-08T14:01:04.000Z",
+        "lastModified": "2026-10-28T08:49:27.000Z",
+        "library_name": "gguf"
+      }
+    },
+    "chat:AtomicChat/LFM3-1.7B-GGUF": {
+      "kind": "chat",
+      "definition": {
+        "model_name": "AtomicChat/LFM3-1.7B-GGUF",
+        "title": "LFM3 1.7B",
+        "format": "gguf",
+        "categories": [
+          "general",
+          "compact",
+          "multilingual"
+        ],
+        "order": -8,
+        "revision": "265bd3f609bd588c1c2c66851e36d4dd6557a063",
+        "icon": "lfm"
+      },
+      "omit_revisions": [
+        "revision"
+      ],
+      "format": "gguf",
+      "variants": {
+        "default": {
+          "selection": "all-required-files"
+        },
+        "Q4_K_M": {
+          "quant": "Q4_K_M"
+        },
+        "IQ3_S": {
+          "quant": "IQ3_S"
+        },
+        "Q6_K": {
+          "quant": "Q6_K"
+        },
+        "Q8_0": {
+          "quant": "Q8_0"
+        }
+      },
+      "files": [
+        {
+          "path": "LFM3-1.7B-AD-IQ3_S.gguf",
+          "size": 921542016,
+          "sha256": "6eb1fe4e8b56e3d6313def6b30374f5ed42f5652cc53384ece99fef7877fe49f",
+          "model_id": "AtomicChat/LFM3-1.7B-AD-IQ3_S"
+        },
+        {
+          "path": "LFM3-1.7B-AD-IQ4_XS.gguf",
+          "size": 1092492672,
+          "sha256": "c7f58f1dab144c097c118d3080d6bac78e5616914c564de4d9990c3e7f07128e",
+          "model_id": "AtomicChat/LFM3-1.7B-AD-IQ4_XS"
+        },
+        {
+          "path": "LFM3-1.7B-AD-Q4_K_M.gguf",
+          "size": 1132207488,
+          "sha256": "8b0cdd0c294b11092cbb094caae0b792f48cc9b81bc7b382b0490a0e84bda342",
+          "model_id": "AtomicChat/LFM3-1.7B-AD-Q4_K_M"
+        },
+        {
+          "path": "LFM3-1.7B-AD-Q5_K_M.gguf",
+          "size": 1310481792,
+          "sha256": "321d5c78733dd41d892092fc74773db9be1e44a6ecf29c62c636f57e30ecf1ba",
+          "model_id": "AtomicChat/LFM3-1.7B-AD-Q5_K_M"
+        },
+        {
+          "path": "LFM3-1.7B-AD-Q6_K.gguf",
+          "size": 1587969408,
+          "sha256": "af5014da2e8f474fe208cc45ceef3ea16280126670604b7dbadc79be322c3760",
+          "model_id": "AtomicChat/LFM3-1.7B-AD-Q6_K"
+        },
+        {
+          "path": "LFM3-1.7B-Q8_0.gguf",
+          "size": 1846238336,
+          "sha256": "4dc04caea646076de9502b41b6c6db52203945374246d928d91e70ef5ec8fdcb",
+          "model_id": "AtomicChat/LFM3-1.7B-Q8_0"
+        }
+      ],
+      "metadata": {
+        "author": "AtomicChat",
+        "downloads": 16889,
+        "likes": 29,
+        "tags": [
+          "gguf",
+          "quantized",
+          "lfm3",
+          "text-generation",
+          "en",
+          "zh",
+          "de",
+          "fr",
+          "es",
+          "ja",
+          "ar",
+          "ko",
+          "base_model:LiquidAI/LFM3-1.7B",
+          "base_model:quantized:LiquidAI/LFM3-1.7B",
+          "license:other",
+          "endpoints_compatible",
+          "region:us",
+          "imatrix",
+          "conversational"
+        ],
+        "pipeline_tag": "text-generation",
+        "createdAt": "2026-10-27T16:53:21.000Z",
+        "lastModified": "2026-10-28T08:47:02.000Z",
+        "library_name": "gguf"
+      }
+    },
+    "chat:AtomicChat/Laguna-XS-2.1-MLX-8bit": {
+      "kind": "chat",
+      "definition": {
+        "model_name": "AtomicChat/Laguna-XS-2.1-MLX-8bit",
+        "title": "Laguna XS 2.1 · MLX 8-bit",
+        "format": "mlx",
+        "categories": [
+          "coding"
+        ],
+        "order": -7,
+        "revision": "29cd9f2f772f38f1703e27d5068138e80367f3f2",
+        "icon": "poolside",
+        "platforms": [
+          "macos"
+        ],
+        "description_key": "hub:recForMlx"
+      },
+      "omit_revisions": [
+        "revision"
+      ],
+      "format": "mlx",
+      "variants": {
+        "default": {
+          "selection": "all-required-files"
+        }
+      },
+      "files": [
+        {
+          "path": "chat_template.jinja",
+          "size": 6116
+        },
+        {
+          "path": "config.json",
+          "size": 15272
+        },
+        {
+          "path": "generation_config.json",
+          "size": 463
+        },
+        {
+          "path": "model-00001-of-00007.safetensors",
+          "size": 5119226020,
+          "sha256": "6777973be79f4dd9dff144e1decf01b3034c6a1b64872f6f10790ebad597bffd",
+          "model_id": "model"
+        },
+        {
+          "path": "model-00002-of-00007.safetensors",
+          "size": 5364123458,
+          "sha256": "7a7b111ff62698b6ddb23c45775ba000c70d46316b5e75084979e2b6f30de380",
+          "model_id": "model"
+        },
+        {
+          "path": "model-00003-of-00007.safetensors",
+          "size": 5121413210,
+          "sha256": "5712ccea8cb37aee3a590f17a37513e4cebfdaa78b594d7d9f92265441719878",
+          "model_id": "model"
+        },
+        {
+          "path": "model-00004-of-00007.safetensors",
+          "size": 5366867748,
+          "sha256": "5a48560f6b27405fbe57ecf775b825491821d3386fcbc4e9ee1649b8200057b9",
+          "model_id": "model"
+        },
+        {
+          "path": "model-00005-of-00007.safetensors",
+          "size": 5363074253,
+          "sha256": "7d60f07d6388697f595c4c466f66e395acef6504df9078bb49054bc16154dbf8",
+          "model_id": "model"
+        },
+        {
+          "path": "model-00006-of-00007.safetensors",
+          "size": 5101283700,
+          "sha256": "7e8cbaed63d96ec568a25152858f0470967d3a40b1e29de1b68063e18c48f87f",
+          "model_id": "model"
+        },
+        {
+          "path": "model-00007-of-00007.safetensors",
+          "size": 4097185674,
+          "sha256": "592793c07b7e9f08b043db632b92693b999e8de0a5a45127d0cbe42f2b8f115f",
+          "model_id": "model"
+        },
+        {
+          "path": "model.safetensors.index.json",
+          "size": 172667
+        },
+        {
+          "path": "special_tokens_map.json",
+          "size": 214
+        },
+        {
+          "path": "tokenizer.json",
+          "size": 7287678
+        },
+        {
+          "path": "tokenizer_config.json",
+          "size": 429
+        }
+      ],
+      "metadata": {
+        "author": "AtomicChat",
+        "downloads": 2535,
+        "likes": 2,
+        "tags": [
+          "mlx",
+          "safetensors",
+          "laguna",
+          "atomic-chat",
+          "poolside",
+          "apple-silicon",
+          "quantized",
+          "text-generation",
+          "conversational",
+          "custom_code",
+          "base_model:poolside/Laguna-XS-2.1",
+          "base_model:quantized:poolside/Laguna-XS-2.1",
+          "license:openmdw-1.1",
+          "8-bit",
+          "region:us"
+        ],
+        "pipeline_tag": "text-generation",
+        "createdAt": "2026-07-02T16:29:58.000Z",
+        "lastModified": "2026-10-28T08:53:29.000Z",
+        "library_name": "mlx"
+      }
+    },
+    "chat:AtomicChat/Qwen3.8-27B-MLX-AD-3.70bpw-DWQ-13.4GB": {
+      "kind": "chat",
+      "definition": {
+        "model_name": "AtomicChat/Qwen3.8-27B-MLX-AD-3.70bpw-DWQ-13.4GB",
+        "title": "Qwen3.8 27B · MLX 3.70 bpw DWQ",
+        "format": "mlx",
+        "categories": [
+          "general",
+          "vision"
+        ],
+        "order": -6,
+        "revision": "cee85171239b4b9e56289bcda5fac95e3cce9ed5",
+        "icon": "qwen",
+        "platforms": [
+          "macos"
+        ],
+        "description_key": "hub:recForMlx"
+      },
+      "omit_revisions": [
+        "revision"
+      ],
+      "format": "mlx",
+      "variants": {
+        "default": {
+          "selection": "all-required-files"
+        }
+      },
+      "files": [
+        {
+          "path": "chat_template.jinja",
+          "size": 8952
+        },
+        {
+          "path": "config.json",
+          "size": 108594
+        },
+        {
+          "path": "generation_config.json",
+          "size": 202
+        },
+        {
+          "path": "model.safetensors",
+          "size": 13372482504,
+          "sha256": "78b09534147db5d88636fe488be2ea3b4c88b26ecf6e33f6d4cac428d5437dc2",
+          "model_id": "model"
+        },
+        {
+          "path": "preprocessor_config.json",
+          "size": 390
+        },
+        {
+          "path": "processor_config.json",
+          "size": 991
+        },
+        {
+          "path": "tokenizer.json",
+          "size": 19989325,
+          "sha256": "06b9509352d2af50381ab2247e083b80d32d5c0aba91c272ca9ff729b6a0e523"
+        },
+        {
+          "path": "tokenizer_config.json",
+          "size": 1165
+        },
+        {
+          "path": "video_preprocessor_config.json",
+          "size": 385
+        },
+        {
+          "path": "vocab.json",
+          "size": 6722759
+        }
+      ],
+      "metadata": {
+        "author": "AtomicChat",
+        "downloads": 374,
+        "likes": 3,
+        "tags": [
+          "mlx",
+          "safetensors",
+          "qwen3_5",
+          "image-text-to-text",
+          "conversational",
+          "en",
+          "4-bit",
+          "region:us"
+        ],
+        "pipeline_tag": "image-text-to-text",
+        "createdAt": "2026-08-25T13:49:02.000Z",
+        "lastModified": "2026-10-28T10:06:24.000Z",
+        "library_name": "mlx"
+      }
+    },
+    "chat:AtomicChat/Qwen3.8-27B-MLX-AD-4.50bpw-DWQ-16.0GB": {
+      "kind": "chat",
+      "definition": {
+        "model_name": "AtomicChat/Qwen3.8-27B-MLX-AD-4.50bpw-DWQ-16.0GB",
+        "title": "Qwen3.8 27B · MLX 4.50 bpw DWQ",
+        "format": "mlx",
+        "categories": [
+          "general",
+          "vision"
+        ],
+        "order": -5,
+        "revision": "17a33d66fd3259b322e435ac2a80b866390e4351",
+        "icon": "qwen",
+        "platforms": [
+          "macos"
+        ],
+        "description_key": "hub:recForMlx"
+      },
+      "omit_revisions": [
+        "revision"
+      ],
+      "format": "mlx",
+      "variants": {
+        "default": {
+          "selection": "all-required-files"
+        }
+      },
+      "files": [
+        {
+          "path": "chat_template.jinja",
+          "size": 8952
+        },
+        {
+          "path": "config.json",
+          "size": 4156
+        },
+        {
+          "path": "generation_config.json",
+          "size": 202
+        },
+        {
+          "path": "model.safetensors",
+          "size": 16054543838,
+          "sha256": "b75f5dd49a2910e2594ca8f5d629f1da737d644b656abe7083694936122bc3d4",
+          "model_id": "model"
+        },
+        {
+          "path": "preprocessor_config.json",
+          "size": 390
+        },
+        {
+          "path": "processor_config.json",
+          "size": 991
+        },
+        {
+          "path": "tokenizer.json",
+          "size": 19989325,
+          "sha256": "06b9509352d2af50381ab2247e083b80d32d5c0aba91c272ca9ff729b6a0e523"
+        },
+        {
+          "path": "tokenizer_config.json",
+          "size": 1165
+        },
+        {
+          "path": "video_preprocessor_config.json",
+          "size": 385
+        },
+        {
+          "path": "vocab.json",
+          "size": 6722759
+        }
+      ],
+      "metadata": {
+        "author": "AtomicChat",
+        "downloads": 200,
+        "likes": 1,
+        "tags": [
+          "mlx",
+          "safetensors",
+          "qwen3_5",
+          "image-text-to-text",
+          "conversational",
+          "en",
+          "4-bit",
+          "region:us"
+        ],
+        "pipeline_tag": "image-text-to-text",
+        "createdAt": "2026-08-25T09:27:58.000Z",
+        "lastModified": "2026-10-28T10:06:28.000Z",
+        "library_name": "mlx"
+      }
+    },
+    "chat:AtomicChat/Qwen3.8-27B-MLX-AD-5.00bpw-DWQ-17.7GB": {
+      "kind": "chat",
+      "definition": {
+        "model_name": "AtomicChat/Qwen3.8-27B-MLX-AD-5.00bpw-DWQ-17.7GB",
+        "title": "Qwen3.8 27B · MLX 5.00 bpw DWQ",
+        "format": "mlx",
+        "categories": [
+          "general",
+          "vision"
+        ],
+        "order": -4,
+        "revision": "0773c944f4033c4875d55debd25c2f7721d85ee5",
+        "icon": "qwen",
+        "platforms": [
+          "macos"
+        ],
+        "description_key": "hub:recForMlx"
+      },
+      "omit_revisions": [
+        "revision"
+      ],
+      "format": "mlx",
+      "variants": {
+        "default": {
+          "selection": "all-required-files"
+        }
+      },
+      "files": [
+        {
+          "path": "chat_template.jinja",
+          "size": 8952
+        },
+        {
+          "path": "config.json",
+          "size": 115107
+        },
+        {
+          "path": "generation_config.json",
+          "size": 202
+        },
+        {
+          "path": "model.safetensors",
+          "size": 17741742882,
+          "sha256": "f8ac9fb99c7b578f58667b5905cf3306db97748530e9a391a02ff12b1cf0b70e",
+          "model_id": "model"
+        },
+        {
+          "path": "preprocessor_config.json",
+          "size": 390
+        },
+        {
+          "path": "processor_config.json",
+          "size": 991
+        },
+        {
+          "path": "tokenizer.json",
+          "size": 19989325,
+          "sha256": "06b9509352d2af50381ab2247e083b80d32d5c0aba91c272ca9ff729b6a0e523"
+        },
+        {
+          "path": "tokenizer_config.json",
+          "size": 1165
+        },
+        {
+          "path": "video_preprocessor_config.json",
+          "size": 385
+        },
+        {
+          "path": "vocab.json",
+          "size": 6722759
+        }
+      ],
+      "metadata": {
+        "author": "AtomicChat",
+        "downloads": 100,
+        "likes": 0,
+        "tags": [
+          "mlx",
+          "safetensors",
+          "qwen3_5",
+          "image-text-to-text",
+          "conversational",
+          "base_model:Qwen/Qwen3.8-27B",
+          "base_model:finetune:Qwen/Qwen3.8-27B",
+          "license:apache-2.0",
+          "region:us"
+        ],
+        "pipeline_tag": "image-text-to-text",
+        "createdAt": "2026-08-25T19:29:53.000Z",
+        "lastModified": "2026-10-28T10:06:30.000Z",
+        "library_name": "mlx"
+      }
+    },
+    "chat:AtomicChat/Qwen3.8-27B-MLX-AD-3.50bpw-DWQ-12.7GB": {
+      "kind": "chat",
+      "definition": {
+        "model_name": "AtomicChat/Qwen3.8-27B-MLX-AD-3.50bpw-DWQ-12.7GB",
+        "title": "Qwen3.8 27B · MLX 3.50 bpw DWQ",
+        "format": "mlx",
+        "categories": [
+          "general",
+          "vision"
+        ],
+        "order": -3,
+        "revision": "322310ee0227023cc7dde5ed3d99250c6d75de7f",
+        "icon": "qwen",
+        "platforms": [
+          "macos"
+        ],
+        "description_key": "hub:recForMlx"
+      },
+      "omit_revisions": [
+        "revision"
+      ],
+      "format": "mlx",
+      "variants": {
+        "default": {
+          "selection": "all-required-files"
+        }
+      },
+      "files": [
+        {
+          "path": "chat_template.jinja",
+          "size": 8952
+        },
+        {
+          "path": "config.json",
+          "size": 4932
+        },
+        {
+          "path": "generation_config.json",
+          "size": 202
+        },
+        {
+          "path": "model.safetensors",
+          "size": 12692874030,
+          "sha256": "54aafa7a1a40239e6209965d7e904135a181765a07169c03f1fd1aff7088a9db",
+          "model_id": "model"
+        },
+        {
+          "path": "preprocessor_config.json",
+          "size": 390
+        },
+        {
+          "path": "processor_config.json",
+          "size": 991
+        },
+        {
+          "path": "tokenizer.json",
+          "size": 19989325,
+          "sha256": "06b9509352d2af50381ab2247e083b80d32d5c0aba91c272ca9ff729b6a0e523"
+        },
+        {
+          "path": "tokenizer_config.json",
+          "size": 1165
+        },
+        {
+          "path": "video_preprocessor_config.json",
+          "size": 385
+        },
+        {
+          "path": "vocab.json",
+          "size": 6722759
+        }
+      ],
+      "metadata": {
+        "author": "AtomicChat",
+        "downloads": 109,
+        "likes": 2,
+        "tags": [
+          "mlx",
+          "safetensors",
+          "qwen3_5",
+          "image-text-to-text",
+          "conversational",
+          "en",
+          "3-bit",
+          "region:us"
+        ],
+        "pipeline_tag": "image-text-to-text",
+        "createdAt": "2026-08-25T09:24:23.000Z",
+        "lastModified": "2026-10-28T10:06:20.000Z",
+        "library_name": "mlx"
+      }
+    },
+    "chat:AtomicChat/Qwen3.8-27B-MLX-AD-3.80bpw-DWQ-13.7GB": {
+      "kind": "chat",
+      "definition": {
+        "model_name": "AtomicChat/Qwen3.8-27B-MLX-AD-3.80bpw-DWQ-13.7GB",
+        "title": "Qwen3.8 27B · MLX 3.80 bpw DWQ",
+        "format": "mlx",
+        "categories": [
+          "general",
+          "vision"
+        ],
+        "order": -2,
+        "revision": "9fa7ab0cfc8616f3fd8913cca246a31323841103",
+        "icon": "qwen",
+        "platforms": [
+          "macos"
+        ],
+        "description_key": "hub:recForMlx"
+      },
+      "omit_revisions": [
+        "revision"
+      ],
+      "format": "mlx",
+      "variants": {
+        "default": {
+          "selection": "all-required-files"
+        }
+      },
+      "files": [
+        {
+          "path": "chat_template.jinja",
+          "size": 8952
+        },
+        {
+          "path": "config.json",
+          "size": 115107
+        },
+        {
+          "path": "generation_config.json",
+          "size": 202
+        },
+        {
+          "path": "model.safetensors",
+          "size": 13688340442,
+          "sha256": "03272307b351cb497b455bb89e4a4c13a30f7a2233dbf51164df66b206b06e96",
+          "model_id": "model"
+        },
+        {
+          "path": "preprocessor_config.json",
+          "size": 390
+        },
+        {
+          "path": "processor_config.json",
+          "size": 991
+        },
+        {
+          "path": "tokenizer.json",
+          "size": 19989325,
+          "sha256": "06b9509352d2af50381ab2247e083b80d32d5c0aba91c272ca9ff729b6a0e523"
+        },
+        {
+          "path": "tokenizer_config.json",
+          "size": 1165
+        },
+        {
+          "path": "video_preprocessor_config.json",
+          "size": 385
+        },
+        {
+          "path": "vocab.json",
+          "size": 6722759
+        }
+      ],
+      "metadata": {
+        "author": "AtomicChat",
+        "downloads": 103,
+        "likes": 1,
+        "tags": [
+          "mlx",
+          "safetensors",
+          "qwen3_5",
+          "image-text-to-text",
+          "conversational",
+          "base_model:Qwen/Qwen3.8-27B",
+          "base_model:finetune:Qwen/Qwen3.8-27B",
+          "license:apache-2.0",
+          "region:us"
+        ],
+        "pipeline_tag": "image-text-to-text",
+        "createdAt": "2026-08-25T16:49:15.000Z",
+        "lastModified": "2026-10-28T10:06:26.000Z",
+        "library_name": "mlx"
+      }
+    },
+    "chat:AtomicChat/Qwen3.8-27B-MLX-5bit": {
+      "kind": "chat",
+      "definition": {
+        "model_name": "AtomicChat/Qwen3.8-27B-MLX-5bit",
+        "title": "Qwen3.8 27B · MLX 5-bit",
+        "format": "mlx",
+        "categories": [
+          "general",
+          "vision"
+        ],
+        "order": -1,
+        "revision": "1922be8fa201a64fb574d045815008309d2581e7",
+        "icon": "qwen",
+        "platforms": [
+          "macos"
+        ],
+        "description_key": "hub:recForMlx"
+      },
+      "omit_revisions": [
+        "revision"
+      ],
+      "format": "mlx",
+      "variants": {
+        "default": {
+          "selection": "all-required-files"
+        }
+      },
+      "files": [
+        {
+          "path": "chat_template.jinja",
+          "size": 8952
+        },
+        {
+          "path": "config.json",
+          "size": 4932
+        },
+        {
+          "path": "generation_config.json",
+          "size": 202
+        },
+        {
+          "path": "model-00001-of-00004.safetensors",
+          "size": 5340149014,
+          "sha256": "6768f6bc18a0001cebc75167727b82a212ddcdb549d85463b6a49886e39eed60",
+          "model_id": "model"
+        },
+        {
+          "path": "model-00002-of-00004.safetensors",
+          "size": 5355925558,
+          "sha256": "e840d461aebb8b8be36d5436d5f7a3d4f7a2cb7f1546d939d8339ff8e803eb17",
+          "model_id": "model"
+        },
+        {
+          "path": "model-00003-of-00004.safetensors",
+          "size": 5368656152,
+          "sha256": "55cd1b6fd4e5ab1117dde3e0adbee8cb889d2c6623a6430a00f3228a86c1c12b",
+          "model_id": "model"
+        },
+        {
+          "path": "model-00004-of-00004.safetensors",
+          "size": 3351480055,
+          "sha256": "a23225b8aaa5333e0d943baee02646d180c2f0190bbb985c2041eac286b093bd",
+          "model_id": "model"
+        },
+        {
+          "path": "model.safetensors.index.json",
+          "size": 218281
+        },
+        {
+          "path": "preprocessor_config.json",
+          "size": 390
+        },
+        {
+          "path": "processor_config.json",
+          "size": 991
+        },
+        {
+          "path": "tokenizer.json",
+          "size": 19989325,
+          "sha256": "06b9509352d2af50381ab2247e083b80d32d5c0aba91c272ca9ff729b6a0e523"
+        },
+        {
+          "path": "tokenizer_config.json",
+          "size": 1165
+        },
+        {
+          "path": "video_preprocessor_config.json",
+          "size": 385
+        },
+        {
+          "path": "vocab.json",
+          "size": 6722759
+        }
+      ],
+      "metadata": {
+        "author": "AtomicChat",
+        "downloads": 67,
+        "likes": 0,
+        "tags": [
+          "mlx",
+          "safetensors",
+          "qwen3_5",
+          "image-text-to-text",
+          "conversational",
+          "en",
+          "5-bit",
+          "region:us"
+        ],
+        "pipeline_tag": "image-text-to-text",
+        "createdAt": "2026-08-20T17:24:12.000Z",
+        "lastModified": "2026-10-28T08:47:56.000Z",
+        "library_name": "mlx"
+      }
+    },
+    "chat:unsloth/GLM-5.3-Flash-GGUF": {
+      "kind": "chat",
+      "format": "gguf",
+      "definition": {
+        "model_name": "unsloth/GLM-5.3-Flash-GGUF",
+        "title": "GLM 5.3 Flash",
+        "revision": "621d456e93e926e4b52f85cff5f634358c1828f9",
+        "summary": "Weights listed in the native PolyStrata 0.1.66 setup catalog."
+      },
+      "variants": {
+        "default": {
+          "selection": "all-required-files"
+        }
+      },
+      "files": [
+        {
+          "path": "UD-IQ2_XXS/GLM-5.3-Flash-UD-IQ2_XXS-00001-of-00004.gguf",
+          "size": 9429888,
+          "sha256": "d9605eec5aa2c14fc9ccff1ba3341a1e9a1476b08714d41cd43d0e10a4db3f7a"
+        },
+        {
+          "path": "UD-IQ2_XXS/GLM-5.3-Flash-UD-IQ2_XXS-00002-of-00004.gguf",
+          "size": 49896298080,
+          "sha256": "d51a3d9ca05022d53e71753df75ee64ed5fd4e47655650ae023e9717b3ec158d"
+        },
+        {
+          "path": "UD-IQ2_XXS/GLM-5.3-Flash-UD-IQ2_XXS-00003-of-00004.gguf",
+          "size": 49248507840,
+          "sha256": "89180f13784dc1128586b98adf1ca876279881a20bc4f01747703ce352563372"
+        },
+        {
+          "path": "UD-IQ2_XXS/GLM-5.3-Flash-UD-IQ2_XXS-00004-of-00004.gguf",
+          "size": 2690716000,
+          "sha256": "9e0ef47daa1fdffce3cf2ac1594ce4634d176ad018be6e692729757f38d5fbf6"
+        }
+      ]
+    },
+    "chat:patrickbdevaney/GLM-5.3-Flash-REAP50-GGUF": {
+      "kind": "chat",
+      "format": "gguf",
+      "definition": {
+        "model_name": "patrickbdevaney/GLM-5.3-Flash-REAP50-GGUF",
+        "title": "GLM 5.3 Flash REAP50",
+        "revision": "46cb1bb887721d919e978d2f3eb18da245fecd77",
+        "summary": "Weights listed in the native PolyStrata 0.1.66 setup catalog."
+      },
+      "variants": {
+        "default": {
+          "selection": "all-required-files"
+        }
+      },
+      "files": [
+        {
+          "path": "GLM-5.3-Flash-REAP50-Q3_K_M.gguf",
+          "size": 78776759712,
+          "sha256": "5a865918aea87a362ff8ae419581a0447929bfd68534a44d1125b394c272762d"
+        }
+      ]
+    },
+    "chat:LiquidAI/LFM2.5-24B-A2B-GGUF": {
+      "kind": "chat",
+      "format": "gguf",
+      "definition": {
+        "model_name": "LiquidAI/LFM2.5-24B-A2B-GGUF",
+        "title": "LFM2.5-24B-A2B",
+        "revision": "d790f111166905bfb36a81e12a403701ac23a1ca",
+        "summary": "Weights listed in the native PolyStrata 0.1.66 setup catalog."
+      },
+      "variants": {
+        "default": {
+          "selection": "all-required-files"
+        }
+      },
+      "files": [
+        {
+          "path": "LFM2.5-24B-A2B-QAD-Q4_0.gguf",
+          "size": 13578190880,
+          "sha256": "d1c03f73ecaf61017d70419eec9e5dc0b05d50ae26c23d522829b934fbabf8a5"
+        }
+      ]
+    },
+    "chat:ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF": {
+      "kind": "chat",
+      "format": "gguf",
+      "definition": {
+        "model_name": "ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF",
+        "title": "Inkling 2 Mini",
+        "revision": "f0da1097633dd7c2f5733e4077cff861be122245",
+        "summary": "Weights listed in the native PolyStrata 0.1.66 setup catalog."
+      },
+      "variants": {
+        "default": {
+          "selection": "all-required-files"
+        }
+      },
+      "files": [
+        {
+          "path": "Inkling-2-Mini-GSQ-RCO-IQ3_S.gguf",
+          "size": 11425259648,
+          "sha256": "8a3515374c3cd9b65a1677b17e805bb1e32df8e98756e5f0d2fe1837d62aa4cb"
+        }
+      ]
+    },
+    "chat:AtomicChat/Flint-GGUF": {
+      "kind": "chat",
+      "format": "gguf",
+      "definition": {
+        "model_name": "AtomicChat/Flint-GGUF",
+        "title": "Flint 40B-A2.5B",
+        "revision": "daff769ce7d50881eeb42882d53362dc3157ab9f"
+      },
+      "variants": {
+        "default": {
+          "selection": "all-required-files"
+        },
+        "atomic-engine-discovery": {
+          "files": [
+            "Flint-AD-Q8_0.gguf"
+          ],
+          "summary": "AtomicChat Q8_0. The tensor layout was checked against the native loader. Generation with these weights has not been measured."
+        }
+      },
+      "files": [
+        {
+          "path": "Flint-AD-Q8_0.gguf",
+          "size": 42926912480,
+          "sha256": "92330c7da621b534ba3ad08559cbc722d4b345ba3da7dd6ca2c9bfb1456aa5cd"
+        }
+      ]
+    },
+    "chat:IsValorum/Clover-35B-A3B-Preview-APEX-I-NanoPlus-V2.1-GGUF": {
+      "kind": "chat",
+      "format": "gguf",
+      "definition": {
+        "model_name": "IsValorum/Clover-35B-A3B-Preview-APEX-I-NanoPlus-V2.1-GGUF",
+        "title": "Clover-35B-A3B-Preview",
+        "revision": "d22b8db8efc6dfe15df84264e2fae26fafe530bb",
+        "summary": "Weights listed in the native PolyStrata 0.1.66 setup catalog."
+      },
+      "variants": {
+        "default": {
+          "selection": "all-required-files"
+        }
+      },
+      "files": [
+        {
+          "path": "Clover-35B-A3B-Preview.APEX-I-NanoPlus-V2.1.gguf",
+          "size": 12557370304,
+          "sha256": "30e7ee2268128b662dc0514067faae3abb0609a55f087b1ad0465ea71fe50fce"
+        }
+      ]
+    },
+    "chat:unsloth/gemma-4-26B-A4B-it-qat-GGUF": {
+      "kind": "chat",
+      "format": "gguf",
+      "definition": {
+        "model_name": "unsloth/gemma-4-26B-A4B-it-qat-GGUF",
+        "title": "Gemma 4 26B A4B QAT",
+        "revision": "7b92b5b28818151e8669af2e45e88d6086f490dd",
+        "summary": "Weights listed in the native PolyStrata 0.1.66 setup catalog."
+      },
+      "variants": {
+        "default": {
+          "selection": "all-required-files"
+        }
+      },
+      "files": [
+        {
+          "path": "gemma-4-26B-A4B-it-qat-UD-Q4_K_XL.gguf",
+          "size": 14249047104,
+          "sha256": "a7c5bc715f5ff8e99a3e8901ce7d2b42b402c669bf24f7c5250747633d0f5891"
         }
       ]
     }
@@ -35327,7 +37792,7 @@
       "header": {
         "$schema": "./schema.staff-picks.json",
         "schema_version": 1,
-        "updated_at": "2026-12-04T13:06:08Z"
+        "updated_at": "2026-12-07T10:58:36Z"
       },
       "entries": [
         {
@@ -35336,6 +37801,78 @@
         },
         {
           "model": "chat:AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+          "variant": "default"
+        },
+        {
+          "model": "chat:AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
+          "variant": "default"
+        },
+        {
+          "model": "chat:AtomicChat/LFM2.5-24B-A2B-Uncensored-GGUF",
+          "variant": "default"
+        },
+        {
+          "model": "chat:AtomicChat/MiniCPM-V-4.7-35B-A3B-Uncensored-GGUF",
+          "variant": "default"
+        },
+        {
+          "model": "chat:AtomicChat/Qwen3.8-Flash-Next-GGUF",
+          "variant": "default"
+        },
+        {
+          "model": "chat:AtomicChat/Inkling-2-Mini-GGUF",
+          "variant": "default"
+        },
+        {
+          "model": "chat:AtomicChat/LFM3-1.7B-Uncensored-GGUF",
+          "variant": "default"
+        },
+        {
+          "model": "chat:AtomicChat/Ripple-65B-Preview-GGUF",
+          "variant": "default"
+        },
+        {
+          "model": "chat:AtomicChat/Qwen3.8-Flash-Next-Uncensored-GGUF",
+          "variant": "default"
+        },
+        {
+          "model": "chat:AtomicChat/Qwen3.8-27B-Uncensored-GGUF",
+          "variant": "default"
+        },
+        {
+          "model": "chat:AtomicChat/LFM2.5-24B-A2B-GGUF",
+          "variant": "default"
+        },
+        {
+          "model": "chat:AtomicChat/LFM3-1.7B-GGUF",
+          "variant": "default"
+        },
+        {
+          "model": "chat:AtomicChat/Laguna-XS-2.1-MLX-8bit",
+          "variant": "default"
+        },
+        {
+          "model": "chat:AtomicChat/Qwen3.8-27B-MLX-AD-3.70bpw-DWQ-13.4GB",
+          "variant": "default"
+        },
+        {
+          "model": "chat:AtomicChat/Qwen3.8-27B-MLX-AD-4.50bpw-DWQ-16.0GB",
+          "variant": "default"
+        },
+        {
+          "model": "chat:AtomicChat/Qwen3.8-27B-MLX-AD-5.00bpw-DWQ-17.7GB",
+          "variant": "default"
+        },
+        {
+          "model": "chat:AtomicChat/Qwen3.8-27B-MLX-AD-3.50bpw-DWQ-12.7GB",
+          "variant": "default"
+        },
+        {
+          "model": "chat:AtomicChat/Qwen3.8-27B-MLX-AD-3.80bpw-DWQ-13.7GB",
+          "variant": "default"
+        },
+        {
+          "model": "chat:AtomicChat/Qwen3.8-27B-MLX-5bit",
           "variant": "default"
         },
         {
@@ -35480,10 +38017,6 @@
         },
         {
           "model": "chat:AtomicChat/Laguna-S-2.1-GGUF",
-          "variant": "default"
-        },
-        {
-          "model": "chat:AtomicChat/Laguna-S-2.1-MLX-4bit",
           "variant": "default"
         },
         {
@@ -35940,7 +38473,7 @@
       "header": {
         "$schema": "./schema.json",
         "schema_version": 1,
-        "updated_at": "2026-09-17T00:00:00Z"
+        "updated_at": "2026-12-07T13:20:23Z"
       },
       "recommendations": [
         {
@@ -35949,20 +38482,52 @@
           "variant": "Q4_K_M"
         },
         {
-          "model": "chat:AtomicChat/Qwen3.5-9B-GGUF",
+          "model": "chat:AtomicChat/Qwen4-35B-A3B-GGUF",
+          "description_key": "hub:recVisionKnowledge",
+          "variant": "IQ2_XS",
+          "projector_variant": "F16"
+        },
+        {
+          "model": "chat:AtomicChat/Inkling-2-Mini-GGUF",
+          "description_key": "hub:recVisionKnowledge",
+          "variant": "IQ4_XS",
+          "projector_variant": "F16"
+        },
+        {
+          "model": "chat:AtomicChat/LFM2.5-24B-A2B-GGUF",
           "description_key": "hub:recEverydayUse",
           "variant": "Q4_K_M"
         },
         {
-          "model": "chat:AtomicChat/gemma-4-E4B-it-GGUF",
+          "model": "chat:AtomicChat/LFM3-1.7B-GGUF",
+          "description_key": "hub:recEverydayUse",
+          "variant": "Q4_K_M"
+        },
+        {
+          "model": "chat:LiquidAI/LFM2.5-1.2B-Instruct-GGUF",
+          "description_key": "hub:recEverydayUse",
+          "variant": "Q4_K_M"
+        },
+        {
+          "model": "chat:AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
           "description_key": "hub:recVisionKnowledge",
-          "variant": "Q4_K_M",
+          "variant": "IQ2_XS",
           "projector_variant": "F16"
+        },
+        {
+          "model": "chat:AtomicChat/LFM2.5-24B-A2B-Uncensored-GGUF",
+          "description_key": "hub:recEverydayUse",
+          "variant": "IQ4_XS"
+        },
+        {
+          "model": "chat:AtomicChat/LFM3-1.7B-Uncensored-GGUF",
+          "description_key": "hub:recEverydayUse",
+          "variant": "Q4_K_M"
         }
       ],
       "low_spec_recommendations": [
         {
-          "model": "chat:LiquidAI/LFM2.5-2.6B-GGUF",
+          "model": "chat:AtomicChat/LFM3-1.7B-GGUF",
           "description_key": "hub:recEverydayUse",
           "variant": "Q4_K_M"
         },
@@ -35971,198 +38536,376 @@
           "description_key": "hub:recVisionKnowledge",
           "variant": "Q8_0",
           "projector_variant": "Q8_0"
+        },
+        {
+          "model": "chat:AtomicChat/LFM3-1.7B-Uncensored-GGUF",
+          "description_key": "hub:recEverydayUse",
+          "variant": "Q4_K_M"
         }
       ],
       "tiers": {
         "cpu_only": [
           {
+            "model": "chat:AtomicChat/LFM3-1.7B-GGUF",
+            "description_key": "hub:recEverydayUse",
+            "variant": "Q4_K_M"
+          },
+          {
             "model": "chat:LiquidAI/LFM2.5-1.2B-Instruct-GGUF",
+            "description_key": "hub:recEverydayUse",
+            "variant": "Q4_K_M"
+          },
+          {
+            "model": "chat:AtomicChat/LFM3-1.7B-Uncensored-GGUF",
             "description_key": "hub:recEverydayUse",
             "variant": "Q4_K_M"
           }
         ],
         "vram_2": [
           {
+            "model": "chat:AtomicChat/LFM3-1.7B-GGUF",
+            "description_key": "hub:recEverydayUse",
+            "variant": "IQ3_S"
+          },
+          {
             "model": "chat:LiquidAI/LFM2.5-1.2B-Instruct-GGUF",
+            "description_key": "hub:recEverydayUse",
+            "variant": "Q4_K_M"
+          },
+          {
+            "model": "chat:AtomicChat/LFM3-1.7B-Uncensored-GGUF",
             "description_key": "hub:recEverydayUse",
             "variant": "Q4_K_M"
           }
         ],
         "vram_4": [
           {
+            "model": "chat:AtomicChat/LFM3-1.7B-GGUF",
+            "description_key": "hub:recEverydayUse",
+            "variant": "Q4_K_M"
+          },
+          {
             "model": "chat:LiquidAI/LFM2.5-2.6B-GGUF",
+            "description_key": "hub:recEverydayUse",
+            "variant": "Q4_K_M"
+          },
+          {
+            "model": "chat:AtomicChat/LFM3-1.7B-Uncensored-GGUF",
             "description_key": "hub:recEverydayUse",
             "variant": "Q4_K_M"
           }
         ],
         "vram_8": [
           {
-            "model": "chat:AtomicChat/Qwen3.5-4B-GGUF",
+            "model": "chat:AtomicChat/LFM3-1.7B-GGUF",
             "description_key": "hub:recEverydayUse",
-            "variant": "Q4_K_M"
+            "variant": "Q6_K"
+          },
+          {
+            "model": "chat:AtomicChat/Qwen4-35B-A3B-GGUF",
+            "description_key": "hub:recVisionKnowledge",
+            "variant": "IQ2_XS",
+            "projector_variant": "F16"
+          },
+          {
+            "model": "chat:AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+            "description_key": "hub:recVisionKnowledge",
+            "variant": "IQ2_XS",
+            "projector_variant": "F16"
           }
         ],
         "vram_12": [
           {
-            "model": "chat:AtomicChat/gemma-4-E4B-it-GGUF",
+            "model": "chat:AtomicChat/Qwen4-35B-A3B-GGUF",
             "description_key": "hub:recVisionKnowledge",
-            "variant": "Q4_K_M",
+            "variant": "IQ2_XS",
+            "projector_variant": "F16"
+          },
+          {
+            "model": "chat:AtomicChat/Inkling-2-Mini-GGUF",
+            "description_key": "hub:recVisionKnowledge",
+            "variant": "IQ2_M",
+            "projector_variant": "F16"
+          },
+          {
+            "model": "chat:AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+            "description_key": "hub:recVisionKnowledge",
+            "variant": "IQ2_XS",
             "projector_variant": "F16"
           }
         ],
         "vram_16": [
           {
-            "model": "chat:unsloth/gemma-4-12B-it-qat-GGUF",
+            "model": "chat:AtomicChat/Inkling-2-Mini-GGUF",
             "description_key": "hub:recVisionKnowledge",
-            "variant": "Q4_K_XL",
+            "variant": "IQ2_S",
+            "projector_variant": "F16"
+          },
+          {
+            "model": "chat:AtomicChat/Qwen4-35B-A3B-GGUF",
+            "description_key": "hub:recVisionKnowledge",
+            "variant": "IQ2_XS",
+            "projector_variant": "F16"
+          },
+          {
+            "model": "chat:AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+            "description_key": "hub:recVisionKnowledge",
+            "variant": "IQ2_XS",
             "projector_variant": "F16"
           }
         ],
         "vram_24": [
           {
-            "model": "chat:AtomicChat/Qwen3.6-27B-GGUF",
-            "description_key": "hub:recCoding",
-            "variant": "Q4_K_M"
+            "model": "chat:AtomicChat/Inkling-2-Mini-GGUF",
+            "description_key": "hub:recVisionKnowledge",
+            "variant": "IQ3_S",
+            "projector_variant": "F16"
+          },
+          {
+            "model": "chat:AtomicChat/Qwen4-35B-A3B-GGUF",
+            "description_key": "hub:recVisionKnowledge",
+            "variant": "IQ2_XS",
+            "projector_variant": "F16"
+          },
+          {
+            "model": "chat:AtomicChat/LFM2.5-24B-A2B-Uncensored-GGUF",
+            "description_key": "hub:recEverydayUse",
+            "variant": "IQ4_XS"
           }
         ],
         "vram_32": [
           {
-            "model": "chat:AtomicChat/Qwen3.6-35B-A3B-GGUF",
-            "description_key": "hub:recMathReasoning",
-            "variant": "Q4_K_M"
+            "model": "chat:AtomicChat/Qwen4-35B-A3B-GGUF",
+            "description_key": "hub:recVisionKnowledge",
+            "variant": "IQ3_S",
+            "projector_variant": "F16"
+          },
+          {
+            "model": "chat:AtomicChat/Inkling-2-Mini-GGUF",
+            "description_key": "hub:recVisionKnowledge",
+            "variant": "IQ4_XS",
+            "projector_variant": "F16"
+          },
+          {
+            "model": "chat:AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+            "description_key": "hub:recVisionKnowledge",
+            "variant": "IQ3_S",
+            "projector_variant": "F16"
           }
         ],
         "vram_48": [
           {
-            "model": "chat:AtomicChat/Qwen3.6-35B-A3B-GGUF",
-            "description_key": "hub:recMathReasoning",
-            "variant": "Q4_K_M"
+            "model": "chat:AtomicChat/Qwen4-35B-A3B-GGUF",
+            "description_key": "hub:recVisionKnowledge",
+            "variant": "IQ4_XS",
+            "projector_variant": "F16"
+          },
+          {
+            "model": "chat:AtomicChat/Inkling-2-Mini-GGUF",
+            "description_key": "hub:recVisionKnowledge",
+            "variant": "Q5_K",
+            "projector_variant": "F16"
+          },
+          {
+            "model": "chat:AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+            "description_key": "hub:recVisionKnowledge",
+            "variant": "IQ4_XS",
+            "projector_variant": "F16"
           }
         ],
         "vram_64": [
           {
-            "model": "chat:AtomicChat/Qwen3.6-35B-A3B-GGUF",
-            "description_key": "hub:recMathReasoning",
-            "variant": "Q6_K"
-          },
-          {
-            "model": "chat:AtomicChat/gemma-4-31B-it-GGUF",
+            "model": "chat:AtomicChat/Qwen4-35B-A3B-GGUF",
             "description_key": "hub:recVisionKnowledge",
             "variant": "Q4_K_M",
             "projector_variant": "F16"
           },
           {
-            "model": "chat:AtomicChat/Qwen3.6-27B-GGUF",
-            "description_key": "hub:recCoding",
-            "variant": "Q4_K_M"
-          }
-        ],
-        "vram_64_plus": [
-          {
-            "model": "chat:Qwen/Qwen3-Coder-Next-GGUF",
-            "description_key": "hub:recCoding",
-            "variant": "Q4_K_M"
-          },
-          {
-            "model": "chat:AtomicChat/gemma-4-31B-it-GGUF",
+            "model": "chat:AtomicChat/Inkling-2-Mini-GGUF",
             "description_key": "hub:recVisionKnowledge",
             "variant": "Q6_K",
             "projector_variant": "F16"
           },
           {
-            "model": "chat:AtomicChat/Qwen3.6-35B-A3B-GGUF",
-            "description_key": "hub:recMathReasoning",
-            "variant": "Q6_K"
+            "model": "chat:AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+            "description_key": "hub:recVisionKnowledge",
+            "variant": "Q4_K_M",
+            "projector_variant": "F16"
+          }
+        ],
+        "vram_64_plus": [
+          {
+            "model": "chat:AtomicChat/Qwen4-35B-A3B-GGUF",
+            "description_key": "hub:recVisionKnowledge",
+            "variant": "Q6_K",
+            "projector_variant": "F16"
+          },
+          {
+            "model": "chat:AtomicChat/Inkling-2-Mini-GGUF",
+            "description_key": "hub:recVisionKnowledge",
+            "variant": "Q8_0",
+            "projector_variant": "F16"
+          },
+          {
+            "model": "chat:AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+            "description_key": "hub:recVisionKnowledge",
+            "variant": "Q6_K",
+            "projector_variant": "F16"
           }
         ],
         "unified_8": [
           {
+            "model": "chat:AtomicChat/LFM3-1.7B-GGUF",
+            "description_key": "hub:recEverydayUse",
+            "variant": "Q4_K_M"
+          },
+          {
             "model": "chat:LiquidAI/LFM2.5-2.6B-GGUF",
+            "description_key": "hub:recEverydayUse",
+            "variant": "Q4_K_M"
+          },
+          {
+            "model": "chat:AtomicChat/LFM3-1.7B-Uncensored-GGUF",
             "description_key": "hub:recEverydayUse",
             "variant": "Q4_K_M"
           }
         ],
         "unified_16": [
           {
-            "model": "chat:unsloth/gemma-4-12B-it-qat-GGUF",
+            "model": "chat:AtomicChat/Inkling-2-Mini-GGUF",
             "description_key": "hub:recVisionKnowledge",
-            "variant": "Q4_K_XL",
+            "variant": "IQ2_S",
+            "projector_variant": "F16"
+          },
+          {
+            "model": "chat:AtomicChat/Qwen4-35B-A3B-GGUF",
+            "description_key": "hub:recVisionKnowledge",
+            "variant": "IQ2_XS",
+            "projector_variant": "F16"
+          },
+          {
+            "model": "chat:AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+            "description_key": "hub:recVisionKnowledge",
+            "variant": "IQ2_XS",
             "projector_variant": "F16"
           }
         ],
         "unified_24": [
           {
-            "model": "chat:AtomicChat/Qwen3.6-27B-GGUF",
-            "description_key": "hub:recCoding",
-            "variant": "Q4_K_M"
+            "model": "chat:AtomicChat/Inkling-2-Mini-GGUF",
+            "description_key": "hub:recVisionKnowledge",
+            "variant": "IQ3_S",
+            "projector_variant": "F16"
+          },
+          {
+            "model": "chat:AtomicChat/Qwen4-35B-A3B-GGUF",
+            "description_key": "hub:recVisionKnowledge",
+            "variant": "IQ2_XS",
+            "projector_variant": "F16"
+          },
+          {
+            "model": "chat:AtomicChat/LFM2.5-24B-A2B-Uncensored-GGUF",
+            "description_key": "hub:recEverydayUse",
+            "variant": "IQ4_XS"
           }
         ],
         "unified_32": [
           {
-            "model": "chat:AtomicChat/Qwen3.6-35B-A3B-GGUF",
-            "description_key": "hub:recMathReasoning",
-            "variant": "Q4_K_M"
+            "model": "chat:AtomicChat/Qwen4-35B-A3B-GGUF",
+            "description_key": "hub:recVisionKnowledge",
+            "variant": "IQ3_S",
+            "projector_variant": "F16"
+          },
+          {
+            "model": "chat:AtomicChat/Inkling-2-Mini-GGUF",
+            "description_key": "hub:recVisionKnowledge",
+            "variant": "IQ4_XS",
+            "projector_variant": "F16"
+          },
+          {
+            "model": "chat:AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+            "description_key": "hub:recVisionKnowledge",
+            "variant": "IQ3_S",
+            "projector_variant": "F16"
           }
         ],
         "unified_48": [
           {
-            "model": "chat:AtomicChat/Qwen3.6-35B-A3B-GGUF",
-            "description_key": "hub:recMathReasoning",
-            "variant": "Q4_K_M"
+            "model": "chat:AtomicChat/Qwen4-35B-A3B-GGUF",
+            "description_key": "hub:recVisionKnowledge",
+            "variant": "IQ4_XS",
+            "projector_variant": "F16"
+          },
+          {
+            "model": "chat:AtomicChat/Inkling-2-Mini-GGUF",
+            "description_key": "hub:recVisionKnowledge",
+            "variant": "Q5_K",
+            "projector_variant": "F16"
+          },
+          {
+            "model": "chat:AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+            "description_key": "hub:recVisionKnowledge",
+            "variant": "IQ4_XS",
+            "projector_variant": "F16"
           }
         ],
         "unified_64": [
           {
-            "model": "chat:AtomicChat/Qwen3.6-35B-A3B-GGUF",
-            "description_key": "hub:recMathReasoning",
-            "variant": "Q6_K"
-          },
-          {
-            "model": "chat:AtomicChat/gemma-4-31B-it-GGUF",
+            "model": "chat:AtomicChat/Qwen4-35B-A3B-GGUF",
             "description_key": "hub:recVisionKnowledge",
             "variant": "Q4_K_M",
             "projector_variant": "F16"
           },
           {
-            "model": "chat:AtomicChat/Qwen3.6-27B-GGUF",
-            "description_key": "hub:recCoding",
-            "variant": "Q4_K_M"
-          }
-        ],
-        "unified_64_plus": [
-          {
-            "model": "chat:Qwen/Qwen3-Coder-Next-GGUF",
-            "description_key": "hub:recCoding",
-            "variant": "Q4_K_M"
-          },
-          {
-            "model": "chat:AtomicChat/gemma-4-31B-it-GGUF",
+            "model": "chat:AtomicChat/Inkling-2-Mini-GGUF",
             "description_key": "hub:recVisionKnowledge",
             "variant": "Q6_K",
             "projector_variant": "F16"
           },
           {
-            "model": "chat:AtomicChat/Qwen3.6-35B-A3B-GGUF",
-            "description_key": "hub:recMathReasoning",
-            "variant": "Q6_K"
+            "model": "chat:AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+            "description_key": "hub:recVisionKnowledge",
+            "variant": "Q4_K_M",
+            "projector_variant": "F16"
           }
         ],
-        "vram_128": [
+        "unified_64_plus": [
           {
-            "model": "chat:unsloth/gpt-oss-120b-GGUF",
-            "description_key": "hub:recMathReasoning",
-            "variant": "Q8_0"
+            "model": "chat:AtomicChat/Qwen4-35B-A3B-GGUF",
+            "description_key": "hub:recVisionKnowledge",
+            "variant": "Q6_K",
+            "projector_variant": "F16"
           },
           {
-            "model": "chat:AtomicChat/gemma-4-31B-it-GGUF",
+            "model": "chat:AtomicChat/Inkling-2-Mini-GGUF",
             "description_key": "hub:recVisionKnowledge",
             "variant": "Q8_0",
             "projector_variant": "F16"
           },
           {
-            "model": "chat:Qwen/Qwen3-Coder-Next-GGUF",
-            "description_key": "hub:recCoding",
-            "variant": "Q6_K"
+            "model": "chat:AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+            "description_key": "hub:recVisionKnowledge",
+            "variant": "Q6_K",
+            "projector_variant": "F16"
+          }
+        ],
+        "vram_128": [
+          {
+            "model": "chat:AtomicChat/Ling-3.0-flash-GGUF",
+            "description_key": "hub:recMathReasoning",
+            "variant": "IQ4_XS"
+          },
+          {
+            "model": "chat:AtomicChat/Qwen4-35B-A3B-GGUF",
+            "description_key": "hub:recVisionKnowledge",
+            "variant": "Q8_0",
+            "projector_variant": "F16"
+          },
+          {
+            "model": "chat:AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+            "description_key": "hub:recVisionKnowledge",
+            "variant": "Q8_0",
+            "projector_variant": "F16"
           }
         ],
         "vram_128_plus": [
@@ -36172,33 +38915,35 @@
             "variant": "Q4_K_M"
           },
           {
-            "model": "chat:AtomicChat/gemma-4-31B-it-GGUF",
+            "model": "chat:AtomicChat/Qwen4-35B-A3B-GGUF",
             "description_key": "hub:recVisionKnowledge",
             "variant": "Q8_0",
             "projector_variant": "F16"
           },
           {
-            "model": "chat:unsloth/gpt-oss-120b-GGUF",
-            "description_key": "hub:recMathReasoning",
-            "variant": "Q8_0"
+            "model": "chat:AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+            "description_key": "hub:recVisionKnowledge",
+            "variant": "Q8_0",
+            "projector_variant": "F16"
           }
         ],
         "unified_128": [
           {
-            "model": "chat:unsloth/gpt-oss-120b-GGUF",
+            "model": "chat:AtomicChat/Ling-3.0-flash-GGUF",
             "description_key": "hub:recMathReasoning",
-            "variant": "Q8_0"
+            "variant": "IQ4_XS"
           },
           {
-            "model": "chat:AtomicChat/gemma-4-31B-it-GGUF",
+            "model": "chat:AtomicChat/Qwen4-35B-A3B-GGUF",
             "description_key": "hub:recVisionKnowledge",
             "variant": "Q8_0",
             "projector_variant": "F16"
           },
           {
-            "model": "chat:Qwen/Qwen3-Coder-Next-GGUF",
-            "description_key": "hub:recCoding",
-            "variant": "Q6_K"
+            "model": "chat:AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+            "description_key": "hub:recVisionKnowledge",
+            "variant": "Q8_0",
+            "projector_variant": "F16"
           }
         ],
         "unified_128_plus": [
@@ -36208,15 +38953,16 @@
             "variant": "Q4_K_M"
           },
           {
-            "model": "chat:AtomicChat/gemma-4-31B-it-GGUF",
+            "model": "chat:AtomicChat/Qwen4-35B-A3B-GGUF",
             "description_key": "hub:recVisionKnowledge",
             "variant": "Q8_0",
             "projector_variant": "F16"
           },
           {
-            "model": "chat:unsloth/gpt-oss-120b-GGUF",
-            "description_key": "hub:recMathReasoning",
-            "variant": "Q8_0"
+            "model": "chat:AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+            "description_key": "hub:recVisionKnowledge",
+            "variant": "Q8_0",
+            "projector_variant": "F16"
           }
         ]
       }
@@ -36667,11 +39413,32 @@
     },
     "atomic-engine-discovery": {
       "header": {
-        "schema_version": 1
+        "schema_version": 1,
+        "updated_at": "2026-12-07T13:10:50Z"
       },
       "entries": [
         {
-          "model": "chat:unsloth/Qwen3.6-35B-A3B-MTP-GGUF",
+          "model": "chat:AtomicChat/LFM2.5-24B-A2B-GGUF",
+          "variant": "atomic-engine-discovery"
+        },
+        {
+          "model": "chat:AtomicChat/Flint-GGUF",
+          "variant": "atomic-engine-discovery"
+        },
+        {
+          "model": "chat:neuralll/GLM-5.3-Flash-GSQ-RCO-3.0bit-Q4Kattn-GGUF",
+          "variant": "default"
+        },
+        {
+          "model": "chat:unsloth/GLM-5.3-Flash-GGUF",
+          "variant": "default"
+        },
+        {
+          "model": "chat:patrickbdevaney/GLM-5.3-Flash-REAP50-GGUF",
+          "variant": "default"
+        },
+        {
+          "model": "chat:unsloth/DeepSeek-V4-Flash-0731-GGUF",
           "variant": "default"
         },
         {
@@ -36679,15 +39446,39 @@
           "variant": "default"
         },
         {
+          "model": "chat:LiquidAI/LFM2.5-24B-A2B-GGUF",
+          "variant": "default"
+        },
+        {
           "model": "chat:unsloth/Inkling-2-Mini-GGUF",
           "variant": "default"
         },
         {
-          "model": "chat:neuralll/GLM-5.3-Flash-GSQ-RCO-3.0bit-Q4Kattn-GGUF",
+          "model": "chat:ISTA-DASLab/Inkling-2-Mini-GSQ-RCO-GGUF",
           "variant": "default"
         },
         {
-          "model": "chat:unsloth/DeepSeek-V4-Flash-0731-GGUF",
+          "model": "chat:unsloth/flint-GGUF",
+          "variant": "default"
+        },
+        {
+          "model": "chat:Hob-forge/Kolibri-1-GGUF",
+          "variant": "default"
+        },
+        {
+          "model": "chat:bartowski/GrootTeam_Groot-19B-A3B-261023-GGUF",
+          "variant": "default"
+        },
+        {
+          "model": "chat:unsloth/Qwen3.6-35B-A3B-MTP-GGUF",
+          "variant": "default"
+        },
+        {
+          "model": "chat:maternion/Clover-35B-A3B-Preview-GGUF",
+          "variant": "default"
+        },
+        {
+          "model": "chat:IsValorum/Clover-35B-A3B-Preview-APEX-I-NanoPlus-V2.1-GGUF",
           "variant": "default"
         },
         {
@@ -36699,27 +39490,15 @@
           "variant": "default"
         },
         {
+          "model": "chat:unsloth/gemma-4-26B-A4B-it-qat-GGUF",
+          "variant": "default"
+        },
+        {
           "model": "chat:peculiar-ragdoll/Tiel-Coder-35B-A3B-GGUF-MTP",
           "variant": "default"
         },
         {
           "model": "chat:openbmb/MiniCPM-V-4.7-35B-A3B-gguf",
-          "variant": "default"
-        },
-        {
-          "model": "chat:unsloth/flint-GGUF",
-          "variant": "default"
-        },
-        {
-          "model": "chat:maternion/Clover-35B-A3B-Preview-GGUF",
-          "variant": "default"
-        },
-        {
-          "model": "chat:bartowski/GrootTeam_Groot-19B-A3B-261023-GGUF",
-          "variant": "default"
-        },
-        {
-          "model": "chat:Hob-forge/Kolibri-1-GGUF",
           "variant": "default"
         },
         {
