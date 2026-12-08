@@ -122,6 +122,8 @@
           },
           "executable": "strata-poly.exe",
           "gpu_architectures": [
+            "sm_86",
+            "sm_89",
             "sm_120"
           ],
           "quants": [
