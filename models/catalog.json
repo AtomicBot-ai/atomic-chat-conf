@@ -1,7 +1,7 @@
 {
   "$schema": "./schema.catalog.json",
   "schema_version": 1,
-  "updated_at": "2026-12-08T00:41:04.534Z",
+  "updated_at": "2026-12-08T11:49:23Z",
   "models": {
     "chat:AtomicChat/Qwen4-35B-A3B-GGUF": {
       "kind": "chat",
@@ -16,7 +16,7 @@
           "general",
           "vision"
         ],
-        "order": -20,
+        "order": -19,
         "revision": "ff74f23a1e0fba9f1c1e85a26db05fd56d7e9c55"
       },
       "omit_revisions": [
@@ -375,7 +375,7 @@
           "general",
           "vision"
         ],
-        "order": -19,
+        "order": -20,
         "revision": "ba0c5c9d155d34392e68273e50d182deee651f1d"
       },
       "omit_revisions": [
@@ -37833,11 +37833,15 @@
       "header": {
         "$schema": "./schema.staff-picks.json",
         "schema_version": 1,
-        "updated_at": "2026-12-07T15:03:57Z"
+        "updated_at": "2026-12-08T11:49:23Z"
       },
       "entries": [
         {
           "model": "chat:AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+          "variant": "default"
+        },
+        {
+          "model": "chat:AtomicChat/Qwen4-35B-A3B-GGUF",
           "variant": "default"
         },
         {

@@ -6,12 +6,12 @@
     "path": ".github/fixtures/fastflowlm/legacy-model-catalog.ts",
     "sha256": "f8e2df32d4d36db6d33181b8f8b433a465b5ef026156a4becdd92b9242bd73bb"
   },
-  "catalog_without_strata_sha256": "a8e5d0c79573988f771414f89d179f91a5be64ccacd7de4fd3cc05f8eed40b64",
+  "catalog_without_strata_sha256": "d6fb4d89e33a1e8f0da914959c09b994c7a017066cda75464b3bf721ea298546",
   "legacy_files": {
     "models/recommended.json": "c548a1f6afae62037232d01f66e14fac2a12db597fd9967329c2b9d5eeec5b5b",
     "models/audio.json": "c848d21045caa4d520f6ae4a6a5abeea703b8dcc2403790fa818a50ae89ada00",
     "models/atomic-prism-models.json": "6fac16e2446450228e121d4382830d8989b959147dc5c718e805c9c19b17c034",
-    "models/staff-picks.json": "0cde3aa57b49ce3983fcd3ac29842980d7b90ad629e7c5dd02dd84424b2ff418",
+    "models/staff-picks.json": "6621d58d8c6542423b4fe0b642d7b5570d69f1e1b6344f2bbf86042a2bfdad9f",
     "models/diffusion.json": "483572f6f9cc0cb36f92d3be8bc7a15142098bc361df8436363a2ceaaeef62db",
     "models/embedding.json": "f2850a39fc203380ab83edc0a5bb3b0e9129cabd03ca3429c41da162d657098c",
     "models/decision.json": "b4ee0d93db9da9174b1b0bb5ef6df8741437a3d1aae786262a98050ea98ee4b1",
@@ -32,6 +32,7 @@
     "Measure on-demand embedding tables for ten Qwen4 IQ1 and IQ2 files",
     "Expand native PolyStrata quant selections and prefer compatible AtomicChat builds",
     "Offer pinned Qwen4 and LFM Uncensored downloads across desktop memory tiers",
-    "Use AtomicChat Uncensored Qwen4 and Inkling builds in desktop recommendations and Staff Picks"
+    "Use AtomicChat Uncensored Qwen4 and Inkling builds in desktop recommendations and Staff Picks",
+    "Restore standard Qwen4 35B A3B as the second Hub staff pick"
   ]
 }
