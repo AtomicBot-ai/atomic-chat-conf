@@ -1,7 +1,7 @@
 {
   "$schema": "./schema.catalog.json",
   "schema_version": 1,
-  "updated_at": "2026-12-08T11:49:23Z",
+  "updated_at": "2026-12-08T12:25:53.898Z",
   "models": {
     "chat:AtomicChat/Qwen4-35B-A3B-GGUF": {
       "kind": "chat",
@@ -376,7 +376,7 @@
           "vision"
         ],
         "order": -20,
-        "revision": "ba0c5c9d155d34392e68273e50d182deee651f1d"
+        "revision": "ee8ecdc2c786205fc3e46bb1ed9057225c36febf"
       },
       "omit_revisions": [
         "revision"
@@ -495,6 +495,26 @@
           "size": 899283104,
           "sha256": "2cbab98319622627295d8bc182e79e504e5417c868633119fe1c0037561f1855",
           "model_id": "mmproj-Qwen4-35B-A3B-F16"
+        },
+        {
+          "path": "Qwen4-35B-A3B-Uncensored-LoRA.gguf",
+          "size": 107287392,
+          "sha256": "d9f44af775ba702c6f4ca89febedff25b2823865fab25c85a33622df9ffc9042"
+        },
+        {
+          "path": "recompute-20261205/Qwen4-35B-A3B-Uncensored-LoRA.gguf",
+          "size": 107287328,
+          "sha256": "5f0594646da34f53281394ffb7f0ee0275e02ce872e660e350ed38a7dce24199"
+        },
+        {
+          "path": "recompute-20261205/gguf/Qwen4-35B-A3B-Uncensored-AD-IQ3_S.gguf",
+          "size": 31088349888,
+          "sha256": "cea3c59ed03036ec8baeb5ea28565f34cc49dfb5244cc59c79bc1087c5493f53"
+        },
+        {
+          "path": "recompute-20261205/gguf/Qwen4-35B-A3B-Uncensored-AD-Q4_K_M.gguf",
+          "size": 38576714432,
+          "sha256": "d690cfa5e90615c02eea9a72c58ab7fccbbf087a94f710f15adc2f05fbf97ed0"
         }
       ],
       "metadata": {
