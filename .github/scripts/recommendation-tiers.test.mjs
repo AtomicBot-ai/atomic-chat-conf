@@ -84,8 +84,9 @@ test('desktop tiers pin three distinct downloads including a first-party Uncenso
   assert.ok(manifest.recommendations.some(r => r.model_name === 'AtomicChat/LFM3-1.7B-Uncensored-GGUF'))
 })
 
-test('all Qwen4 and Inkling recommendations use the first-party Uncensored releases', () => {
-  const pools = [...Object.values(manifest.tiers), manifest.recommendations, manifest.low_spec_recommendations, staffPicks.picks]
+test('Qwen4 and Inkling recommendations use first-party Uncensored releases except the standard Qwen4 staff pick', () => {
+  const otherPicks = staffPicks.picks.filter(p => p.model_name !== 'AtomicChat/Qwen4-35B-A3B-GGUF')
+  const pools = [...Object.values(manifest.tiers), manifest.recommendations, manifest.low_spec_recommendations, otherPicks]
   for (const list of pools) {
     for (const { model_name } of list) {
       if (/Qwen4|Inkling/i.test(model_name))

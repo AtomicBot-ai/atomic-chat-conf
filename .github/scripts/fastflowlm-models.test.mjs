@@ -204,12 +204,14 @@ test('all legacy payload bytes match the pre-FLM git baseline', () => {
       assert.ok(Date.parse(current.updated_at) > Date.parse(baseline.updated_at))
       if (name === 'recommended') assert.deepEqual(Object.keys(current.tiers), Object.keys(baseline.tiers))
       else {
-        const [qwen, inkling] = current.picks
-        assert.equal(qwen.model_name, 'AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF')
+        const [uncensored, qwen, inkling] = current.picks
+        assert.equal(uncensored.model_name, 'AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF')
+        assert.equal(qwen.model_name, 'AtomicChat/Qwen4-35B-A3B-GGUF')
         assert.equal(inkling.model_name, 'AtomicChat/Inkling-2-Mini-Uncensored-GGUF')
+        assert.equal(uncensored.platforms, undefined)
         assert.equal(qwen.platforms, undefined)
         assert.equal(inkling.platforms, undefined)
-        assert.ok(qwen.order < inkling.order)
+        assert.ok(uncensored.order < qwen.order && qwen.order < inkling.order)
         const retained = baseline.picks.filter((p) => p.model_name !== 'AtomicChat/Laguna-S-2.1-MLX-4bit')
         const retainedNames = new Set(retained.map((p) => p.model_name))
         assert.deepEqual(
