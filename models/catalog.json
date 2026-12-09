@@ -1,7 +1,7 @@
 {
   "$schema": "./schema.catalog.json",
   "schema_version": 1,
-  "updated_at": "2026-12-09T12:03:59.437Z",
+  "updated_at": "2026-12-09T12:20:07.683Z",
   "models": {
     "chat:AtomicChat/Qwen4-35B-A3B-GGUF:llamacpp": {
       "kind": "chat",
@@ -338,7 +338,7 @@
           "vision"
         ],
         "order": -19,
-        "revision": "b2cd281687f5ce9502ed6854e26aaeb96c0184e4"
+        "revision": "7e53eb95ddc1e5abf07d57d56664c4e555bf7f25"
       },
       "omit_revisions": [
         "revision"
@@ -353,9 +353,11 @@
             "Qwen4-35B-A3B-AD-IQ2_XS-PLE-00001-of-00002.gguf",
             "Qwen4-35B-A3B-AD-IQ2_XS-PLE-00002-of-00002.gguf",
             "Qwen4-35B-A3B-AD-IQ3_S-00001-of-00002.gguf",
-            "Qwen4-35B-A3B-AD-IQ3_S-00002-of-00002.gguf"
+            "Qwen4-35B-A3B-AD-IQ3_S-00002-of-00002.gguf",
+            "Qwen4-35B-A3B-AD-Q4_K_M-Compact-v2-00001-of-00002.gguf",
+            "Qwen4-35B-A3B-AD-Q4_K_M-Compact-v2-00002-of-00002.gguf"
           ],
-          "summary": "Text generation with embedded MTP on Apple Silicon Metal and NVIDIA CUDA 13. The Hub launch action supports the three AtomicChat GGUF variants listed here. The r4 Metal build also supports the two MTP-v2 variants."
+          "summary": "Text generation with embedded MTP on Apple Silicon Metal and NVIDIA CUDA 13. Atomic Engine r4 adds the IQ2_XS, IQ3_S and Q4_K_M Compact MTP-v2 variants alongside the original weights."
         }
       },
       "files": [
@@ -404,6 +406,19 @@
           "size": 11520258240,
           "sha256": "49b857ad091ade192fedea77effbb613853803ec78cfef2a021d0502106ad089",
           "model_id": "AtomicChat/Qwen4-35B-A3B-AD-IQ3_S-MTP-v2",
+          "lazy_tensor_bytes": 11520258048
+        },
+        {
+          "path": "Qwen4-35B-A3B-AD-Q4_K_M-Compact-v2-00001-of-00002.gguf",
+          "size": 23812432160,
+          "sha256": "acaa978492630c959ce19bfea8c786347045570edbd2144498eb18895efb904c",
+          "model_id": "AtomicChat/Qwen4-35B-A3B-AD-Q4_K_M-Compact-MTP-v2"
+        },
+        {
+          "path": "Qwen4-35B-A3B-AD-Q4_K_M-Compact-v2-00002-of-00002.gguf",
+          "size": 11520258240,
+          "sha256": "441b0f16f28a12350a7038d08d7b6466cd805edddbab8fbbcf12d6e65671ca7a",
+          "model_id": "AtomicChat/Qwen4-35B-A3B-AD-Q4_K_M-Compact-MTP-v2",
           "lazy_tensor_bytes": 11520258048
         }
       ],
