@@ -3534,8 +3534,8 @@ argv with separate `{weights}` and `{context}` arguments. The core adds
 For a compatible CLI, prepare a candidate with
 `node .github/scripts/prepare-atomic-engine.mjs /path/to/manifest.json <tag-commit>`.
 Use the index from the engine release. The command prints a candidate for the
-three targets qualified on r1. It copies `gpu_architectures` and
-`minimum_driver` from that template. Compare each generated variant with the
+targets of the newest published release. It copies `gpu_architectures` and
+`minimum_driver` for each target from that release. Compare each generated variant with the
 last production release and the qualification results for the new archive.
 
 | Target | Architectures in r4 | Minimum CUDA driver in r4 |
@@ -3544,10 +3544,9 @@ last production release and the qualification results for the new archive.
 | `windows-x86_64-cuda13` | `sm_86`, `sm_89`, `sm_120` | `580.65` |
 | `linux-x86_64-cuda13` | `sm_120` | `580.65` |
 
-For example, the r1 Windows template has only `sm_120`. To carry the r4
-Windows support forward, qualify all three architectures and set the new
-Windows variant's `gpu_architectures` to `["sm_86", "sm_89", "sm_120"]`.
-Qualify Linux architectures against the Linux binary independently.
+Keep the Uncensored `AD-Q4_K_M` file from the Atomic Engine Hub card in each
+successor's quant list. Verify its weight pins and native load on the target
+during release qualification. Qualify Windows and Linux GPU lists independently.
 
 CUDA applies its native defaults, Metal uses
 its fast path and explicit MTP flags. Verify each target and quant before

@@ -91,7 +91,7 @@ test('prepares r2-compatible launch options and complete quant pins from matchin
       [
         ...['IQ2_XS', 'IQ3_S', 'Q4_K_M-Compact'].map((s) => 'AtomicChat/Qwen4-35B-A3B-AD-' + s),
         ...['IQ2_XS', 'IQ3_S', 'Q4_K_M-Compact'].map((s) => 'AtomicChat/Qwen4-35B-A3B-AD-' + s + '-MTP-v2'),
-        ...['IQ2_XS', 'IQ3_S'].map((s) => 'AtomicChat/Qwen4-35B-A3B-Uncensored-AD-' + s),
+        ...['IQ2_XS', 'IQ3_S', 'Q4_K_M'].map((s) => 'AtomicChat/Qwen4-35B-A3B-Uncensored-AD-' + s),
       ]
     )
     for (const q of v.quants)
@@ -99,6 +99,20 @@ test('prepares r2-compatible launch options and complete quant pins from matchin
         q.weights,
         catalog.models['chat:' + q.model_repo].files.filter((f) => f.model_id === q.model_id).map(pin)
       )
+  }
+  const r2 = {
+    ...r1,
+    tag: index.tag,
+    variants: r1.variants.map((v) => v.target.startsWith('windows')
+      ? { ...v, gpu_architectures: ['sm_86', 'sm_89', 'sm_120'] }
+      : v),
+  }
+  const next = prepareAtomicEngine({ ...index, tag: 'atomic-v0.1.66-r3' }, revision, catalog, { releases: [r2, r1] })
+  for (const previous of r2.variants) {
+    const variant = next.variants.find((v) => v.target === previous.target)
+    assert.deepEqual(variant.gpu_architectures, previous.gpu_architectures)
+    assert.equal(variant.minimum_driver, previous.minimum_driver)
+    assert.ok(variant.quants.some((q) => q.model_id === 'AtomicChat/Qwen4-35B-A3B-Uncensored-AD-Q4_K_M'))
   }
   assert.throws(() => prepare({ ...index, tag: r1.tag }))
   assert.throws(() => prepare({ ...index, artifacts: [] }))
@@ -158,6 +172,17 @@ test('r3 adds both Uncensored weights to each target while earlier releases reta
       if (tag === 'atomic-v0.1.66-r3')
         assert.deepEqual(files, ['IQ2_XS', 'IQ3_S'].map((s) => 'AtomicChat/Qwen4-35B-A3B-Uncensored-AD-' + s))
       else if (['atomic-v0.1.66-r1', 'atomic-v0.1.66-r2'].includes(tag)) assert.deepEqual(files, [])
+    }
+  }
+})
+
+test('every release from r4 offers the Uncensored Q4_K_M on each target', () => {
+  const historical = new Set(['atomic-v0.1.66-r1', 'atomic-v0.1.66-r2', 'atomic-v0.1.66-r3'])
+  const modelId = 'AtomicChat/Qwen4-35B-A3B-Uncensored-AD-Q4_K_M'
+  for (const { tag, variants } of releases) {
+    if (historical.has(tag)) continue
+    for (const { target, quants } of variants) {
+      assert.ok(quants.some((q) => q.model_repo === uncensored && q.model_id === modelId), tag + ' ' + target)
     }
   }
 })

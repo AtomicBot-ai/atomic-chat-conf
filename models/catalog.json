@@ -698,9 +698,10 @@
         "atomic-engine": {
           "files": [
             "Qwen4-35B-A3B-Uncensored-AD-IQ2_XS.gguf",
-            "Qwen4-35B-A3B-Uncensored-AD-IQ3_S.gguf"
+            "Qwen4-35B-A3B-Uncensored-AD-IQ3_S.gguf",
+            "Qwen4-35B-A3B-Uncensored-AD-Q4_K_M.gguf"
           ],
-          "summary": "Qwen4 35B A3B with edited weights. Atomic Engine r3 supports text chat with the AD-IQ2_XS and AD-IQ3_S files."
+          "summary": "Qwen4 35B A3B with edited weights for text chat. Available quants include AD-IQ2_XS, AD-IQ3_S and AD-Q4_K_M."
         }
       },
       "files": [
@@ -717,6 +718,13 @@
           "sha256": "1c18a64d3ed618692cd98a254294b570e67575808a6ccba82ec774bde3cb96b5",
           "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-AD-IQ3_S",
           "lazy_tensor_bytes": 11520258048
+        },
+        {
+          "path": "Qwen4-35B-A3B-Uncensored-AD-Q4_K_M.gguf",
+          "size": 38576714016,
+          "sha256": "3081f7e216cc65e1d07073a7df90917a175cc1d36a00b6f2aac5676d2d3ec683",
+          "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-AD-Q4_K_M",
+          "lazy_tensor_bytes": 14080315392
         }
       ],
       "metadata": {
