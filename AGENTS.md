@@ -16,3 +16,7 @@
 ## Model selection
 
 Prefer an AtomicChat repository for curated recommendations and engine discovery when it supplies the same checkpoint, format and required features, including embedded MTP. Select the GGUFs offered by the shipped native worker for engine discovery. Verify first-party replacements against a supported file and the loader before listing them. Release manifests record the exact files qualified for launch on each target.
+
+## Atomic Engine releases
+
+Follow the [Atomic Engine release procedure](README.md#releasing-an-atomic-engine-revision) when changing engine artifacts, GPU support, launch options or qualified weights. Publish each change under a fresh revision. The procedure covers per-target qualification and withdrawing a tag that clients have cached with conflicting metadata.
