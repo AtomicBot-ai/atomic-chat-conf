@@ -2,7 +2,7 @@ name: Sync recommendation quants
 
 on:
   schedule:
-    - cron: '17 */12 * * *'
+    - cron: '17 */4 * * *'
   workflow_dispatch:
   repository_dispatch:
     types: [model-published]
