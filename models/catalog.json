@@ -444,7 +444,7 @@
         ],
         "pipeline_tag": "image-text-to-text",
         "createdAt": "2026-12-04T06:14:07.000Z",
-        "lastModified": "2026-12-06T15:52:20.000Z",
+        "lastModified": "2026-12-09T12:16:34.000Z",
         "library_name": "gguf"
       }
     },
