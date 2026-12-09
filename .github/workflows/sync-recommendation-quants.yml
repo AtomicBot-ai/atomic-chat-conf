@@ -11,24 +11,25 @@ permissions:
   contents: write
 
 concurrency:
-  group: sync-recommendation-quants
+  group: sync-recommendation-quants-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
   sync:
-    if: github.ref == 'refs/heads/main'
+    if: github.ref == 'refs/heads/main' || (github.event_name == 'workflow_dispatch' && github.ref_type == 'branch')
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.ref }}
+          persist-credentials: ${{ github.ref == 'refs/heads/main' }}
           fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
 
-      - name: Discover new GGUF files
+      - name: Refresh GGUF file plans
         id: discover
         run: |
           status=0
@@ -41,14 +42,19 @@ jobs:
             echo 'changed=true' >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Verify and publish the catalog
-        if: steps.discover.outputs.changed == 'true'
+      - name: Verify the catalog
+        if: steps.discover.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'
         run: |
           # make validate checks legacy projections without reserializing their pinned bytes.
           make validate
+          git diff --stat
+
+      - name: Publish the catalog
+        if: github.ref == 'refs/heads/main' && steps.discover.outputs.changed == 'true'
+        run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- models/catalog.json .github/fixtures/strata/legacy-snapshot.json
+          git add -- models/catalog.json .github/fixtures/high-tier-files.json .github/fixtures/strata/legacy-snapshot.json
           git commit -m 'Update GGUF files for Hub recommendations'
           git push
 
