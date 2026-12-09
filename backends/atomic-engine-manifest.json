@@ -3,7 +3,7 @@
   "schema_version": 1,
   "releases": [
     {
-      "tag": "atomic-v0.1.66-r4",
+      "tag": "atomic-v0.1.66-r5",
       "minimum_core_version": "0.24.16",
       "adapter_version": 2,
       "variants": [
