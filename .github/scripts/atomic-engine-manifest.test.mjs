@@ -91,7 +91,7 @@ test('prepares r2-compatible launch options and complete quant pins from matchin
       [
         ...['IQ2_XS', 'IQ3_S', 'Q4_K_M-Compact'].map((s) => 'AtomicChat/Qwen4-35B-A3B-AD-' + s),
         ...['IQ2_XS', 'IQ3_S', 'Q4_K_M-Compact'].map((s) => 'AtomicChat/Qwen4-35B-A3B-AD-' + s + '-MTP-v2'),
-        ...['IQ2_XS', 'IQ3_S'].map((s) => 'AtomicChat/Qwen4-35B-A3B-Uncensored-AD-' + s),
+        ...['IQ2_XS', 'IQ3_S', 'Q4_K_M'].map((s) => 'AtomicChat/Qwen4-35B-A3B-Uncensored-AD-' + s),
       ]
     )
     for (const q of v.quants)
