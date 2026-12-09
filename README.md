@@ -3386,7 +3386,8 @@ To qualify an update, obtain the standalone archive from the upstream release.
 Pin the source commit, archive size and SHA-256, regular-file byte count, and
 license digests. Retain the existing release ID and record changing release
 data under a new ID. On a supported Mac, validate the revised manifest and run
-the relocation probe from the repository root with Python 3.11.4 or later.
+the relocation probe from the repository root with Python 3.12 or later, or a
+Python 3.11 build that includes tarfile extraction filters.
 Python is a tool for checking the archive during development. Installed clients
 use the interpreter inside the selected bundle.
 

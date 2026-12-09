@@ -167,6 +167,7 @@ prism-withdraw:
 # included, so a new engine's descriptor is checked without editing this list.
 validate:
 	node --test .github/scripts/splash-manifest.test.mjs
+	node --test .github/scripts/splash-catalog.test.mjs
 	node .github/scripts/splash-manifest-check.mjs
 	npx --yes ajv-cli@5 validate -s backends/splash-schema.json -d backends/splash-manifest.json --strict=false
 	node --test .github/scripts/strata-manifest.test.mjs

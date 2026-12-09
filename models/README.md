@@ -159,6 +159,50 @@ groups their quantizations by the repository supplying the first weight shard.
 Clients through core 0.24.4 ignore the optional collection. A new converter,
 file layout, or hardware capability requires matching engine support.
 
+## Splash contract
+
+`collections.splash-models` is optional in schema version 1. Its absence means
+there are no curated Splash profiles. The catalog generator includes it in
+bundled snapshots. The existing compatibility exports keep their prior shape
+and data.
+
+Each profile describes one exact plan for the Splash version in the collection
+header. It preserves the target's format and quant, names the runtime family
+and assigns the files to target, DFlash2, optional vision, and optional loop
+adapter roles. `recommended` identifies the suggested plan. The Qwen4 shared
+PLE plans, for example, select different table bytes but use the same local
+name for the last GGUF shard. Text-only use can omit the vision group. A file
+present in both the target and vision groups is transferred once.
+
+Sources are keyed separately so profiles can reuse hashes without copying the
+underlying model or draft. Each Hugging Face source records its full revision,
+access requirements, license metadata when available, and a per-file size and
+SHA-256. Use the Hub's LFS SHA-256 for weights and hash the bytes of small Git
+files at the pinned revision. For safetensors, include the index and its named
+shards, matching configuration, and the tokenizer and template from the same
+snapshot. Preserve the `tokenizer-compat/` directory where used by upstream.
+
+An existing Model Hub card is addressed by `card.model` and an existing
+variant by `card.variant`. If a pinned plan adds a variant to an existing card,
+its own profile ID identifies that variant. A source without a previous card
+uses the `hf:<lowercase repo>` ID and its title. Multiple quants and PLE plans
+can share that card while retaining different profile IDs.
+
+When adding a profile, confirm the family and matching draft config with the
+[Splash release's model check](https://github.com/incoai/splash/blob/1.8.0/docs/models.md).
+Check GGUF headers using bounded ranges and validate the index of a safetensors
+checkpoint against the full file list. Record file roles and any projector,
+PLE table, draft mask, or adapter separately. Splash 1.8.0 recognises the
+27B Ternary Bonsai 2 and 2.5 PQ2_0 variants in the Qwen3.8-27B family. PTQ1_0
+is incompatible. For compatible third-party variants outside the collection,
+the runtime still needs to check the concrete local files before preparation.
+Run the targeted checks from the repository root.
+
+```sh
+node --test .github/scripts/splash-catalog.test.mjs
+node .github/scripts/export-model-catalog.mjs --check
+```
+
 ## GGUF tensors read on demand
 
 A chat GGUF shard may declare `lazy_tensor_bytes` alongside its size and SHA-256. Derive the byte count from the tensor dimensions and GGML block type in that pinned shard's GGUF header. Include only tensors the supported upstream llama.cpp reads on demand by default. Qwen4's `per_layer_token_embd.weight` is eligible in b12973 when it exceeds 4 GiB. Keep the full file size for downloads and disk checks. The refresh helper clears this measurement when the file hash changes.

@@ -283,6 +283,9 @@
         }
       },
       "properties": {
+        "splash-models": {
+          "$ref": "#/definitions/splash_collection"
+        },
         "fastflowlm-models": {
           "type": "object",
           "additionalProperties": false,
@@ -381,6 +384,369 @@
     }
   },
   "definitions": {
+    "splash_collection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "header",
+        "sources",
+        "profiles"
+      ],
+      "properties": {
+        "header": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "schema_version",
+            "splash_version"
+          ],
+          "properties": {
+            "schema_version": {
+              "const": 1
+            },
+            "splash_version": {
+              "const": "1.8.0"
+            }
+          }
+        },
+        "sources": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._-]*$"
+          },
+          "additionalProperties": {
+            "$ref": "#/definitions/splash_source"
+          }
+        },
+        "profiles": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/definitions/splash_profile"
+          }
+        }
+      }
+    },
+    "splash_source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "repo",
+        "revision",
+        "access",
+        "files"
+      ],
+      "properties": {
+        "repo": {
+          "type": "string",
+          "pattern": "^[\\w][\\w.-]*/[\\w][\\w.-]*$"
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "access": {
+          "enum": [
+            "public",
+            "gated-auto",
+            "gated-manual"
+          ]
+        },
+        "license": {
+          "type": "string",
+          "minLength": 1
+        },
+        "files": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^(?!.*(?:^|/)\\.{1,2}(?:/|$))[A-Za-z0-9_][A-Za-z0-9_.-]*(?:/[A-Za-z0-9_][A-Za-z0-9_.-]*)*$"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "size",
+              "sha256"
+            ],
+            "properties": {
+              "size": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 9007199254740991
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            }
+          }
+        }
+      }
+    },
+    "splash_profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "family",
+        "format",
+        "quant",
+        "card",
+        "recommended",
+        "target",
+        "draft"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]*$"
+        },
+        "family": {
+          "enum": [
+            "Qwen4-35B-A3B",
+            "Qwen3.8-27B",
+            "Qwen3.6-35B-A3B",
+            "Qwen3.5-122B-A10B",
+            "Qwen3.8-Flash-Next",
+            "Flint",
+            "Inkling-2-Mini"
+          ]
+        },
+        "format": {
+          "enum": [
+            "gguf",
+            "mlx",
+            "modelopt",
+            "compressed-tensors",
+            "original"
+          ]
+        },
+        "quant": {
+          "type": "string",
+          "minLength": 1
+        },
+        "card": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "model"
+              ],
+              "properties": {
+                "model": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "variant": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "title"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^hf:[a-z0-9_.-]+/[a-z0-9_.-]+$"
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          ]
+        },
+        "recommended": {
+          "type": "boolean"
+        },
+        "target": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "source",
+            "files"
+          ],
+          "properties": {
+            "source": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9._-]*$"
+            },
+            "files": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "path",
+                  "role"
+                ],
+                "properties": {
+                  "path": {
+                    "type": "string",
+                    "pattern": "^(?!.*(?:^|/)\\.{1,2}(?:/|$))[A-Za-z0-9_][A-Za-z0-9_.-]*(?:/[A-Za-z0-9_][A-Za-z0-9_.-]*)*$"
+                  },
+                  "role": {
+                    "enum": [
+                      "weight",
+                      "ple",
+                      "config",
+                      "index",
+                      "tokenizer",
+                      "template"
+                    ]
+                  },
+                  "install_path": {
+                    "type": "string",
+                    "pattern": "^(?!.*(?:^|/)\\.{1,2}(?:/|$))[A-Za-z0-9_][A-Za-z0-9_.-]*(?:/[A-Za-z0-9_][A-Za-z0-9_.-]*)*$"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "draft": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "source",
+            "files"
+          ],
+          "properties": {
+            "source": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9._-]*$"
+            },
+            "files": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "path",
+                  "role"
+                ],
+                "properties": {
+                  "path": {
+                    "type": "string",
+                    "pattern": "^(?!.*(?:^|/)\\.{1,2}(?:/|$))[A-Za-z0-9_][A-Za-z0-9_.-]*(?:/[A-Za-z0-9_][A-Za-z0-9_.-]*)*$"
+                  },
+                  "role": {
+                    "enum": [
+                      "weight",
+                      "index",
+                      "config",
+                      "mask_embedding"
+                    ]
+                  },
+                  "install_path": {
+                    "type": "string",
+                    "pattern": "^(?!.*(?:^|/)\\.{1,2}(?:/|$))[A-Za-z0-9_][A-Za-z0-9_.-]*(?:/[A-Za-z0-9_][A-Za-z0-9_.-]*)*$"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "vision": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "files"
+          ],
+          "properties": {
+            "files": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "path",
+                  "role"
+                ],
+                "properties": {
+                  "path": {
+                    "type": "string",
+                    "pattern": "^(?!.*(?:^|/)\\.{1,2}(?:/|$))[A-Za-z0-9_][A-Za-z0-9_.-]*(?:/[A-Za-z0-9_][A-Za-z0-9_.-]*)*$"
+                  },
+                  "role": {
+                    "enum": [
+                      "projector",
+                      "processor",
+                      "vision_weight"
+                    ]
+                  },
+                  "install_path": {
+                    "type": "string",
+                    "pattern": "^(?!.*(?:^|/)\\.{1,2}(?:/|$))[A-Za-z0-9_][A-Za-z0-9_.-]*(?:/[A-Za-z0-9_][A-Za-z0-9_.-]*)*$"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "adapters": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "source",
+              "files"
+            ],
+            "properties": {
+              "source": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9._-]*$"
+              },
+              "files": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "path",
+                    "role"
+                  ],
+                  "properties": {
+                    "path": {
+                      "type": "string",
+                      "pattern": "^(?!.*(?:^|/)\\.{1,2}(?:/|$))[A-Za-z0-9_][A-Za-z0-9_.-]*(?:/[A-Za-z0-9_][A-Za-z0-9_.-]*)*$"
+                    },
+                    "role": {
+                      "enum": [
+                        "config",
+                        "weight"
+                      ]
+                    },
+                    "install_path": {
+                      "type": "string",
+                      "pattern": "^(?!.*(?:^|/)\\.{1,2}(?:/|$))[A-Za-z0-9_][A-Za-z0-9_.-]*(?:/[A-Za-z0-9_][A-Za-z0-9_.-]*)*$"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "fastflowlm": {
       "type": "object",
       "additionalProperties": false,

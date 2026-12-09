@@ -1,6 +1,7 @@
 // The only editable model data is models/catalog.json. Legacy files are projections.
 import { validateFastflowlm, projectFastflowlm } from './fastflowlm-models.mjs'
 import { validateStrataModel, projectStrata } from './strata-catalog.mjs'
+import { validateSplashCatalog } from './splash-catalog.mjs'
 export const COLLECTION_FIELDS = {
   audio: 'models', 'atomic-prism-models': 'families', 'staff-picks': 'picks', diffusion: 'families', embedding: 'models', decision: 'models',
   'litert-lm-models': 'models', 'geniex-models': 'models', 'foundry-local-models': 'models',
@@ -49,6 +50,7 @@ export function validateCatalog(catalog, options) {
   if (catalog.collections['atomic-engine-discovery']) projectCollection(catalog, 'atomic-engine-discovery')
   projectFastflowlm(catalog, options)
   projectStrata(catalog, options?.strataCandidate)
+  validateSplashCatalog(catalog)
   return catalog
 }
 
