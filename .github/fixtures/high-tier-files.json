@@ -48,7 +48,7 @@
     },
     {
       "repo": "AtomicChat/gemma-4-31B-it-GGUF",
-      "revision": "75b61659856071aeddae66f05b08eec509b91acc",
+      "revision": "10cb31a85e9296c59dbf9017e308fa8b5634bd72",
       "quants": [
         {
           "pin": "Q4_K_M",

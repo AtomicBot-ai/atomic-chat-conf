@@ -1,7 +1,7 @@
 {
   "$schema": "./schema.catalog.json",
   "schema_version": 1,
-  "updated_at": "2026-12-09T12:20:07.683Z",
+  "updated_at": "2026-12-09T13:18:44.992Z",
   "models": {
     "chat:AtomicChat/Qwen4-35B-A3B-GGUF:llamacpp": {
       "kind": "chat",
@@ -296,6 +296,16 @@
           "size": 899283104,
           "sha256": "2cbab98319622627295d8bc182e79e504e5417c868633119fe1c0037561f1855",
           "model_id": "mmproj-Qwen4-35B-A3B-F16"
+        },
+        {
+          "path": "dflash2/dflash2-Qwen4-35B-A3B-Q4-K-Mixed.gguf",
+          "size": 472657632,
+          "sha256": "0dab01d64653007f5ad8be7b30953dc4b76f47a9042be11cebf2398a68fe36c5"
+        },
+        {
+          "path": "dflash2/dflash2-Qwen4-35B-A3B-Q8_0.gguf",
+          "size": 550809312,
+          "sha256": "cd91e9fec58f80964e74dbb11fc4181456e9260e0304551ba0b474288fcb535e"
         }
       ],
       "metadata": {
@@ -628,6 +638,16 @@
           "size": 38576714432,
           "sha256": "d690cfa5e90615c02eea9a72c58ab7fccbbf087a94f710f15adc2f05fbf97ed0",
           "model_id": "AtomicChat/recompute-20261205/gguf/Qwen4-35B-A3B-Uncensored-AD-Q4_K_M"
+        },
+        {
+          "path": "Qwen4-35B-A3B-Uncensored-LoRA.gguf",
+          "size": 107287392,
+          "sha256": "d9f44af775ba702c6f4ca89febedff25b2823865fab25c85a33622df9ffc9042"
+        },
+        {
+          "path": "recompute-20261205/Qwen4-35B-A3B-Uncensored-LoRA.gguf",
+          "size": 107287328,
+          "sha256": "5f0594646da34f53281394ffb7f0ee0275e02ce872e660e350ed38a7dce24199"
         }
       ],
       "metadata": {
@@ -1249,12 +1269,6 @@
           "model_id": "AtomicChat/Muse-Glimmer-30B-Q8_0"
         },
         {
-          "path": "dflash-Muse-Glimmer-30B-BF16.gguf",
-          "size": 5125206176,
-          "sha256": "c63f2b10035712f7e138ce5127788e2bffa44e55959b45039956769bf65c8e88",
-          "model_id": "AtomicChat/dflash-Muse-Glimmer-30B-BF16"
-        },
-        {
           "path": "experiments/Muse-Glimmer-30B-IQ2_M_STOCK.gguf",
           "size": 9845154080,
           "sha256": "314fe70c2374230d8ff267258e7b359e7596611ddc92007624f48b7b2859639a",
@@ -1295,12 +1309,6 @@
           "size": 30873737728,
           "sha256": "bacad8c6534e3a3f62eb39f08708661848d83173b384f20079873fe41e343b5d",
           "model_id": "AtomicChat/experiments/Muse-Glimmer-30B-Q8_0-out-bf16"
-        },
-        {
-          "path": "imatrix/muse-glimmer.imatrix.gguf",
-          "size": 13403200,
-          "sha256": "eae2b1317b4412675b1b62e86e375a28f4930fd55e149f74f140f26bce0ab054",
-          "model_id": "AtomicChat/imatrix/muse-glimmer.imatrix"
         },
         {
           "path": "mmproj-Muse-Glimmer-30B-BF16.gguf",
@@ -1404,24 +1412,6 @@
           "size": 26126161792,
           "sha256": "38af5f76ba22ed69335f8c7f66de1b46af519e01bb079dbf59d9c6e0767a64b3",
           "model_id": "AtomicChat/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-bf16/Nemotron-3.5-Lightning-30B-A3B-bf16"
-        },
-        {
-          "path": "NVIDIA-Nemotron-3.5-Lightning-30B-A3B-imatrix.gguf",
-          "size": 55314720,
-          "sha256": "dbdf0dead7d71730d496e6248c53fb782996f05c32f1d5a25718222125734a4f",
-          "model_id": "AtomicChat/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-imatrix"
-        },
-        {
-          "path": "dflash-NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16.gguf",
-          "size": 1185032704,
-          "sha256": "1d8344244f363ec678ce17eb93443761cbb9226779a76bf162243fc3f73f9f8a",
-          "model_id": "AtomicChat/dflash-NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16"
-        },
-        {
-          "path": "dspark-NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16.gguf",
-          "size": 652357152,
-          "sha256": "687f5bb08a18065fc1389f69edacbadb35d3c41a9b262a471b4b837cbbb38533",
-          "model_id": "AtomicChat/dspark-NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16"
         },
         {
           "path": "experimental/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-AD-Q2_0.gguf",
@@ -1994,12 +1984,6 @@
           "size": 12636704192,
           "sha256": "5f3c3df8204c8a43717507b48be2dfedd9e3039f5fdd32a7987e8082928c6de8",
           "model_id": "AtomicChat/Q6_K_STOCK/Ling-3.0-flash-Q6_K_STOCK"
-        },
-        {
-          "path": "imatrix/Ling-3.0-flash.imatrix.gguf",
-          "size": 487748480,
-          "sha256": "7d3c0ebe9eb235cc08e0b7c91886f5c422772ea95eebbf0f53b0974a1c040991",
-          "model_id": "AtomicChat/imatrix/Ling-3.0-flash.imatrix"
         }
       ],
       "metadata": {
@@ -2306,11 +2290,6 @@
           "path": "mmproj-Ornith-1.5-35B-A3B-F16.gguf",
           "size": 899283200,
           "sha256": "1f3d694238b958af0bf8ee433998effca0e90bf72975f4d27707ae26cfbb0699"
-        },
-        {
-          "path": "mtp-Ornith-1.5-35B-A3B-Q8_0.gguf",
-          "size": 1990649856,
-          "sha256": "c3191614e6863b908349fe5c29cd15a24c181bdab98b16089f7271a806ab79af"
         }
       ],
       "metadata": {
@@ -3731,12 +3710,6 @@
           "model_id": "AtomicChat/gemma-4-12b-it-Q8_0"
         },
         {
-          "path": "imatrix-coding.gguf",
-          "size": 7480640,
-          "sha256": "84dd2b709ba71ab9399dc1c2a7378cce2e3e8cbe7b7867b47fbd0da0939bad4c",
-          "model_id": "AtomicChat/gemma-4-12B-it-GGUF-imatrix-coding"
-        },
-        {
           "path": "mmproj-gemma4-12b-f16.gguf",
           "size": 175115616,
           "sha256": "23397a092a3c52ac9e37df815fa11aa467c81a2c3276549042c2295df5b4c748",
@@ -3970,12 +3943,6 @@
           "size": 16974800128,
           "sha256": "f69eba26bd9dfd2fc2fca162aa9d95d976d6695e5f403c7e23a060548925cf43",
           "model_id": "AtomicChat/gemma-4-26B-A4B-it-UD-Q4_K_XL"
-        },
-        {
-          "path": "imatrix-coding.gguf",
-          "size": 56941536,
-          "sha256": "2b41a62865eaa1ed9ce4a074e72c429addfe5a782b1e2d48b36d19df5248a33c",
-          "model_id": "AtomicChat/gemma-4-26B-A4B-it-GGUF-imatrix-coding"
         }
       ],
       "metadata": {
@@ -4218,12 +4185,6 @@
           "size": 19028376032,
           "sha256": "fcc629da6a3b46eb8839b3d1056cb6b9df5bdf0ddf682eba1e151f187b5cc6a8",
           "model_id": "AtomicChat/gemma-4-31B-it-UD-Q4_K_XL"
-        },
-        {
-          "path": "imatrix-coding.gguf",
-          "size": 13753984,
-          "sha256": "009e4602eb9c88f37e336871e58a09b44cdb988181fbe693e69eef43cd0d0434",
-          "model_id": "AtomicChat/gemma-4-31B-it-GGUF-imatrix-coding"
         },
         {
           "path": "mmproj-gemma4-31b-it-f16.gguf",
@@ -4476,12 +4437,6 @@
           "model_id": "AtomicChat/gemma-4-E4B-it-UD-Q4_K_XL"
         },
         {
-          "path": "imatrix-coding.gguf",
-          "size": 4429024,
-          "sha256": "768de9f573822bbde6e1e42f023ed35b70c89d3276b67c501811d7c721f7e252",
-          "model_id": "AtomicChat/gemma-4-E4B-it-GGUF-imatrix-coding"
-        },
-        {
           "path": "mmproj-gemma4-e4b-it-f16.gguf",
           "size": 991552256,
           "sha256": "2b26ce301094fdc470b658b48061fc1a7c2535769619865c4f5031927a6374a6",
@@ -4706,12 +4661,6 @@
           "size": 4967497120,
           "sha256": "563de73ec6b8f5c8fb8b7715d71e6faddcdf802d62af6ced3645d8c008922109",
           "model_id": "AtomicChat/gemma-4-E2B-it-Q8_0"
-        },
-        {
-          "path": "imatrix-coding.gguf",
-          "size": 2818272,
-          "sha256": "414870c4a55f2cd8d4a6d930e68d2473268f45ba585f534a337c439ce5c9494f",
-          "model_id": "AtomicChat/gemma-4-E2B-it-GGUF-imatrix-coding"
         }
       ],
       "metadata": {
@@ -6156,12 +6105,6 @@
           "size": 62700571488,
           "sha256": "9414036f404f93cd0587e64db9ada3acdf110dcfa49212e568a05bccf23aaa1e",
           "model_id": "AtomicChat/Laguna-S-2.1-coding-IQ4_XS"
-        },
-        {
-          "path": "imatrix-coding.gguf",
-          "size": 351195360,
-          "sha256": "e81e387ff845b7286e3a16537c33231346ba7581993fae803b3a4b36eff03ec3",
-          "model_id": "AtomicChat/Laguna-S-2.1-GGUF-imatrix-coding"
         }
       ],
       "metadata": {
@@ -6227,16 +6170,6 @@
           "path": "Bonsai-27B-Q1_0.gguf",
           "size": 3803452480,
           "sha256": "17ef842e47450caeb8eaa3ebfbbab5d2f2278b62b79be107985fb69a2f819aa0"
-        },
-        {
-          "path": "Bonsai-27B-dspark-Q4_1.gguf",
-          "size": 1787468768,
-          "sha256": "25e73f9f7ab5d1f7f1336711496dbc12da674e639ec88d579dc8683045befb1b"
-        },
-        {
-          "path": "Bonsai-27B-dspark-bf16.gguf",
-          "size": 7291885792,
-          "sha256": "93bd7f0326bcb39982051dd7742e5a2c9031358f94293a9c91f6aa98dcb6573b"
         },
         {
           "path": "Bonsai-27B-mmproj-BF16.gguf",
