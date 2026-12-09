@@ -338,7 +338,7 @@
           "vision"
         ],
         "order": -19,
-        "revision": "ff74f23a1e0fba9f1c1e85a26db05fd56d7e9c55"
+        "revision": "b2cd281687f5ce9502ed6854e26aaeb96c0184e4"
       },
       "omit_revisions": [
         "revision"
@@ -349,9 +349,13 @@
           "files": [
             "Qwen4-35B-A3B-AD-IQ2_XS.gguf",
             "Qwen4-35B-A3B-AD-IQ3_S.gguf",
-            "Qwen4-35B-A3B-AD-Q4_K_M-Compact.gguf"
+            "Qwen4-35B-A3B-AD-Q4_K_M-Compact.gguf",
+            "Qwen4-35B-A3B-AD-IQ2_XS-PLE-00001-of-00002.gguf",
+            "Qwen4-35B-A3B-AD-IQ2_XS-PLE-00002-of-00002.gguf",
+            "Qwen4-35B-A3B-AD-IQ3_S-00001-of-00002.gguf",
+            "Qwen4-35B-A3B-AD-IQ3_S-00002-of-00002.gguf"
           ],
-          "summary": "Text generation with embedded MTP on Apple Silicon Metal and NVIDIA CUDA 13. The Hub launch action supports the three AtomicChat GGUF variants listed here."
+          "summary": "Text generation with embedded MTP on Apple Silicon Metal and NVIDIA CUDA 13. The Hub launch action supports the three AtomicChat GGUF variants listed here. The r4 Metal build also supports the two MTP-v2 variants."
         }
       },
       "files": [
@@ -374,6 +378,32 @@
           "size": 36016656672,
           "sha256": "26caec88e4c5435f0ba5c9faac93670b16fd5e7428f4372f8c597a1f4551a2e1",
           "model_id": "AtomicChat/Qwen4-35B-A3B-AD-Q4_K_M-Compact",
+          "lazy_tensor_bytes": 11520258048
+        },
+        {
+          "path": "Qwen4-35B-A3B-AD-IQ2_XS-PLE-00001-of-00002.gguf",
+          "size": 12578576672,
+          "sha256": "0067808d48a47a8db6550121f6ea49660fdcbb9fdae0a856ea177a2e713eb64d",
+          "model_id": "AtomicChat/Qwen4-35B-A3B-AD-IQ2_XS-MTP-v2"
+        },
+        {
+          "path": "Qwen4-35B-A3B-AD-IQ2_XS-PLE-00002-of-00002.gguf",
+          "size": 11520258240,
+          "sha256": "864fccf96080ea16aad8d15b85bab4fdae8a193b28ff44f6907bf6b3f1f1fae2",
+          "model_id": "AtomicChat/Qwen4-35B-A3B-AD-IQ2_XS-MTP-v2",
+          "lazy_tensor_bytes": 11520258048
+        },
+        {
+          "path": "Qwen4-35B-A3B-AD-IQ3_S-00001-of-00002.gguf",
+          "size": 18885435680,
+          "sha256": "0e6769215df5d7eef2e769553dc6c1157c1187fda8a51c30a92976082d8fefbf",
+          "model_id": "AtomicChat/Qwen4-35B-A3B-AD-IQ3_S-MTP-v2"
+        },
+        {
+          "path": "Qwen4-35B-A3B-AD-IQ3_S-00002-of-00002.gguf",
+          "size": 11520258240,
+          "sha256": "49b857ad091ade192fedea77effbb613853803ec78cfef2a021d0502106ad089",
+          "model_id": "AtomicChat/Qwen4-35B-A3B-AD-IQ3_S-MTP-v2",
           "lazy_tensor_bytes": 11520258048
         }
       ],

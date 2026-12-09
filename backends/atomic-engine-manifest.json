@@ -93,6 +93,44 @@
               "reasoning": true,
               "mtp": true,
               "resident_weight_bytes": 19568091424
+            },
+            {
+              "model_repo": "AtomicChat/Qwen4-35B-A3B-GGUF",
+              "model_id": "AtomicChat/Qwen4-35B-A3B-AD-IQ2_XS-MTP-v2",
+              "weights": [
+                {
+                  "size": 12578576672,
+                  "sha256": "0067808d48a47a8db6550121f6ea49660fdcbb9fdae0a856ea177a2e713eb64d"
+                },
+                {
+                  "size": 11520258240,
+                  "sha256": "864fccf96080ea16aad8d15b85bab4fdae8a193b28ff44f6907bf6b3f1f1fae2"
+                }
+              ],
+              "context_length": 32768,
+              "tools": true,
+              "reasoning": true,
+              "mtp": true,
+              "resident_weight_bytes": 12578576864
+            },
+            {
+              "model_repo": "AtomicChat/Qwen4-35B-A3B-GGUF",
+              "model_id": "AtomicChat/Qwen4-35B-A3B-AD-IQ3_S-MTP-v2",
+              "weights": [
+                {
+                  "size": 18885435680,
+                  "sha256": "0e6769215df5d7eef2e769553dc6c1157c1187fda8a51c30a92976082d8fefbf"
+                },
+                {
+                  "size": 11520258240,
+                  "sha256": "49b857ad091ade192fedea77effbb613853803ec78cfef2a021d0502106ad089"
+                }
+              ],
+              "context_length": 32768,
+              "tools": true,
+              "reasoning": true,
+              "mtp": true,
+              "resident_weight_bytes": 18885435872
             }
           ],
           "args": [
