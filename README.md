@@ -3364,6 +3364,49 @@ remain byte-identical. The engine prerelease does not replace the latest core
 application release. Eye CLI integrates the unreleased core through `bun link`
 before its own release.
 
+## Splash runtime bundles
+
+`backends/splash-manifest.json` describes standalone Splash bundles for Apple
+Silicon. Release IDs bind the upstream bytes, launch paths, compatibility
+requirements, and adapter contract. Splash 1.8.0 requires native arm64, Apple M3
+or newer, and macOS 26.4 or newer. The first candidate uses adapter contract 1
+and targets core 0.25.0. Confirm the core version against the paired candidate
+before publishing.
+
+The 1.8.0 candidate uses the exact upstream
+[`splash-1.8.0-arm64-macos26.tar.gz`](https://github.com/incoai/splash/releases/tag/1.8.0).
+Core verifies its size and SHA-256 before extraction and resolves the relative
+launch paths inside the extracted directory. The regular-file byte count
+excludes archive headers, directories, symlink names, and filesystem allocation
+overhead. The engine and CPython in this archive have ad-hoc Mach-O signatures.
+The SHA-256 pins the downloaded bytes. Keep the upstream Apache-2.0 license,
+third-party notices, CPython license, and dependency notices in the bundle.
+
+To qualify an update, obtain the standalone archive from the upstream release.
+Pin the source commit, archive size and SHA-256, regular-file byte count, and
+license digests. Retain the existing release ID and record changing release
+data under a new ID. On a supported Mac, validate the revised manifest and run
+the relocation probe from the repository root with Python 3.11.4 or later.
+Python is a tool for checking the archive during development. Installed clients
+use the interpreter inside the selected bundle.
+
+```sh
+curl -fLO https://github.com/incoai/splash/releases/download/1.8.0/splash-1.8.0-arm64-macos26.tar.gz
+python3 .github/scripts/splash-bundle-check.py splash-1.8.0-arm64-macos26.tar.gz splash-1.8.0-r1
+```
+
+The probe checks the archive inventory, license digests and executable signatures,
+moves the extracted root, then imports the server and local preparation entry
+point from an unrelated working directory without a system Python in `PATH`.
+On M4 Max with macOS 27.2.1, the 1.8.0 probe checked 11,591 archive entries,
+377,475,691 regular-file bytes, and bundled Python 3.13.15. Generation and
+desktop acceptance are separate checks before publication.
+
+For local development set `ATOMIC_SPLASH_MANIFEST_URL` to
+`file://<absolute-checkout>/backends/splash-manifest.json` and
+`ATOMIC_MODEL_CATALOG_URL` to `file://<absolute-checkout>/models/catalog.json`
+when launching the Splash-capable core.
+
 ## Strata runtime bundles
 
 `backends/strata-manifest.json` uses the strict Draft-07

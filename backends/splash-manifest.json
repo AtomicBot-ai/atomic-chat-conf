@@ -1,0 +1,55 @@
+{
+  "$schema": "./splash-schema.json",
+  "schema_version": 1,
+  "releases": [
+    {
+      "release_id": "splash-1.8.0-r1",
+      "engine_version": "1.8.0",
+      "minimum_core_version": "0.25.0",
+      "adapter_contract_version": 1,
+      "host": {
+        "os": "macos",
+        "arch": "arm64",
+        "minimum_os_version": "26.4.0",
+        "minimum_apple_chip_generation": 3
+      },
+      "bundle": {
+        "url": "https://github.com/incoai/splash/releases/download/1.8.0/splash-1.8.0-arm64-macos26.tar.gz",
+        "sha256": "b7c16546f663a8ba40270951248db0ee7c72ec482f644fa574cac30e80a9255a",
+        "size": 121100167,
+        "unpacked_bytes": 377475691,
+        "archive": "tar.gz",
+        "root": "splash-1.8.0-arm64-macos26"
+      },
+      "entrypoints": {
+        "release_metadata": "release.json",
+        "python": "python/bin/python3",
+        "engine": "engine/splash",
+        "server_module": "server.server",
+        "prepare_module": "install.local",
+        "prepare_function": "prepare_local_model"
+      },
+      "source": {
+        "url": "https://github.com/incoai/splash",
+        "revision": "9075511356aaa9e16cd5efcc52b75aff50b16e06"
+      },
+      "notices": {
+        "splash": {
+          "path": "LICENSE",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "license": "Apache-2.0"
+        },
+        "third_party": {
+          "path": "THIRD_PARTY_NOTICES",
+          "sha256": "895233d0fd95877c823d6f67f6bed87fdb51b0d8a1b6f97bb2fe481904313e48",
+          "license": "See notice"
+        },
+        "python": {
+          "path": "python/lib/python3.13/LICENSE.txt",
+          "sha256": "78b12c3a81360b357002334f0e70ea0e92eebf7a9b358805c03c48484945f3bb",
+          "license": "PSF-2.0"
+        }
+      }
+    }
+  ]
+}

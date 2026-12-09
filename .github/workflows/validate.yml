@@ -41,6 +41,14 @@ jobs:
           node --test .github/scripts/fastflowlm-production.test.mjs
           node .github/scripts/fastflowlm-manifest-check.mjs
 
+      - name: Check Splash manifest and immutable releases
+        env:
+          SPLASH_BASE_REF: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || github.event.before }}
+        run: |
+          ajv validate -s backends/splash-schema.json -d backends/splash-manifest.json --strict=false
+          node --test .github/scripts/splash-manifest.test.mjs
+          node .github/scripts/splash-manifest-check.mjs
+
       - name: Check the unified model catalog and compatible exports
         run: |
           node --test .github/scripts/model-catalog.test.mjs .github/scripts/sync-recommendation-quants.test.mjs

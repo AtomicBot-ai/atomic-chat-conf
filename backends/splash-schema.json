@@ -1,0 +1,226 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Atomic Splash runtime bundles",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "releases"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "releases": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/definitions/release"
+      }
+    }
+  },
+  "definitions": {
+    "version": {
+      "type": "string",
+      "pattern": "^(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)\\.(?:0|[1-9][0-9]*)$"
+    },
+    "size": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "url": {
+      "type": "string",
+      "pattern": "^https://[^/\\s?#]+/[^\\s?#]+$"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "path": {
+      "type": "string",
+      "pattern": "^(?!.*(?:^|/)\\.{1,2}(?:/|$))[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*$"
+    },
+    "release": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "release_id",
+        "engine_version",
+        "minimum_core_version",
+        "adapter_contract_version",
+        "host",
+        "bundle",
+        "entrypoints",
+        "source",
+        "notices"
+      ],
+      "properties": {
+        "release_id": {
+          "type": "string",
+          "pattern": "^splash-[0-9]+\\.[0-9]+\\.[0-9]+-r[1-9][0-9]*$"
+        },
+        "engine_version": {
+          "$ref": "#/definitions/version"
+        },
+        "minimum_core_version": {
+          "$ref": "#/definitions/version"
+        },
+        "adapter_contract_version": {
+          "const": 1
+        },
+        "host": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "os",
+            "arch",
+            "minimum_os_version",
+            "minimum_apple_chip_generation"
+          ],
+          "properties": {
+            "os": {
+              "const": "macos"
+            },
+            "arch": {
+              "const": "arm64"
+            },
+            "minimum_os_version": {
+              "$ref": "#/definitions/version"
+            },
+            "minimum_apple_chip_generation": {
+              "type": "integer",
+              "minimum": 3
+            }
+          }
+        },
+        "bundle": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "url",
+            "sha256",
+            "size",
+            "unpacked_bytes",
+            "archive",
+            "root"
+          ],
+          "properties": {
+            "url": {
+              "$ref": "#/definitions/url"
+            },
+            "sha256": {
+              "$ref": "#/definitions/sha256"
+            },
+            "size": {
+              "$ref": "#/definitions/size"
+            },
+            "unpacked_bytes": {
+              "$ref": "#/definitions/size"
+            },
+            "archive": {
+              "const": "tar.gz"
+            },
+            "root": {
+              "type": "string",
+              "pattern": "^splash-[A-Za-z0-9_.-]+$"
+            }
+          }
+        },
+        "entrypoints": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "release_metadata",
+            "python",
+            "engine",
+            "server_module",
+            "prepare_module",
+            "prepare_function"
+          ],
+          "properties": {
+            "release_metadata": {
+              "$ref": "#/definitions/path"
+            },
+            "python": {
+              "$ref": "#/definitions/path"
+            },
+            "engine": {
+              "$ref": "#/definitions/path"
+            },
+            "server_module": {
+              "const": "server.server"
+            },
+            "prepare_module": {
+              "const": "install.local"
+            },
+            "prepare_function": {
+              "const": "prepare_local_model"
+            }
+          }
+        },
+        "source": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "url",
+            "revision"
+          ],
+          "properties": {
+            "url": {
+              "$ref": "#/definitions/url"
+            },
+            "revision": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{40}$"
+            }
+          }
+        },
+        "notices": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "splash",
+            "third_party",
+            "python"
+          ],
+          "properties": {
+            "splash": {
+              "$ref": "#/definitions/notice"
+            },
+            "third_party": {
+              "$ref": "#/definitions/notice"
+            },
+            "python": {
+              "$ref": "#/definitions/notice"
+            }
+          }
+        }
+      }
+    },
+    "notice": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "sha256",
+        "license"
+      ],
+      "properties": {
+        "path": {
+          "$ref": "#/definitions/path"
+        },
+        "sha256": {
+          "$ref": "#/definitions/sha256"
+        },
+        "license": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}
