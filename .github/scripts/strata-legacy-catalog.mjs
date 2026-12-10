@@ -13,5 +13,7 @@ export function withoutStrata(catalog) {
   delete data.collections['strata-models']
   delete data.collections['strata-cuda-models']
   delete data.collections['strata-profile-models']
+  // Splash is optional and was added after the legacy snapshot.
+  delete data.collections['splash-models']
   return data
 }
