@@ -3369,11 +3369,10 @@ before its own release.
 `backends/splash-manifest.json` describes standalone Splash bundles for Apple
 Silicon. Release IDs bind the upstream bytes, launch paths, compatibility
 requirements, and adapter contract. Splash 1.8.0 requires native arm64, Apple M3
-or newer, and macOS 26.4 or newer. The first candidate uses adapter contract 1
-and targets core 0.25.0. Confirm the core version against the paired candidate
-before publishing.
+or newer, and macOS 26.4 or newer. Release `splash-1.8.0-r1` uses adapter
+contract 1 and requires core 0.25.0 or newer.
 
-The 1.8.0 candidate uses the exact upstream
+The 1.8.0 bundle uses the exact upstream
 [`splash-1.8.0-arm64-macos26.tar.gz`](https://github.com/incoai/splash/releases/tag/1.8.0).
 Core verifies its size and SHA-256 before extraction and resolves the relative
 launch paths inside the extracted directory. The regular-file byte count
