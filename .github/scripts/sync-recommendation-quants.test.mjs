@@ -58,13 +58,13 @@ test('syncs only selected GGUF models once, preserving choices and pinned file e
   assert.deepEqual(again.catalog, result.catalog)
 })
 
-test('an unrelated HF commit and a partially published or changed file plan preserve the previous catalog', async () => {
+test('ignores unrelated commits and partial new uploads, rejects unsafe metadata', async () => {
   const pinned = file('q4.gguf')
   for (const [siblings, expectedWarnings] of [
     [[pinned, file('README.md')], 0],
-    [[pinned, file('model-00002-of-00002.gguf')], 1],
-    [[file('new.gguf')], 1],
-    [[{ ...pinned, lfs: { size: 100, sha256: 'd'.repeat(64) } }, file('new.gguf')], 1],
+    [[pinned, file('model-00002-of-00002.gguf')], 0],
+    [[file('mmproj-F16.gguf')], 1],
+    [[file('q4-00002-of-00002.gguf')], 1],
     [[pinned, { rfilename: 'new.gguf', size: 100 }], 1],
     [[pinned, file('../new.gguf')], 1]
   ]) {
@@ -95,4 +95,169 @@ test('one unavailable repository does not block a healthy staff pick', async () 
   assert.equal(warnings.length, 1)
   assert.deepEqual(result.catalog.models.R, model)
   assert.equal(result.catalog.models.other.definition.revision, head)
+})
+
+test('standalone and split GGUFs with the same Hub ID keep the pinned layout, defaulting to standalone', async () => {
+  const single = 'quality.gguf'
+  const split = ['quality-00001-of-00002.gguf', 'quality-00002-of-00002.gguf']
+  for (const [pinned, expected] of [
+    [[], [single]],
+    [[single], []],
+    [split, []]
+  ]) {
+    const input = structuredClone(catalog)
+    input.models.R.files.push(...pinned.map((path) => ({ path, size: 100, sha256: hash })))
+    const siblings = [single, 'q4.gguf', ...split].map(file)
+    const result = await syncQuants(input, async () => ({ sha: head, siblings }), assert.fail)
+    assert.deepEqual(
+      result.catalog.models.R.files.slice(input.models.R.files.length).map((f) => f.path),
+      expected
+    )
+  }
+})
+
+test('a replaced Atomic Engine weight retains the verified release pin while another model advances', async () => {
+  const input = structuredClone(catalog)
+  input.collections['atomic-engine-models'] = { entries: [{ model: 'R', variant: 'engine' }] }
+  input.models.other.definition.model_name = 'owner/S'
+  input.collections['staff-picks'].entries.push({ model: 'other' })
+  const get = async (repo, revision) => {
+    if (revision) {
+      assert.equal(repo, 'owner/R')
+      assert.equal(revision, old)
+      return { sha: old, siblings: [file('q4.gguf')] }
+    }
+    const siblings = repo === 'owner/R' ? [file('replacement.gguf')] : [file('q4.gguf'), file('new.gguf')]
+    return { sha: head, siblings }
+  }
+  const result = await syncQuants(input, get, assert.fail)
+  assert.deepEqual(result.catalog.models.R, model)
+  assert.equal(result.catalog.models.other.definition.revision, head)
+  for (const invalidPin of [
+    { sha: head, siblings: [file('q4.gguf')] },
+    { sha: old, siblings: [] },
+    { sha: old, siblings: [{ ...file('q4.gguf'), lfs: { size: 100, sha256: 'd'.repeat(64) } }] }
+  ]) {
+    const warnings = []
+    await syncQuants(
+      input,
+      (repo, revision) => (revision ? invalidPin : get(repo)),
+      (msg) => warnings.push(msg)
+    )
+    assert.equal(warnings.length, 1)
+  }
+})
+
+test('re-discovers a recommended quant across splits, resharding, merges and replacements', async () => {
+  const name = 'weights-Q4_K_M'
+  const single = name + '.gguf'
+  const input = structuredClone(catalog)
+  input.models.R.files = [{ ...model.files[0], path: single, model_id: 'owner/original-Q4_K_M' }]
+  const projector = 'mmproj-F16.gguf'
+  input.models.R.files.push({ path: projector, size: 100, sha256: hash })
+  const refs = input.collections.recommended.tiers.small
+  refs[0].projector_variant = 'vision'
+  input.models.R.variants.vision = { quant: 'F16' }
+  let current = input
+  let evidence = {
+    models: [
+      { repo: 'owner/R', revision: old, quants: [{ pin: 'Q4_K_M', files: [] }], projectors: [{ pin: 'F16' }] }
+    ]
+  }
+  for (const [step, count] of [2, 3, 1, 1].entries()) {
+    const paths =
+      count === 1
+        ? [single]
+        : Array.from({ length: count }, (_, i) => `${name}-0000${i + 1}-of-0000${count}.gguf`)
+    const sha = String(step + 1).repeat(40)
+    const siblings = [
+      file(projector),
+      ...paths
+        .map((path) => ({
+          rfilename: path,
+          lfs: { size: 50 + step, sha256: String(step).repeat(64) }
+        }))
+        .reverse()
+    ]
+    const get = async () => ({ sha, siblings })
+    const result = await syncQuants(current, get, assert.fail, evidence)
+    const weights = result.catalog.models.R.files.filter((f) => f.path !== projector)
+    assert.equal(result.refreshed, 1)
+    assert.deepEqual(
+      weights.map((f) => f.path),
+      paths
+    )
+    assert.ok(weights.every((f) => f.model_id === 'owner/original-Q4_K_M' && !('lazy_tensor_bytes' in f)))
+    assert.equal(result.catalog.models.R.definition.revision, sha)
+    const [proof] = result.evidence.models
+    assert.deepEqual(
+      proof.quants[0].files,
+      weights.map(({ path, size, sha256 }) => ({ path, size, sha256 }))
+    )
+    assert.equal(proof.revision, sha)
+    assert.equal(proof.projectors[0].sha256, hash)
+    const again = await syncQuants(result.catalog, get, assert.fail, result.evidence)
+    assert.equal(again.refreshed, 0)
+    assert.deepEqual(again.catalog, result.catalog)
+    current = result.catalog
+    evidence = result.evidence
+  }
+
+  for (const siblings of [[file(projector), file('another.gguf')], [file(single)]]) {
+    const warnings = []
+    const result = await syncQuants(
+      current,
+      async () => ({ sha: head, siblings }),
+      (message) => warnings.push(message),
+      evidence
+    )
+    assert.match(warnings[0], /selected (projector|quant).*disappeared/)
+    assert.deepEqual(result.catalog, current)
+    assert.deepEqual(result.evidence, evidence)
+  }
+})
+
+test('applies pure removals and changed bytes without requiring a new path', async () => {
+  const input = structuredClone(catalog)
+  input.models.R.files.push({ path: 'retired.gguf', size: 100, sha256: hash })
+  const result = await syncQuants(
+    input,
+    async () => ({ sha: head, siblings: [file('q4.gguf')] }),
+    assert.fail
+  )
+  assert.equal(result.refreshed, 1)
+  assert.equal(result.added, 0)
+  assert.deepEqual(result.catalog.models.R.files, model.files)
+  assert.notEqual(result.catalog.updated_at, input.updated_at)
+})
+
+test('refreshes the recommendation independently of the release card for the same repository', async () => {
+  const input = structuredClone(catalog)
+  input.collections['atomic-engine-models'] = { entries: [{ model: 'other', variant: 'engine' }] }
+  const result = await syncQuants(
+    input,
+    async () => ({
+      sha: head,
+      siblings: [file('q4-00001-of-00002.gguf'), file('q4-00002-of-00002.gguf')]
+    }),
+    assert.fail
+  )
+  assert.equal(result.catalog.models.R.definition.revision, head)
+  assert.deepEqual(result.catalog.models.other, model)
+})
+
+test('publishes the complete layout when HF also lists parts of a different generation', async () => {
+  const shards = ['q4-00001-of-00002.gguf', 'q4-00002-of-00002.gguf']
+  const result = await syncQuants(
+    catalog,
+    async () => ({
+      sha: head,
+      siblings: [...shards, 'q4-00001-of-00003.gguf'].reverse().map(file)
+    }),
+    assert.fail
+  )
+  assert.deepEqual(
+    result.catalog.models.R.files.map((file) => file.path),
+    shards
+  )
 })

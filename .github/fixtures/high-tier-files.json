@@ -48,7 +48,7 @@
     },
     {
       "repo": "AtomicChat/gemma-4-31B-it-GGUF",
-      "revision": "75b61659856071aeddae66f05b08eec509b91acc",
+      "revision": "10cb31a85e9296c59dbf9017e308fa8b5634bd72",
       "quants": [
         {
           "pin": "Q4_K_M",
@@ -239,15 +239,20 @@
     },
     {
       "repo": "AtomicChat/Qwen4-35B-A3B-GGUF",
-      "revision": "ff74f23a1e0fba9f1c1e85a26db05fd56d7e9c55",
+      "revision": "bb40ef2c0b76d81df43724f2b0e3477badaee437",
       "quants": [
         {
           "pin": "Q4_K_M",
           "files": [
             {
-              "path": "Qwen4-35B-A3B-AD-Q4_K_M.gguf",
-              "size": 38576714016,
-              "sha256": "9afff24ac4f94c61e651919bf5344e4a846a501410580dde046f3ab27a5fd3e4"
+              "path": "Qwen4-35B-A3B-AD-Q4_K_M-00001-of-00002.gguf",
+              "size": 23813742880,
+              "sha256": "2bc1bb62de91bc422574c00164461c5cce2601058a80bcbafc74fc81bb782b3a"
+            },
+            {
+              "path": "Qwen4-35B-A3B-AD-Q4_K_M-00002-of-00002.gguf",
+              "size": 14080315584,
+              "sha256": "4efe6316660dd33f098820555c7f94b5c4d8c895421185b228314be08c8fd651"
             }
           ]
         },
@@ -256,8 +261,8 @@
           "files": [
             {
               "path": "Qwen4-35B-A3B-AD-Q6_K.gguf",
-              "size": 54142177568,
-              "sha256": "19b44b986064b65b1f0a50d46d64d6d686b4ff83f2774e8061be3adaa1234b0c"
+              "size": 53459521824,
+              "sha256": "3f5ee0e0bb06a4e4b5fd20c8e22123bc78d9cd3489068aa910a3efdd2fd0e11a"
             }
           ]
         },
@@ -266,8 +271,8 @@
           "files": [
             {
               "path": "Qwen4-35B-A3B-Q8_0-00001-of-00002.gguf",
-              "size": 38232744032,
-              "sha256": "d2723a46a39ce2bedd3f047a9e368bc7607b3be661f12cd1949eb43e5f24536d"
+              "size": 37550088288,
+              "sha256": "ee4abadc5b578210df11e90137e9e5bab2c853e34c09c0ed8649290d44fbd861"
             },
             {
               "path": "Qwen4-35B-A3B-Q8_0-00002-of-00002.gguf",
@@ -322,15 +327,20 @@
     },
     {
       "repo": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
-      "revision": "ba0c5c9d155d34392e68273e50d182deee651f1d",
+      "revision": "95e7771c7eddf10c46201b6f425bf03d353b175c",
       "quants": [
         {
           "pin": "Q4_K_M",
           "files": [
             {
-              "path": "Qwen4-35B-A3B-Uncensored-AD-Q4_K_M.gguf",
-              "size": 38576714016,
-              "sha256": "3081f7e216cc65e1d07073a7df90917a175cc1d36a00b6f2aac5676d2d3ec683"
+              "path": "Qwen4-35B-A3B-Uncensored-AD-Q4_K_M-00001-of-00002.gguf",
+              "size": 24496398624,
+              "sha256": "783b5d4598a9ee4f171f9a5d72396ec992c4f76d076c804d22f149a438d9aace"
+            },
+            {
+              "path": "Qwen4-35B-A3B-Uncensored-AD-Q4_K_M-00002-of-00002.gguf",
+              "size": 14080315584,
+              "sha256": "4efe6316660dd33f098820555c7f94b5c4d8c895421185b228314be08c8fd651"
             }
           ]
         },
@@ -339,13 +349,13 @@
           "files": [
             {
               "path": "Qwen4-35B-A3B-Uncensored-AD-Q6_K-00001-of-00002.gguf",
-              "size": 44791266816,
-              "sha256": "0de606d6c622fb7ebc0b4e74eb2c399a9906a186cf9937c1cdd440a0b19d5a25"
+              "size": 32381690144,
+              "sha256": "13f19f2dbdaba7670647ff5694bc2d2ffe31a900cc7cf32595bb16d05a7f66bd"
             },
             {
               "path": "Qwen4-35B-A3B-Uncensored-AD-Q6_K-00002-of-00002.gguf",
-              "size": 9350910976,
-              "sha256": "b0506541f9047ddbf5ab21ee180814ddbe436e052317e28b19ec96930757e5de"
+              "size": 21760487616,
+              "sha256": "537fac733dd303202d4d13e517fd27eb0726b4e6452a45ae6540fa5db067ba0e"
             }
           ]
         },
@@ -354,13 +364,13 @@
           "files": [
             {
               "path": "Qwen4-35B-A3B-Uncensored-Q8_0-00001-of-00002.gguf",
-              "size": 44911526656,
-              "sha256": "bd743b3b5e435820f241c6e7cfe049d4e0af2f297e3051c02c1ffb7fa442def3"
+              "size": 38232744224,
+              "sha256": "dc98531bed31b3c1f89fa92e7efd883c13f53eab590409213b9f59ac1355440e"
             },
             {
               "path": "Qwen4-35B-A3B-Uncensored-Q8_0-00002-of-00002.gguf",
-              "size": 15081705184,
-              "sha256": "09fdad04ff92f07e5acac8cdf9824e214c79d14ec5c2467419ee0df0cc12cfb8"
+              "size": 21760487616,
+              "sha256": "537fac733dd303202d4d13e517fd27eb0726b4e6452a45ae6540fa5db067ba0e"
             }
           ]
         }

@@ -12,3 +12,7 @@
 - Worktree preference: none. Work on branch `change/<change-id>` in place.
 - Verify with: `make validate`.
 - Bug fixes and small edits in this repository alone need no OpenSpec change.
+
+## Atomic Engine releases
+
+Follow the [Atomic Engine release procedure](README.md#releasing-an-atomic-engine-revision) when changing engine artifacts, GPU support, launch options or qualified weights. Publish each change under a fresh revision. The procedure covers per-target qualification and withdrawing a tag that clients have cached with conflicting metadata.

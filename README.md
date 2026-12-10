@@ -3526,10 +3526,8 @@ For offline schema tests, set `AJV_CLI` to an installed
 ### Atomic Engine
 
 The Hub collection `atomic-engine-models` references exact GGUF files on two AtomicChat cards.
-In r3, Qwen4 35B A3B offers AD-IQ2_XS, AD-IQ3_S and AD-Q4_K_M-Compact.
-Qwen4 35B A3B Uncensored offers AD-IQ2_XS and AD-IQ3_S. Both Uncensored files
-have the same tokenizer, architecture metadata and tensor names, shapes and types
-as their corresponding base quants. Each has its own immutable file hash.
+The release manifest lists the quants qualified for each target. Base and
+Uncensored weights have separate file hashes.
 The Hub filter takes its other GGUF choices from the `strata-poly` families
 in the setup catalog of the pinned Atomic Engine release. A split weight set
 counts as one choice. Prefer an AtomicChat release of the same checkpoint and
@@ -3537,12 +3535,32 @@ quant when its weight layout matches the loader. Use the discovery variant's
 `files` list when a shared repository also contains other weights.
 Keep the upstream source for sizes with a different layout. The Run action
 and release generator use only `atomic-engine-models`.
-Publish a qualified build by appending a release to
-[the manifest](backends/atomic-engine-manifest.json) following
-[the release schema](backends/atomic-engine-schema.json). An empty list means no download is offered.
 
-Use a new immutable `atomic-vMAJOR.MINOR.PATCH-rN` tag in
-`AtomicBot-ai/atomic-engine` for every rebuild. For each tested platform,
+#### Releasing an Atomic Engine revision
+
+1. **Allocate a fresh tag.** Use the next unused `atomic-vMAJOR.MINOR.PATCH-rN`
+   in `AtomicBot-ai/atomic-engine`. The tag identifies the entire release record,
+   including its assets, GPU list, driver floor, launch flags and weight hashes.
+   Changing any of these takes a new revision, even when reusing identical binaries.
+   Check the engine's release history as withdrawn tags may be absent from the
+   current config. Publish the release assets under the new tag before advertising it.
+2. **Prepare and qualify the candidate** for each target as described below.
+3. **Publish the config** by adding the new record at the head of `releases`
+   in the [production manifest](backends/atomic-engine-manifest.json) following
+   the [release schema](backends/atomic-engine-schema.json). Keep
+   existing records intact for clients that still select an older compatible
+   build. For a tag with conflicting published metadata, use the withdrawal
+   procedure below in the same PR.
+4. **Verify the rollout.** Run `make validate`. Compare the candidate with the
+   cached manifests as described below and check which tag a supported host
+   selects on each target. After merging to `main`, check the list at the
+   [URL used by the desktop client](https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-conf/main/backends/atomic-engine-manifest.json).
+   In **Inference engines → Check for updates**, an eligible client with the
+   previous build active should offer the new tag.
+
+##### Preparing the artifacts and support matrix
+
+For each tested platform,
 pin one asset by filename, size and SHA-256. A self-contained executable can
 be published directly (use the same filename for `engine.name` and `executable`).
 For CUDA libraries or Metal resources, publish a zip or tar.gz and set
@@ -3557,14 +3575,30 @@ core adapter.
 Select the tested GPU architectures and minimum CUDA driver. Supply native
 argv with separate `{weights}` and `{context}` arguments. The core adds
 `mtp_args` when MTP is enabled and optional `mtp_off_args` when disabled.
-For the r2 CLI, prepare a candidate with
+For a compatible CLI, prepare a candidate with
 `node .github/scripts/prepare-atomic-engine.mjs /path/to/manifest.json <tag-commit>`.
 Use the index from the engine release. The command prints a candidate for the
-three targets qualified on r1. CUDA applies its native defaults, Metal uses
+targets of the newest published release. It copies `gpu_architectures` and
+`minimum_driver` for each target from that release. Compare each generated variant with the
+last production release and the qualification results for the new archive.
+
+| Target | Architectures in r4 | Minimum CUDA driver in r4 |
+| --- | --- | --- |
+| `macos-arm64-metal` | `apple-gpu` | — |
+| `windows-x86_64-cuda13` | `sm_86`, `sm_89`, `sm_120` | `580.65` |
+| `linux-x86_64-cuda13` | `sm_120` | `580.65` |
+
+Keep the Uncensored `AD-Q4_K_M` file from the Atomic Engine Hub card in each
+successor's quant list. Verify its weight pins and native load on the target
+during release qualification. Qualify Windows and Linux GPU lists independently.
+
+CUDA applies its native defaults, Metal uses
 its fast path and explicit MTP flags. Verify each target and quant before
 adding the candidate to the public manifest. For each tested Qwen4 quant, set
 its catalog repository in `model_repo` and copy the size and
 SHA-256 of every GGUF shard in filename order from the canonical card.
+Verify that each part downloads anonymously from the pinned revision and
+that the target can load the complete set.
 Set `context_length` to the largest supported window for that build and quant.
 The core selects an automatic window from 16,384 tokens up to this limit using
 device memory, resident weights and the Qwen4 KV cache. Older, smaller limits
@@ -3574,4 +3608,38 @@ Enable tools, reasoning and MTP after qualification on the target. Publish a new
 release entry to expand its allowed quants. To add another model using the same
 Qwen4 tokenizer and chat format, add its GGUF card to `atomic-engine-models`
 and pin its tested quants in the release. Another tokenizer or chat format
-requires a corresponding core adapter. Run `make validate` before publishing.
+requires a corresponding core adapter.
+
+##### Withdrawing a conflicting revision
+
+Core compares every tag shared by its cached manifest and the incoming
+manifest. A change to one shared record makes it fall back to the cached
+manifest on every platform. Users can see **Up to date** on an older build
+even if only the Windows GPU list changed.
+
+If two versions of a tag reached production, offer its qualified replacement
+and remove the **entire** conflicting object from `releases` in the same
+config change. If the replacement is already listed, remove just the
+conflicting object. Leave the upstream tag, release assets and local
+installations in place. Keep the withdrawn tag out of future manifests.
+
+For the successor to r4, add the qualified new revision and withdraw
+`atomic-v0.1.66-r4` together. Multiple r4 records reached clients.
+The r3 withdrawal in [PR #70](https://github.com/AtomicBot-ai/atomic-chat-conf/pull/70)
+shows the case where the replacement was already published.
+
+Check every historical snapshot that contained a different version of the
+withdrawn tag, plus the current production snapshot. From the repository root,
+set `cached_commit` to each published config commit in turn. For the r4
+transition, include `e8ed779`, `b7d994f` and `3ce7af5`. This checks that
+all tags retained from that snapshot have identical records.
+
+```sh
+manifest=backends/atomic-engine-manifest.json
+git show "${cached_commit}:$manifest" > /tmp/atomic-engine-previous.json &&
+  jq -e --slurpfile previous /tmp/atomic-engine-previous.json '
+    .releases as $next |
+    all($previous[0].releases[]; . as $old |
+      all($next[] | select(.tag == $old.tag); . == $old))
+  ' "$manifest"
+```

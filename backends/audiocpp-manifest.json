@@ -1,82 +1,82 @@
 {
   "$schema": "./audiocpp-schema.json",
-  "updated_at": "2026-12-01T08:46:12Z",
+  "updated_at": "2026-12-10T08:26:03Z",
   "upstream_repo": "AtomicBot-ai/audio.cpp",
-  "tag_name": "v0.9.7-aa5e900f",
+  "tag_name": "v0.9.8-a078539c",
   "download_base": "https://github.com/AtomicBot-ai/atomic-chat-conf/releases/download",
   "assets": [
     {
       "backend": "linux-cpu-arm64",
-      "name": "audio-v0.9.7-bin-linux-cpu-arm64.zip",
-      "sha256": "9c7b0e7d4a1e3efe28324577e3e1a184d50b30020c107afca2f6294c1709fb60",
-      "size": 50496041
+      "name": "audio-v0.9.8-bin-linux-cpu-arm64.zip",
+      "sha256": "6d747cd4840dc87b29a47b616c6014603ba986babe2b60986a3665f5ec52746a",
+      "size": 54054235
     },
     {
       "backend": "linux-cpu-x64",
-      "name": "audio-v0.9.7-bin-linux-cpu-x64.zip",
-      "sha256": "46ad16ac5ca4ec09e73487527e765653dec92e6d1fe8e468d11d21f164a889c0",
-      "size": 60351014
+      "name": "audio-v0.9.8-bin-linux-cpu-x64.zip",
+      "sha256": "0ba4f4800007a5a45555e0296f80dfdec24086c7c9c92eb381424daae803ecb2",
+      "size": 64274488
     },
     {
       "backend": "linux-cuda13-arm64",
-      "name": "audio-v0.9.7-bin-linux-cuda13-arm64.zip",
-      "sha256": "074b12de714faf8bb6a8540dcd72f60d33a52582a2fde568e5894152e9abb73a",
-      "size": 851030313
+      "name": "audio-v0.9.8-bin-linux-cuda13-arm64.zip",
+      "sha256": "3fd4cc9e01f1852b36e3191a19eef8e7ad0b21efcab8f9d30535544b740900fd",
+      "size": 854691676
     },
     {
       "backend": "linux-vulkan-x64",
-      "name": "audio-v0.9.7-bin-linux-vulkan-x64.zip",
-      "sha256": "05d493953e4d64bffddef2b282e36173999da8044e8712bed2e4aa526512d7c1",
-      "size": 73947432
+      "name": "audio-v0.9.8-bin-linux-vulkan-x64.zip",
+      "sha256": "b9c0f055b9303be01240b7105ce681cdce167c489d1c316cec03705dbeb9fceb",
+      "size": 77870175
     },
     {
       "backend": "macos-arm64",
-      "name": "audio-v0.9.7-bin-macos-arm64.zip",
-      "sha256": "0f959c44adce6f76dc39a0c33faa2023e87bc4199601d372d450ac962bb051fa",
-      "size": 80166700
+      "name": "audio-v0.9.8-bin-macos-arm64.zip",
+      "sha256": "1047675fae03e4af2e0ca971e2a0519d454020f94c6ce550f85a8438d1e8b69b",
+      "size": 86002955
     },
     {
       "backend": "win-cpu-arm64",
-      "name": "audio-v0.9.7-bin-win-cpu-arm64.zip",
-      "sha256": "1542e9bfb496ca70ed194fcc55761c4c24b620e8e9d70839b18907f5abb1b100",
-      "size": 36828763
+      "name": "audio-v0.9.8-bin-win-cpu-arm64.zip",
+      "sha256": "72128ce569eaa0397d6161cb486b1821261602fd9f272e35933dd0c1495256af",
+      "size": 39726690
     },
     {
       "backend": "win-cpu-x64",
-      "name": "audio-v0.9.7-bin-win-cpu-x64.zip",
-      "sha256": "868b4af0599bcbe955e874f520a2e49dc3d512445667c519d153c8ae7db821d4",
-      "size": 34929675
+      "name": "audio-v0.9.8-bin-win-cpu-x64.zip",
+      "sha256": "6659b54c8fc4287a500c950d80c7261e56d225b8c08e5f1933ee54b057a3eadb",
+      "size": 37110389
     },
     {
       "backend": "win-cuda12-x64",
-      "name": "audio-v0.9.7-bin-win-cuda12-x64.zip",
-      "sha256": "c8e87d5c9b172378229e53ee4882c33fb7b52d04704457f3461a250093f41fd0",
-      "size": 145977444
+      "name": "audio-v0.9.8-bin-win-cuda12-x64.zip",
+      "sha256": "b5677efc0371e5984e6d3e9d5aa05f348e917f04c0142d22fa57f929ea797e0e",
+      "size": 148218486
     },
     {
       "backend": "win-cuda13-arm64",
-      "name": "audio-v0.9.7-bin-win-cuda13-arm64.zip",
-      "sha256": "8349cec504d9cbfb52d8c35d47196bf1469ac56e2865f7a7a8d26185f485f375",
-      "size": 233607807
+      "name": "audio-v0.9.8-bin-win-cuda13-arm64.zip",
+      "sha256": "5f5b30553ab54dda7361d2019ce1d7aa6362ad2b07abd491df8d2f3bdbabc9a1",
+      "size": 236490399
     },
     {
       "backend": "win-cuda13-x64",
-      "name": "audio-v0.9.7-bin-win-cuda13-x64.zip",
-      "sha256": "2fff1d97db784279a2f738add6cda6038f86350fe20feffca5f28eb752fba6b2",
-      "size": 718334984
+      "name": "audio-v0.9.8-bin-win-cuda13-x64.zip",
+      "sha256": "8ad58cca3236695e0b948d7292dab67415d279798070f512b0405149aea811f8",
+      "size": 720583956
     },
     {
       "backend": "win-cudart-cu12",
-      "name": "audio-v0.9.7-cudart-win-cu12-x64.zip",
+      "name": "audio-v0.9.8-cudart-win-cu12-x64.zip",
       "sha256": "1dddc44895c1e33117fd777c4897f734962270c80e40735b9fa4f7d67472a118",
       "size": 750681117,
       "companion": true
     },
     {
       "backend": "win-vulkan-x64",
-      "name": "audio-v0.9.7-bin-win-vulkan-x64.zip",
-      "sha256": "0fabb28dda4593c5de395241aaf3089490ef32f9a6b803c450473c889f7d0485",
-      "size": 51194666
+      "name": "audio-v0.9.8-bin-win-vulkan-x64.zip",
+      "sha256": "4ae6a3a69de6cc7728cba9df8b2bd67af577cc8b67712485be5d2150a28999b8",
+      "size": 53375003
     }
   ]
 }

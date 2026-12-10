@@ -58,7 +58,9 @@ export function prepareAtomicEngine(index, revision, catalog, previous) {
   )
     throw new Error('Expected a new stable release index and its tag commit')
 
-  const template = previous.releases.find((r) => r.tag === 'atomic-v0.1.66-r1')
+  // Production publishes the newest qualified support matrix first.
+  const template = previous.releases[0]
+  if (!template) throw new Error('Missing published Atomic Engine release template')
   const pins = catalogQuants(catalog)
   const variants = template.variants.map((base) => {
     const rows = index.artifacts.filter((a) => a.target === base.target)
