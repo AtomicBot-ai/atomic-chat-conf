@@ -1,6 +1,15 @@
 import { safePath } from './strata-manifest-check.mjs'
 
 const SHA = /^[a-f0-9]{64}$/, COMMIT = /^[a-f0-9]{40}$/
+const qwen4Kind = 'strata-qwen4-v2'
+const qwen4Profile = 'qwen4-ud-q4-k-xl'
+const qwen4Hosts = new Set(['macos-arm64-metal', 'windows-x64-cuda13', 'linux-x64-cuda13'])
+export const strataCollections = {
+  'strata-models': 'strata',
+  'strata-cuda-models': 'strata-cuda',
+  'strata-profile-models': 'strata-profile',
+  'strata-qwen4-v2-models': qwen4Kind,
+}
 const recipes = { qwen38: { weights: 2, drafting: 'dflash2', roles: { vision: 'vision', drafter: 'drafter', drafter_config: 'drafter-config', draft_vocab: 'draft-vocab', expert_profile: 'expert-profile' } }, qwen36: { weights: 1, drafting: 'mtp-embedded', roles: { vision: 'vision', drafter_embedded_in: 'weights' } }, deepseek41: { weights: 4, drafting: 'dspark', roles: { vision: 'vision', drafter: 'drafter', engram: 'engram', engram_metadata: 'engram-metadata', expert_profile: 'expert-profile' } } }
 
 const cudaProfiles = {
@@ -57,8 +66,10 @@ const packFiles = [
 ]
 
 export function validateStrataModel(model, candidate) {
-  const d = model.definition, recipe = recipes[d?.family]
-  if (!['strata', 'strata-cuda', 'strata-profile'].includes(model.kind) || model.format !== 'strata' || !recipe || d.preparation_recipe_id !== `strata-${d.family}-v1` || d.preparation_abi !== 'strata-v1') throw new Error('Invalid Strata recipe/format')
+  const d = model.definition
+  const qwen4 = d?.family === 'qwen4'
+  const recipe = qwen4 ? { weights: 2, drafting: 'none', roles: {} } : recipes[d?.family]
+  if (!Object.values(strataCollections).includes(model.kind) || qwen4 !== (model.kind === qwen4Kind) || model.format !== 'strata' || !recipe || d.preparation_recipe_id !== `strata-${d.family}-v1` || d.preparation_abi !== 'strata-v1') throw new Error('Invalid Strata recipe/format')
   if (!model.variants?.[d.variant_id]) throw new Error('Missing Strata variant')
   const sources = new Map(), files = new Map(), paths = new Set()
   for (const s of d.sources ?? []) {
@@ -74,8 +85,14 @@ export function validateStrataModel(model, candidate) {
   const inputs = d.inputs ?? {}, referenced = new Set()
   const profileId = d.profile_id ?? d.variant_id
   const profile = Object.hasOwn(cudaProfiles, profileId) ? cudaProfiles[profileId] : undefined
-  if ((d.profile_id !== undefined) !== (model.kind === 'strata-profile')) throw new Error('Invalid Strata entry profile')
-  if (model.kind === 'strata-profile') {
+  if (!qwen4 && (d.profile_id !== undefined) !== (model.kind === 'strata-profile')) throw new Error('Invalid Strata entry profile')
+  if (qwen4) {
+    if (profileId !== qwen4Profile || d.capabilities?.vision !== false ||
+        !Array.isArray(d.compatible_variants) || !d.compatible_variants.length ||
+        d.compatible_variants.some(id => !qwen4Hosts.has(id))) {
+      throw new Error('Invalid Qwen4 recipe, profile or host')
+    }
+  } else if (model.kind === 'strata-profile') {
     const family = profile?.family ?? (Object.hasOwn(baseProfiles, profileId) ? baseProfiles[profileId] : undefined)
     if (typeof d.profile_id !== 'string' || family !== d.family) throw new Error('Unknown or incompatible Strata profile')
   } else if (Boolean(profile) !== (model.kind === 'strata-cuda')) throw new Error('Invalid Strata entry kind')
@@ -83,7 +100,9 @@ export function validateStrataModel(model, candidate) {
   const drafting = profile?.drafting ?? recipe.drafting
   const weightCount = profile?.weights ?? recipe.weights
   const splitCount = weightCount + Number(profile?.externalEngram ?? false)
-  const roles = drafting !== 'none'
+  const roles = qwen4
+    ? recipe.roles
+    : drafting !== 'none'
     ? { ...recipe.roles, ...(profile?.externalEngram ? { engram_metadata: 'weights' } : {}) }
     : profile?.readyPack
       ? { vision: 'vision', ple: 'ple', embedding: 'embedding', expert_profile: 'expert-profile' }
@@ -134,7 +153,9 @@ export function validateStrataModel(model, candidate) {
 // Keep the expanded profiles outside the collection understood by older Strata readers.
 export function projectStrata(catalog, candidate) {
   const seen = new Set(), models = []
-  for (const [name, kind] of [['strata-models', 'strata'], ['strata-cuda-models', 'strata-cuda'], ['strata-profile-models', 'strata-profile']]) {
+  for (const [name, kind] of Object.entries(strataCollections)) {
+    // The historical candidate predates the versioned Qwen4 build feed.
+    if (candidate && kind === qwen4Kind && !candidate.variants.some(v => v.families.includes('qwen4'))) continue
     const collection = catalog.collections?.[name]
     if (!collection) continue
     if (collection.header?.schema_version !== 1 || !Array.isArray(collection.entries)) throw new Error('Invalid Strata collection')
@@ -147,7 +168,7 @@ export function projectStrata(catalog, candidate) {
     }
   }
   const originals = new Map(models.filter(d => !d.profile_id).map(d => [d.variant_id, d]))
-  for (const d of models.filter(d => d.profile_id)) {
+  for (const d of models.filter(d => d.profile_id && d.family !== 'qwen4')) {
     const original = originals.get(d.profile_id)
     if (!original || d.compatible_variants.some(host => !original.compatible_variants.includes(host))) throw new Error('Unsupported host for Strata profile')
   }

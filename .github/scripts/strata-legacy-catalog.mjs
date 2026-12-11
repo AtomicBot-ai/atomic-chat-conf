@@ -1,8 +1,10 @@
+import { strataCollections } from './strata-catalog.mjs'
+
 export function withoutStrata(catalog) {
   const data = structuredClone(catalog)
   for (const [id, model] of Object.entries(data.models))
     if (
-      ['strata', 'strata-cuda', 'strata-profile'].includes(model.kind) ||
+      Object.values(strataCollections).includes(model.kind) ||
       (model.kind === 'auxiliary' && ['dspark', 'lora'].includes(model.definition.method))
     )
       delete data.models[id]
@@ -10,9 +12,7 @@ export function withoutStrata(catalog) {
   delete data.collections['atomic-engine-models']
   delete data.models['chat:AtomicChat/Qwen4-35B-A3B-GGUF'].variants['atomic-engine']
   delete data.models['chat:AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF'].variants['atomic-engine']
-  delete data.collections['strata-models']
-  delete data.collections['strata-cuda-models']
-  delete data.collections['strata-profile-models']
+  for (const name of Object.keys(strataCollections)) delete data.collections[name]
   // Splash is optional and was added after the legacy snapshot.
   delete data.collections['splash-models']
   return data

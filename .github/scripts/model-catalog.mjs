@@ -1,6 +1,6 @@
 // The only editable model data is models/catalog.json. Legacy files are projections.
 import { validateFastflowlm, projectFastflowlm } from './fastflowlm-models.mjs'
-import { validateStrataModel, projectStrata } from './strata-catalog.mjs'
+import { validateStrataModel, projectStrata, strataCollections } from './strata-catalog.mjs'
 import { validateSplashCatalog } from './splash-catalog.mjs'
 export const COLLECTION_FIELDS = {
   audio: 'models', 'atomic-prism-models': 'families', 'staff-picks': 'picks', diffusion: 'families', embedding: 'models', decision: 'models',
@@ -26,7 +26,7 @@ export function validateCatalog(catalog, options) {
   for (const [id, model] of Object.entries(catalog.models)) {
     if (!id || !record(model) || typeof model.kind !== 'string' || typeof model.format !== 'string' || !record(model.variants) || !record(model.definition)) throw new Error(`Invalid model ${id}`)
     checkSources(model.definition)
-    if (model.kind === 'strata' || model.kind === 'strata-cuda' || model.kind === 'strata-profile') validateStrataModel(model, options?.strataCandidate)
+    if (Object.values(strataCollections).includes(model.kind)) validateStrataModel(model)
     if (model.kind === 'fastflowlm') {
       validateFastflowlm(model, options)
       if (flmVariants.has(model.definition.variant_id)) throw new Error('Duplicate FastFlowLM variant_id')

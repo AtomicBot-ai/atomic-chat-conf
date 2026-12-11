@@ -33,6 +33,30 @@ test('strata-catalog: every file matches independently retained pinned source ev
   }
 })
 
+test('strata-catalog: Qwen4 covers every published target and rejects unsupported hosts', () => {
+  const data = catalog()
+  const item = Object.values(data.models).find(m => m.kind === 'strata-qwen4-v2')
+  const descriptor = item.definition
+  const manifest = read('backends/strata-manifest.v2.json')
+  const variants = new Set(manifest.releases
+    .filter(r => r.preparation_abi === descriptor.preparation_abi)
+    .flatMap(r => r.variants)
+    .filter(v => v.families.includes('qwen4'))
+    .map(v => v.id))
+  assert.deepEqual(new Set(descriptor.compatible_variants), variants)
+  assert.deepEqual(variants, new Set(['macos-arm64-metal', 'windows-x64-cuda13', 'linux-x64-cuda13']))
+
+  assert.deepEqual(projectStrata(data).models.filter(d => d.family === 'qwen4'), [descriptor])
+  const alternate = structuredClone(item)
+  alternate.definition.profile_id = descriptor.variant_id
+  alternate.definition.variant_id = 'qwen4-alternate'
+  alternate.variants = { 'qwen4-alternate': { family: 'qwen4' } }
+  assert.doesNotThrow(() => validateStrataModel(alternate))
+
+  descriptor.compatible_variants.push('linux-x64-cuda12')
+  assert.throws(() => validateStrataModel(item), /Qwen4 recipe, profile or host/)
+})
+
 test('strata-catalog: missing weight shards and drafter inputs cannot become an install plan', () => {
   for (const family of ['qwen38', 'deepseek41']) {
     let model = sample(family), d = model.definition
@@ -72,7 +96,7 @@ test('strata-catalog: Qwen3.6/Metal and DeepSeek/SYCL are rejected before acquis
 test('strata-catalog: wrong recipe/build, absent collection and invalid collection references', () => {
   const model = sample('qwen38'); model.definition.engine_release = 'strata-0.1.58-r1'
   assert.throws(() => validateStrataModel(model, candidate), /model\/build/)
-  const old = catalog(); delete old.collections['strata-models']; delete old.collections['strata-cuda-models']; delete old.collections['strata-profile-models']
+  const old = catalog(); delete old.collections['strata-models']; delete old.collections['strata-cuda-models']; delete old.collections['strata-profile-models']; delete old.collections['strata-qwen4-v2-models']
   assert.deepEqual(projectStrata(old), { schema_version: 1, models: [] })
   const bad = catalog(); bad.collections['strata-models'].entries[0].variant = 'unknown'
   assert.throws(() => projectStrata(bad), /collection reference/)
