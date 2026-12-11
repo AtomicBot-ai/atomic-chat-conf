@@ -17,12 +17,8 @@ run-name: Mirror mlx-server ${{ inputs.tag }} [cid:${{ inputs.candidate_id }}]
 # fork commit the build ran at) and the manifest names this repository. Cores
 # order MLX builds by published_at, which is this release's.
 #
-# A build reaches users through the staging manifest, this workflow's default
-# manifest_path (the candidate slot); then core's engine-candidate (engine=mlx)
-# on the release here; then mlx-approve.yml, which copies the staging manifest
-# that check read into the live one. Callers find this run by
-# `[cid:<candidate_id>]` in its title. Writing the live manifest here directly
-# skips the check.
+# mirror-mlx writes the staging slot. mlx-approve appends the checked staging
+# snapshot and the verified minimum core version to the release catalog.
 
 on:
   workflow_dispatch:
@@ -48,18 +44,17 @@ on:
         default: "3"
         type: string
       publish_manifest:
-        description: "Commit the manifest (see manifest_path) so clients pick the build up"
+        description: "Commit the staging manifest for engine-candidate"
         required: false
         default: true
         type: boolean
       manifest_path:
-        description: "Manifest to write: the staging one (candidate slot, read by engine-candidate), or the live one (emergencies only: skips the check)"
+        description: "Candidate staging slot read by engine-candidate"
         required: false
         default: "backends/mlx-manifest.staging.json"
         type: choice
         options:
           - backends/mlx-manifest.staging.json
-          - backends/mlx-manifest.json
       candidate_id:
         description: "Id the caller finds this run by in its title"
         required: false
@@ -87,6 +82,7 @@ env:
 jobs:
   check:
     name: Check inputs
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -111,12 +107,13 @@ jobs:
         run: |
           set -euo pipefail
           git fetch --quiet --depth=1 origin main
-          LIVE="$(git show FETCH_HEAD:backends/mlx-manifest.json | jq -r .tag_name)"
-          if [ "$LIVE" = "$RELEASE_TAG" ]; then
-            echo "::error::$RELEASE_TAG is the build backends/mlx-manifest.json serves"
+          git show FETCH_HEAD:backends/mlx-releases.json > "$RUNNER_TEMP/mlx-releases.json"
+          catalog_tags="$(jq -er '.releases[].tag_name' "$RUNNER_TEMP/mlx-releases.json")"
+          legacy="$(git show FETCH_HEAD:backends/mlx-manifest.json | jq -er .tag_name)"
+          if [ "$legacy" = "$RELEASE_TAG" ] || grep -Fxq "$RELEASE_TAG" <<< "$catalog_tags"; then
+            echo "::error::$RELEASE_TAG is already served to clients"
             exit 1
           fi
-          echo "Live tag: $LIVE; mirroring $SOURCE_REPO $TAG as $RELEASE_TAG"
 
   # The fork signs and notarizes; this is what makes the copy safe to serve.
   # The binary must carry a Developer ID signature that verifies strictly, and
@@ -200,8 +197,8 @@ jobs:
           {
             printf 'Copy of [%s %s](https://github.com/%s/releases/tag/%s), built at [%s](https://github.com/%s/commit/%s) from [Neywa-Labs/mlx-vlm %s](https://github.com/Neywa-Labs/mlx-vlm/releases/tag/%s) with the fork'"'"'s patch series.\n\n' \
               "$SOURCE_REPO" "$TAG" "$SOURCE_REPO" "$TAG" "$REV" "$SOURCE_REPO" "$REV" "$TAG" "$TAG"
-            printf '`mlx-server` is signed with the Developer ID and notarized by the fork; the archive is copied byte for byte.\n\n'
-            printf 'Consumed by Atomic Chat through `backends/mlx-manifest.json`.\n'
+            printf 'mlx-server is signed with the Developer ID and notarized by the fork; the archive is copied byte for byte.\n\n'
+            printf 'Offered to compatible Atomic Chat cores after approval in backends/mlx-releases.json.\n'
           } > notes.md
           if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
             echo "Release $RELEASE_TAG exists; replacing its assets and notes"
@@ -239,7 +236,7 @@ jobs:
             assets: [{ backend: 'macos-arm64', name, sha256, size }],
           }
           const out = process.env.MANIFEST
-          if (!['backends/mlx-manifest.json', 'backends/mlx-manifest.staging.json'].includes(out)) throw new Error(`refusing to write ${out}`)
+          if (out !== 'backends/mlx-manifest.staging.json') throw new Error(`refusing to write ${out}`)
           fs.writeFileSync(out, JSON.stringify(manifest, null, 2) + '\n')
           console.error(`Wrote ${out}: ${process.env.RELEASE_TAG} (${process.env.TAG}), published ${release.published_at}`)
           EOF
@@ -286,12 +283,13 @@ jobs:
           # order. Other engines' tags never match. The tag just published and
           # the tags the manifests in this checkout name (after the commit
           # above) are never deleted.
-          mapfile -t keep < <(
-            echo "$RELEASE_TAG"
-            for m in backends/mlx-manifest.json backends/mlx-manifest.staging.json; do
-              if [ -f "$m" ]; then jq -r '.tag_name' "$m"; fi
-            done
-          )
+          git fetch --quiet --depth=1 origin main
+          git show FETCH_HEAD:backends/mlx-releases.json > "$RUNNER_TEMP/mlx-releases.json"
+          catalog_tags="$(jq -er '.releases[].tag_name' "$RUNNER_TEMP/mlx-releases.json")"
+          legacy="$(git show FETCH_HEAD:backends/mlx-manifest.json | jq -er .tag_name)"
+          staged="$(git show FETCH_HEAD:backends/mlx-manifest.staging.json | jq -er .tag_name)"
+          mapfile -t keep <<< "$catalog_tags"
+          keep+=("$RELEASE_TAG" "$legacy" "$staged")
           mapfile -t stale < <(
             gh release list --limit 200 --json tagName,createdAt --jq '
               [ .[] | select(.tagName | test("^mlxvlm-macos-arm64-[0-9a-f]{7}$")) ]

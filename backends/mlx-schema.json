@@ -1,5 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "mlx-schema.json",
   "title": "Atomic Chat MLX Server Manifest",
   "description": "Schema for the remote mlx-server manifest. Atomic Chat core installs and updates mlx-server from it, and the desktop Makefile bundles the same build into the installer. The archive is downloaded from the upstream_repo GitHub release: this repository's for a build mirror-mlx.yml copied here, AtomicBot-ai/mlx-vlm's for builds before that. sha256 and size are mandatory: they are the only pin on what gets executed. backends/mlx-manifest.staging.json, the candidate slot, follows the same schema.",
   "type": "object",

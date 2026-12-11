@@ -239,12 +239,23 @@ test('the gate CLI reads results.json for audio-cpp', () => {
 
 test('results.json must pass mlx on the mirrored build of the very tag', () => {
   const MLX_TAG = 'mlxvlm-macos-arm64-a1b2c3d'
-  const pass = { status: 'pass', engine: 'mlx', candidate: { repo: MIRROR_REPO, tag: MLX_TAG } }
-  assert.equal(resultsRefusal(pass, 'mlx', MLX_TAG), null)
+  const asset = { name: 'mlx.tar.gz', size: 125, sha256: 'f'.repeat(64) }
+  const approval = { floor: '0.25.1', confSha: 'a'.repeat(40), coreSha: 'c'.repeat(40), asset }
+  const candidate = { repo: MIRROR_REPO, tag: MLX_TAG }
+  const pass = {
+    status: 'pass', engine: 'mlx', candidate, conf: { sha: approval.confSha },
+    core: { ref: 'v0.25.1', version: '0.25.1', sha: approval.coreSha },
+    cells: [{ kind: 'live', role: 'candidate', platform: 'macos-arm64', status: 'pass', ...candidate, asset: { ...asset, digest_verified: true } }],
+  }
+  const refusal = (patch) => resultsRefusal({ ...pass, ...patch }, 'mlx', MLX_TAG, approval)
+  assert.equal(refusal({}), null)
+  assert.match(refusal({ core: { ...pass.core, ref: 'main' } }), /core.ref/)
+  assert.match(refusal({ core: { ...pass.core, version: '0.25.2' } }), /core.version/)
+  assert.match(refusal({ conf: { sha: 'b'.repeat(40) } }), /conf.sha/)
+  assert.match(refusal({ core: { ...pass.core, sha: 'b'.repeat(40) } }), /core.sha/)
+  assert.match(refusal({ cells: [] }), /live cell/)
+  assert.match(refusal({ cells: [{ ...pass.cells[0], asset: { ...pass.cells[0].asset, sha256: 'e'.repeat(64) } }] }), /verified.*asset/)
+  assert.match(refusal({ candidate: { ...candidate, repo: 'AtomicBot-ai/mlx-vlm' } }), /candidate.repo/)
+  assert.match(resultsRefusal(pass, 'mlx', MLX_TAG), /requires/)
   assert.match(MLX_TAG, GATES.mlx.tagRe)
-  assert.doesNotMatch('v0.7.12', GATES.mlx.tagRe)
-  assert.equal(GATES.mlx.readsResults, true)
-  // The fork's own release of the upstream tag is not what clients download.
-  const fork = { ...pass, candidate: { repo: 'AtomicBot-ai/mlx-vlm', tag: 'v0.7.12' } }
-  assert.equal(resultsRefusal(fork, 'mlx', MLX_TAG), 'candidate.repo is AtomicBot-ai/mlx-vlm, candidate.tag is v0.7.12')
 })

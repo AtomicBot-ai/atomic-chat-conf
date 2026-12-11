@@ -618,6 +618,7 @@ jobs:
           for m in backends/mlx-manifest.json backends/mlx-manifest.staging.json; do
             ajv validate -s backends/mlx-schema.json -d "$m" --strict=false
           done
+          ajv validate -r backends/mlx-schema.json -s backends/mlx-releases-schema.json -d backends/mlx-releases.json --strict=false
 
       - name: Check MLX server manifest integrity
         run: |

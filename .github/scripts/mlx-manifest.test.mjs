@@ -106,6 +106,16 @@ for (const path of MANIFESTS) {
   })
 }
 
+test('approved releases have unique tags and preserve the original build for legacy clients', () => {
+  const catalog = read('backends/mlx-releases.json')
+  const tags = catalog.releases.map((r) => r.tag_name)
+  assert.equal(new Set(tags).size, tags.length)
+  for (const release of catalog.releases) assert.deepEqual(checkMlxManifest(release), [])
+  assert.equal(manifest.tag_name, 'mlxvlm-macos-arm64-1f48deb')
+  const { $schema: _schema, ...legacy } = manifest
+  assert.deepEqual(catalog.releases.find((r) => r.tag_name === legacy.tag_name), { ...legacy, min_core_version: '0.0.0' })
+})
+
 test('upstream_tag is optional: builds before the pipeline may lack it', () => {
   const { upstream_tag: _, ...bare } = clone(manifest)
   assert.deepEqual(checkMlxManifest(bare), [])
