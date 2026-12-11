@@ -43,8 +43,10 @@ export function checkStrataManifest(data, base = null) {
       if (variant.platform === 'linux-arm64-spark' && (host.device_family !== 'dgx-spark' || canonicalJSON(host.gpu_architectures) !== canonicalJSON(['sm_121']))) errors.push('Linux arm64 requires DGX Spark GB10')
       if (variant.backend === 'metal' && Number(host.minimum_os_version?.split('.')[0]) < 15) errors.push('Metal requires macOS 15+')
       const families = variant.families ?? []
+      const directCuda = release.adapter_contract_version === 3 && ['windows-x64', 'linux-x64'].includes(variant.platform) && variant.backend === 'cuda13'
+      const qwen4Host = variant.backend === 'metal' || (directCuda && families.includes('qwen36'))
       if (families.includes('qwen4') !== ([2, 3].includes(release.adapter_contract_version)) ||
-          (families.includes('qwen4') && (variant.backend !== 'metal' || !families.includes('qwen38') || !families.includes('deepseek41')))) errors.push('Qwen4 requires Metal and retains existing model families')
+          (families.includes('qwen4') && (!qwen4Host || !families.includes('qwen38') || !families.includes('deepseek41')))) errors.push('Qwen4 requires a supported platform and retains existing model families')
       if (families.includes('qwen36') && ['metal', 'sycl'].includes(variant.backend)) errors.push('Qwen3.6 does not support Metal/SYCL')
       if (families.includes('deepseek41') && ['sycl', 'cuda12'].includes(variant.backend)) errors.push('DeepSeek requires a supported compute backend')
       if (families.includes('qwen36') && variant.platform === 'linux-arm64-spark') errors.push('Qwen3.6 on Spark is untested')
@@ -69,8 +71,11 @@ export function checkStrataManifest(data, base = null) {
         const upstream = variant.bundle.source === 'upstream'
         if (upstream !== (release.adapter_contract_version === 3)) errors.push('Upstream assembly requires adapter contract 3')
         if (upstream) {
-          const direct = selected.every(c => /^https:\/\/github\.com\/Niko1221\/Strata\/releases\/download\/v\d+\.\d+\.\d+\/strata-[a-z0-9._-]+\.tar\.gz$/.test(c.url))
-          if (variant.platform !== 'macos-arm64' || !direct || new Set(selected.map(c => c.url?.split('/').at(-1))).size !== selected.length) errors.push('Upstream assembly requires unique official Strata macOS assets')
+          const direct = selected.every(c => {
+            const archive = variant.platform === 'windows-x64' && isControl(c.kind) ? 'zip' : 'tar.gz'
+            return c.archive === archive && c.url?.endsWith('.' + archive) && /^https:\/\/github\.com\/Niko1221\/Strata\/releases\/download\/v\d+\.\d+\.\d+\/strata-[a-z0-9._-]+$/.test(c.url)
+          })
+          if ((variant.platform !== 'macos-arm64' && !directCuda) || !direct || new Set(selected.map(c => c.url?.split('/').at(-1))).size !== selected.length) errors.push('Upstream assembly requires unique official Strata assets for the selected platform')
         }
         const expectedPython = variant.platform === 'windows-x64' ? 'control/python/python.exe' : 'control/python/bin/python3'
         if (variant.bundle.python !== expectedPython || roles.some(role => variant.bundle.component_roots?.[role] !== (isControl(role) ? role : `components/${role}`)) || Object.keys(variant.bundle.component_roots ?? {}).some(role => !roles.includes(role))) errors.push('Bundle layout differs from selected components')
