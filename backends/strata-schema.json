@@ -186,7 +186,9 @@
           "enum": [
             "control",
             "qwen",
-            "deepseek"
+            "deepseek",
+            "control-deepseek",
+            "qwen4"
           ]
         },
         "version": {
@@ -277,7 +279,10 @@
           "if": {
             "properties": {
               "kind": {
-                "const": "control"
+                "enum": [
+                  "control",
+                  "control-deepseek"
+                ]
               }
             }
           },
@@ -375,7 +380,8 @@
             "enum": [
               "qwen38",
               "qwen36",
-              "deepseek41"
+              "deepseek41",
+              "qwen4"
             ]
           }
         },
@@ -432,7 +438,11 @@
           "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(?:\\.[0-9]+)?$"
         },
         "adapter_contract_version": {
-          "const": 1
+          "enum": [
+            1,
+            2,
+            3
+          ]
         },
         "preparation_abi": {
           "type": "string",
@@ -469,12 +479,7 @@
       "type": "object",
       "additionalProperties": false,
       "required": [
-        "url",
-        "sha256",
-        "size",
         "unpacked_bytes",
-        "archive",
-        "bundle_manifest_sha256",
         "python",
         "component_roots"
       ],
@@ -527,10 +532,69 @@
             },
             "deepseek": {
               "const": "components/deepseek"
+            },
+            "control-deepseek": {
+              "const": "control-deepseek"
+            },
+            "qwen4": {
+              "const": "components/qwen4"
             }
           }
+        },
+        "source": {
+          "const": "upstream"
         }
-      }
+      },
+      "oneOf": [
+        {
+          "required": [
+            "url",
+            "sha256",
+            "size",
+            "archive",
+            "bundle_manifest_sha256"
+          ],
+          "not": {
+            "required": [
+              "source"
+            ]
+          }
+        },
+        {
+          "required": [
+            "source"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "url"
+                ]
+              },
+              {
+                "required": [
+                  "sha256"
+                ]
+              },
+              {
+                "required": [
+                  "size"
+                ]
+              },
+              {
+                "required": [
+                  "archive"
+                ]
+              },
+              {
+                "required": [
+                  "bundle_manifest_sha256"
+                ]
+              }
+            ]
+          }
+        }
+      ]
     }
   }
 }

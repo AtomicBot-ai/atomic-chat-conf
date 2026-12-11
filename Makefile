@@ -180,6 +180,7 @@ validate:
 	npx --yes ajv-cli@5 validate -s backends/atomic-engine-schema.json -d backends/atomic-engine-manifest.json --strict=false
 	node --test .github/scripts/atomic-engine-manifest.test.mjs
 	npx --yes ajv-cli@5 validate -s backends/strata-schema.json -d backends/strata-manifest.json --strict=false
+	npx --yes ajv-cli@5 validate -s backends/strata-schema.json -d backends/strata-manifest.v2.json --strict=false
 	npx --yes ajv-cli@5 validate -s backends/strata-candidate-schema.json -d backends/strata-manifest.candidate.json --strict=false
 	node --test .github/scripts/fastflowlm-upstream.test.mjs
 	node --test .github/scripts/fastflowlm-manifest.test.mjs

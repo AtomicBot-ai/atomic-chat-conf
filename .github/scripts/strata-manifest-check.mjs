@@ -2,8 +2,10 @@ import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { createHash } from 'node:crypto'
 import { canonicalJSON, readJsonAtRef } from './runtime-descriptor-immutability.mjs'
+import { compareVersions } from './upstream-releases.mjs'
 
 export const STRATA_MANIFEST = 'backends/strata-manifest.json'
+export const STRATA_MANIFEST_V2 = 'backends/strata-manifest.v2.json'
 export const safePath = value => typeof value === 'string' && /^[A-Za-z0-9_][A-Za-z0-9._/-]*$/.test(value) && value.split('/').every(p => p && p !== '.' && p !== '..')
 const matrix = {
   'windows-x64': { os: 'windows', arch: 'x64', backends: ['cuda12', 'cuda13', 'hip'] },
@@ -11,6 +13,7 @@ const matrix = {
   'macos-arm64': { os: 'macos', arch: 'arm64', backends: ['metal'] },
   'linux-arm64-spark': { os: 'linux', arch: 'arm64', backends: ['cuda13'] },
 }
+const isControl = kind => kind === 'control' || kind === 'control-deepseek'
 const vendors = { cuda12: 'nvidia', cuda13: 'nvidia', hip: 'amd', metal: 'apple', sycl: 'intel' }
 
 /** Semantic checks supplement the strict Draft-07 schema; neither replaces the other. */
@@ -26,9 +29,9 @@ export function checkStrataManifest(data, base = null) {
       components.set(component.id, component)
       if (!/^[a-f0-9]{64}$/.test(component.sha256 ?? '')) errors.push(`Missing SHA-256 for ${component.id}`)
       if (component.executable_paths?.some(p => !safePath(p))) errors.push(`Unsafe executable path in ${component.id}`)
-      if (component.kind !== 'control' && component.version !== release.engine_version) errors.push(`Incompatible compute version ${component.id}`)
-      if (component.kind === 'control' && !release.control_versions?.includes(component.version)) errors.push(`Incompatible Control version ${component.id}`)
-      if (component.kind === 'control' && component.structured_output && !['jsonschema', 'referencing', 'rpds', 'attrs', 'jsonschema_specifications'].every(m => component.python_modules?.includes(m))) errors.push('Structured output requires the complete validator')
+      if (!isControl(component.kind) && (release.adapter_contract_version === 1 || component.kind === 'qwen4') && component.version !== release.engine_version) errors.push(`Incompatible compute version ${component.id}`)
+      if (isControl(component.kind) && !release.control_versions?.includes(component.version)) errors.push(`Incompatible Control version ${component.id}`)
+      if (isControl(component.kind) && component.structured_output && !['jsonschema', 'referencing', 'rpds', 'attrs', 'jsonschema_specifications'].every(m => component.python_modules?.includes(m))) errors.push('Structured output requires the complete validator')
     }
     for (const variant of release.variants ?? []) {
       if (variants.has(variant.id)) errors.push(`Duplicate variant ${variant.id}`)
@@ -40,6 +43,8 @@ export function checkStrataManifest(data, base = null) {
       if (variant.platform === 'linux-arm64-spark' && (host.device_family !== 'dgx-spark' || canonicalJSON(host.gpu_architectures) !== canonicalJSON(['sm_121']))) errors.push('Linux arm64 requires DGX Spark GB10')
       if (variant.backend === 'metal' && Number(host.minimum_os_version?.split('.')[0]) < 15) errors.push('Metal requires macOS 15+')
       const families = variant.families ?? []
+      if (families.includes('qwen4') !== ([2, 3].includes(release.adapter_contract_version)) ||
+          (families.includes('qwen4') && (variant.backend !== 'metal' || !families.includes('qwen38') || !families.includes('deepseek41')))) errors.push('Qwen4 requires Metal and retains existing model families')
       if (families.includes('qwen36') && ['metal', 'sycl'].includes(variant.backend)) errors.push('Qwen3.6 does not support Metal/SYCL')
       if (families.includes('deepseek41') && ['sycl', 'cuda12'].includes(variant.backend)) errors.push('DeepSeek requires a supported compute backend')
       if (families.includes('qwen36') && variant.platform === 'linux-arm64-spark') errors.push('Qwen3.6 on Spark is untested')
@@ -57,20 +62,54 @@ export function checkStrataManifest(data, base = null) {
         used.add(id)
         if (!c) { errors.push(`Unknown component ${id}`); continue }
         selected.push(c)
-        if (c.platform !== variant.platform || (c.kind !== 'control' && c.backend !== variant.backend)) errors.push(`Incompatible component ${id} in ${variant.id}`)
+        if (c.platform !== variant.platform || (!isControl(c.kind) && c.backend !== variant.backend)) errors.push(`Incompatible component ${id} in ${variant.id}`)
       }
       const roles = selected.map(c => c.kind)
       if (variant.bundle) {
+        const upstream = variant.bundle.source === 'upstream'
+        if (upstream !== (release.adapter_contract_version === 3)) errors.push('Upstream assembly requires adapter contract 3')
+        if (upstream) {
+          const direct = selected.every(c => /^https:\/\/github\.com\/Niko1221\/Strata\/releases\/download\/v\d+\.\d+\.\d+\/strata-[a-z0-9._-]+\.tar\.gz$/.test(c.url))
+          if (variant.platform !== 'macos-arm64' || !direct || new Set(selected.map(c => c.url?.split('/').at(-1))).size !== selected.length) errors.push('Upstream assembly requires unique official Strata macOS assets')
+        }
         const expectedPython = variant.platform === 'windows-x64' ? 'control/python/python.exe' : 'control/python/bin/python3'
-        if (variant.bundle.python !== expectedPython || roles.some(role => variant.bundle.component_roots?.[role] !== (role === 'control' ? 'control' : `components/${role}`)) || Object.keys(variant.bundle.component_roots ?? {}).some(role => !roles.includes(role))) errors.push('Bundle layout differs from selected components')
+        if (variant.bundle.python !== expectedPython || roles.some(role => variant.bundle.component_roots?.[role] !== (isControl(role) ? role : `components/${role}`)) || Object.keys(variant.bundle.component_roots ?? {}).some(role => !roles.includes(role))) errors.push('Bundle layout differs from selected components')
       }
       if (new Set(roles).size !== roles.length || roles.filter(r => r === 'control').length !== 1) errors.push(`Variant ${variant.id} needs exactly one Control and no duplicate roles`)
       if (families.some(f => f.startsWith('qwen')) && !roles.includes('qwen')) errors.push('Missing Qwen compute')
+      if (families.includes('qwen4') && (!roles.includes('qwen4') || !roles.includes('control-deepseek'))) errors.push('Missing Qwen4 compute or DeepSeek Control')
+      if (!families.includes('qwen4') && roles.some(role => role === 'qwen4' || role === 'control-deepseek')) errors.push('Qwen4 components require adapter contract 2 or 3')
       if (families.includes('deepseek41') && !roles.includes('deepseek')) errors.push('Missing DeepSeek compute')
     }
     for (const id of components.keys()) if (!used.has(id)) errors.push(`Unused component ${id}`)
     const old = base?.releases?.find(r => r.release_id === release.release_id)
     if (old && canonicalJSON(old) !== canonicalJSON(release)) errors.push(`Immutable release ${release.release_id} changed; use a new release id`)
+  }
+  return errors
+}
+
+/** Core 0.24.0 through 0.24.5 reject the complete manifest if any release is incompatible. */
+export function checkLegacyStrataManifest(data, base) {
+  const errors = checkStrataManifest(data, base)
+  for (const release of data.releases) {
+    const version = release.minimum_core_version
+    const order = /^\d+\.\d+\.\d+(?:\.\d+)?$/.test(version) ? compareVersions(version, '0.24.0') : 1
+    if (release.adapter_contract_version !== 1 || release.preparation_abi !== 'strata-v1' ||
+        order > 0 || (order === 0 && Number(version.split('.')[3] ?? 0) > 0)) {
+      errors.push(`${release.release_id} is incompatible with the legacy Strata feed; use ${STRATA_MANIFEST_V2}`)
+    }
+  }
+  return errors
+}
+
+/** A versioned feed still needs the old builds for hosts outside the new bundle's matrix. */
+export function checkVersionedStrataManifest(data, legacy, base) {
+  const errors = checkStrataManifest(data, base)
+  const releases = new Map(data.releases.map(release => [release.release_id, release]))
+  for (const release of legacy.releases) {
+    const replica = releases.get(release.release_id)
+    if (!replica || canonicalJSON(replica) !== canonicalJSON(release))
+      errors.push(`The versioned Strata feed must include the unchanged legacy release ${release.release_id}`)
   }
   return errors
 }
@@ -104,11 +143,17 @@ export function checkStrataCandidate(data) {
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const data = JSON.parse(readFileSync(STRATA_MANIFEST, 'utf8'))
-  const errors = checkStrataManifest(data, readJsonAtRef(process.env.STRATA_BASE_REF ?? 'origin/main', STRATA_MANIFEST))
-  const candidate = JSON.parse(readFileSync('backends/strata-manifest.candidate.json', 'utf8'))
-  errors.push(...checkStrataCandidate(candidate))
+  const ref = process.env.STRATA_BASE_REF ?? 'origin/main'
+  const errors = checkLegacyStrataManifest(data, readJsonAtRef(ref, STRATA_MANIFEST))
+  const versioned = JSON.parse(readFileSync(STRATA_MANIFEST_V2, 'utf8'))
+  errors.push(...checkVersionedStrataManifest(versioned, data, readJsonAtRef(ref, STRATA_MANIFEST_V2)))
+  const candidatePaths = ['backends/strata-manifest.candidate.json']
   const lockHash = createHash('sha256').update(readFileSync('.github/scripts/strata/dependencies.json')).digest('hex')
-  if (candidate.dependency_lock.sha256 !== lockHash) errors.push('Candidate dependency lock digest differs')
+  for (const path of candidatePaths) {
+    const candidate = JSON.parse(readFileSync(path, 'utf8'))
+    errors.push(...checkStrataCandidate(candidate).map(error => `${path}: ${error}`))
+    if (candidate.dependency_lock.sha256 !== lockHash) errors.push(`${path}: dependency lock digest differs`)
+  }
   if (errors.length) { console.error(errors.join('\n')); process.exitCode = 1 }
   else console.log('Strata manifest: integrity and immutability passed')
 }

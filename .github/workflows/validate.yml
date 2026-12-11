@@ -70,6 +70,7 @@ jobs:
           ajv validate -s backends/atomic-engine-schema.json -d backends/atomic-engine-manifest.json --strict=false
           node --test .github/scripts/atomic-engine-manifest.test.mjs
           ajv validate -s backends/strata-schema.json -d backends/strata-manifest.json --strict=false
+          ajv validate -s backends/strata-schema.json -d backends/strata-manifest.v2.json --strict=false
           ajv validate -s backends/strata-candidate-schema.json -d backends/strata-manifest.candidate.json --strict=false
 
       - name: Validate providers registry against schema

@@ -4,7 +4,7 @@ import { mkdtempSync, writeFileSync, rmSync, readFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { spawnSync } from 'node:child_process'
-import { checkStrataManifest, checkStrataCandidate } from './strata-manifest-check.mjs'
+import { checkStrataManifest, checkStrataCandidate, checkLegacyStrataManifest, checkVersionedStrataManifest } from './strata-manifest-check.mjs'
 
 // Synthetic contract fixture: never published as release or candidate metadata.
 export function sampleStrataManifest(platform = 'macos-arm64', backend = 'metal') {
@@ -73,4 +73,52 @@ test('strata-manifest: published release ids cannot be reused with different byt
   d.releases[0].release_id = 'strata-0.1.59-r2'
   assert.deepEqual(checkStrataManifest(d, base), [])
   d.releases.push(structuredClone(d.releases[0])); assert.match(checkStrataManifest(d).join(), /Duplicate release/)
+})
+
+
+test('strata-manifest: Qwen4 stays on a separate feed with unchanged legacy builds', () => {
+  const read = path => JSON.parse(readFileSync(path, 'utf8'))
+  const legacy = read('backends/strata-manifest.json')
+  const versioned = read('backends/strata-manifest.v2.json')
+  assert.deepEqual(checkLegacyStrataManifest(legacy), [])
+  assert.deepEqual(checkVersionedStrataManifest(versioned, legacy), [])
+  for (const minimum_core_version of ['0.24.0.1', '0.24.1', '0.25.0']) {
+    const invalid = structuredClone(legacy)
+    invalid.releases[0].minimum_core_version = minimum_core_version
+    assert.match(checkLegacyStrataManifest(invalid).join(), /incompatible with the legacy Strata feed/)
+  }
+
+  const mac = legacy.releases.find(r => r.release_id === 'strata-0.1.59-r7')
+  const newer = structuredClone(mac)
+  Object.assign(newer, { release_id: 'strata-0.1.77-r1', engine_version: '0.1.77', minimum_core_version: '0.25.2', adapter_contract_version: 2 })
+  const { variants: [variant], components } = newer
+  components.push(
+    { ...components.find(c => c.kind === 'qwen'), id: 'qwen4-mac', kind: 'qwen4', version: '0.1.77' },
+    { ...components.find(c => c.kind === 'control'), id: 'deepseek-control-mac', kind: 'control-deepseek' },
+  )
+  variant.components.push('qwen4-mac', 'deepseek-control-mac')
+  variant.families.push('qwen4')
+  Object.assign(variant.bundle.component_roots, { qwen4: 'components/qwen4', 'control-deepseek': 'control-deepseek' })
+  versioned.releases.unshift(newer)
+  assert.deepEqual(checkVersionedStrataManifest(versioned, legacy), [])
+  assert.match(checkLegacyStrataManifest(versioned).join(), /incompatible with the legacy Strata feed/)
+  const missing = structuredClone(versioned)
+  missing.releases = missing.releases.filter(r => r.release_id !== mac.release_id)
+  assert.match(checkVersionedStrataManifest(missing, legacy).join(), /must include the unchanged legacy release/)
+  versioned.releases.find(r => r.release_id === mac.release_id).variants[0].bundle.sha256 = 'f'.repeat(64)
+  assert.match(checkVersionedStrataManifest(versioned, legacy).join(), /must include the unchanged legacy release/)
+})
+
+test('strata-manifest: direct assembly accepts official macOS assets and refuses a mirror', () => {
+  const data = JSON.parse(readFileSync('backends/strata-manifest.v2.json', 'utf8'))
+  const release = data.releases.find(r => r.adapter_contract_version === 3)
+  assert.ok(release)
+  assert.equal(accepts(data), true)
+  assert.deepEqual(checkStrataManifest(data), [])
+  const variant = release.variants[0]
+  variant.bundle.url = 'https://example.org/bundle.tar.gz'
+  assert.equal(accepts(data), false)
+  delete variant.bundle.url
+  release.components[0].url = release.components[0].url.replace('/Niko1221/Strata/', '/other/Strata/')
+  assert.match(checkStrataManifest(data).join(), /unique official Strata macOS assets/)
 })

@@ -3417,6 +3417,14 @@ and notarization remain release work. Deterministic tar metadata and provenance
 are tested; a rebuild refusing different bytes under the same output filename
 requires a new release id, not an overwrite.
 
+### Direct upstream install
+
+Adapter contract 3 in `backends/strata-manifest.v2.json` downloads pinned macOS Control and
+Metal assets from the official Strata GitHub releases. Core assembles them locally, tracks the
+installed inventory and keeps a separate Control 0.1.59 for DeepSeek. The component hashes pin the
+downloads. Keep the existing legacy manifest compatible with Core 0.24.0 and preserve its hosted
+releases in both feeds so older versions and hosts can still install them.
+
 ### Local core handoff and promotion
 
 Use absolute file URLs:
