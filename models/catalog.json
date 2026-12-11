@@ -1,7 +1,7 @@
 {
   "$schema": "./schema.catalog.json",
   "schema_version": 1,
-  "updated_at": "2026-12-09T13:18:44.992Z",
+  "updated_at": "2026-12-11T00:48:40.289Z",
   "models": {
     "chat:AtomicChat/Qwen4-35B-A3B-GGUF:llamacpp": {
       "kind": "chat",
@@ -17,7 +17,7 @@
           "vision"
         ],
         "order": -19,
-        "revision": "bb40ef2c0b76d81df43724f2b0e3477badaee437"
+        "revision": "60ab358dc553f33fccf14b8bc0e1f4df824731a5"
       },
       "omit_revisions": [
         "revision"
@@ -130,8 +130,8 @@
         },
         {
           "path": "Qwen4-35B-A3B-AD-IQ3_S-00001-of-00002.gguf",
-          "size": 18885435680,
-          "sha256": "0e6769215df5d7eef2e769553dc6c1157c1187fda8a51c30a92976082d8fefbf",
+          "size": 19330031904,
+          "sha256": "bd69028f80a14bb19aa57e4ed9be981c1014ab378526c48af6135ad3c356ed62",
           "model_id": "AtomicChat/Qwen4-35B-A3B-AD-IQ3_S"
         },
         {
