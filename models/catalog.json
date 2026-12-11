@@ -64,8 +64,8 @@
         ],
         "capabilities": {
           "chat": true,
-          "tools": false,
-          "reasoning": false,
+          "tools": true,
+          "reasoning": true,
           "vision": false,
           "structured_output": false
         },
