@@ -109,16 +109,35 @@ test('strata-manifest: Qwen4 stays on a separate feed with unchanged legacy buil
   assert.match(checkVersionedStrataManifest(versioned, legacy).join(), /must include the unchanged legacy release/)
 })
 
-test('strata-manifest: direct assembly accepts official macOS assets and refuses a mirror', () => {
+test('strata-manifest: direct assembly accepts official macOS, Windows and Linux assets and refuses a mirror', () => {
   const data = JSON.parse(readFileSync('backends/strata-manifest.v2.json', 'utf8'))
-  const release = data.releases.find(r => r.adapter_contract_version === 3)
-  assert.ok(release)
+  const mac = data.releases.find(r => r.release_id === 'strata-0.1.77-r2')
+  const windows = data.releases.find(r => r.release_id === 'strata-0.1.77-r3')
+  const linux = data.releases.find(r => r.release_id === 'strata-0.1.77-r4')
   assert.equal(accepts(data), true)
   assert.deepEqual(checkStrataManifest(data), [])
-  const variant = release.variants[0]
+  assert.equal(windows.minimum_core_version, '0.25.5')
+  assert.deepEqual(windows.variants.map(v => v.id), ['windows-x64-cuda13'])
+  const windowsControl = windows.components.find(c => c.kind === 'control-deepseek')
+  assert.equal(windowsControl.version, '0.1.59')
+  assert.equal(windowsControl.archive, 'zip')
+  windowsControl.archive = 'tar.gz'
+  assert.match(checkStrataManifest(data).join(), /unique official Strata assets/)
+  windowsControl.archive = 'zip'
+
+  assert.equal(linux.minimum_core_version, '0.25.5')
+  assert.deepEqual(linux.variants.map(v => v.id), ['linux-x64-cuda13'])
+  const oldLinux = data.releases.find(r => r.release_id === 'strata-0.1.59-r5')
+  for (const [currentKind, oldKind] of [['control-deepseek', 'control'], ['deepseek', 'deepseek']]) {
+    const current = linux.components.find(c => c.kind === currentKind)
+    const old = oldLinux.components.find(c => c.kind === oldKind && c.platform === 'linux-x64')
+    assert.equal(current.sha256, old.sha256)
+  }
+
+  const variant = mac.variants[0]
   variant.bundle.url = 'https://example.org/bundle.tar.gz'
   assert.equal(accepts(data), false)
   delete variant.bundle.url
-  release.components[0].url = release.components[0].url.replace('/Niko1221/Strata/', '/other/Strata/')
-  assert.match(checkStrataManifest(data).join(), /unique official Strata macOS assets/)
+  mac.components[0].url = mac.components[0].url.replace('/Niko1221/Strata/', '/other/Strata/')
+  assert.match(checkStrataManifest(data).join(), /unique official Strata assets/)
 })
