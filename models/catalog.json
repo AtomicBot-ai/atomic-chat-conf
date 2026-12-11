@@ -1,7 +1,7 @@
 {
   "$schema": "./schema.catalog.json",
   "schema_version": 1,
-  "updated_at": "2026-12-11T00:48:40.289Z",
+  "updated_at": "2026-12-11T12:33:59.420Z",
   "models": {
     "chat:AtomicChat/Qwen4-35B-A3B-GGUF:llamacpp": {
       "kind": "chat",
@@ -471,7 +471,7 @@
           "vision"
         ],
         "order": -20,
-        "revision": "95e7771c7eddf10c46201b6f425bf03d353b175c"
+        "revision": "c2fc3f679f1b67e461fb304a25985f73804dfbf5"
       },
       "omit_revisions": [
         "revision"
@@ -507,7 +507,7 @@
         {
           "path": "Qwen4-35B-A3B-Uncensored-AD-IQ2_XS-00001-of-00002.gguf",
           "size": 12709689632,
-          "sha256": "c64444d6549f81d9674738cbde2f65433dc4fa8e84e9c8f7f8ac1e0a5698eee8",
+          "sha256": "ea8aebb0039f5473b6c36191a45b71465df6c14935201aea24a77a38cac508ba",
           "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-AD-IQ2_XS"
         },
         {
@@ -520,7 +520,7 @@
         {
           "path": "Qwen4-35B-A3B-Uncensored-AD-IQ2_XXS-00001-of-00002.gguf",
           "size": 11619170592,
-          "sha256": "939428dc41eecfbc28140bf0890d91b1d0d8ef59f7c153491ec0048e85521fc8",
+          "sha256": "826c0e808837462bef133e96af5e3d32d36ad73d2b55aa73287af796e2ae1597",
           "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-AD-IQ2_XXS"
         },
         {
@@ -533,7 +533,7 @@
         {
           "path": "Qwen4-35B-A3B-Uncensored-AD-IQ3_S-00001-of-00002.gguf",
           "size": 19568091424,
-          "sha256": "01b51176e0db57c35c32a3c4b82f7119fb02a32f7a0f81fdfc7ff222693cb75f",
+          "sha256": "62aff77b4b3e26b23c6e1e50c3e9eb6f185585a4b9d5f2361789377de966d0dc",
           "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-AD-IQ3_S"
         },
         {
@@ -546,7 +546,7 @@
         {
           "path": "Qwen4-35B-A3B-Uncensored-AD-IQ4_XS-00001-of-00002.gguf",
           "size": 22629933344,
-          "sha256": "e7b03195f657e6e226fc2357efa631821794abc744bbbef049685f58c892cf47",
+          "sha256": "75b95aff33b71cbe5d90eb971aa3e98864f77eb46bb27321ff096f10f5f51135",
           "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-AD-IQ4_XS"
         },
         {
@@ -559,7 +559,7 @@
         {
           "path": "Qwen4-35B-A3B-Uncensored-AD-Q4_K_M-00001-of-00002.gguf",
           "size": 24496398624,
-          "sha256": "783b5d4598a9ee4f171f9a5d72396ec992c4f76d076c804d22f149a438d9aace",
+          "sha256": "0348b2cef11d8364a3c24da4ff85bcedda56e1d2bf32a8c6920f3045b107eb82",
           "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-AD-Q4_K_M"
         },
         {
@@ -572,7 +572,7 @@
         {
           "path": "Qwen4-35B-A3B-Uncensored-AD-Q5_K_M-00001-of-00002.gguf",
           "size": 28292243744,
-          "sha256": "a4effbc40df252e5b791c9859044112175c0686d66107e927ba870f9de7b7d27",
+          "sha256": "59f5ab174851114b90f556ecd40520cbaa04dd2053b5c89bf5bdc78f9cff57bc",
           "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-AD-Q5_K_M"
         },
         {
@@ -585,7 +585,7 @@
         {
           "path": "Qwen4-35B-A3B-Uncensored-AD-Q6_K-00001-of-00002.gguf",
           "size": 32381690144,
-          "sha256": "13f19f2dbdaba7670647ff5694bc2d2ffe31a900cc7cf32595bb16d05a7f66bd",
+          "sha256": "1567876b00be7705c993669d9df6244cf72d26de0f6803975e30d577c119768b",
           "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-AD-Q6_K"
         },
         {
@@ -598,7 +598,7 @@
         {
           "path": "Qwen4-35B-A3B-Uncensored-Q8_0-00001-of-00002.gguf",
           "size": 38232744224,
-          "sha256": "dc98531bed31b3c1f89fa92e7efd883c13f53eab590409213b9f59ac1355440e",
+          "sha256": "66e3792b6bfccd284bc29cf8d59f436e01962caef4c3bb77940f2a4e09c14e98",
           "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-Q8_0"
         },
         {
@@ -648,6 +648,11 @@
           "path": "recompute-20261205/Qwen4-35B-A3B-Uncensored-LoRA.gguf",
           "size": 107287328,
           "sha256": "5f0594646da34f53281394ffb7f0ee0275e02ce872e660e350ed38a7dce24199"
+        },
+        {
+          "path": "Qwen4-35B-A3B-Uncensored-v6-Repair-LoRA.gguf",
+          "size": 4006208,
+          "sha256": "3b7dcd443e382f838a2e39a8a20d499bee2adf2f1095d1e99e263975618fb1ae"
         }
       ],
       "metadata": {
