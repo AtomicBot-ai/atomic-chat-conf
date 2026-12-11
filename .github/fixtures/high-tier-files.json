@@ -327,7 +327,7 @@
     },
     {
       "repo": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
-      "revision": "c2fc3f679f1b67e461fb304a25985f73804dfbf5",
+      "revision": "f1b1e0298dcd581a42a7c82878a447ac0750cea4",
       "quants": [
         {
           "pin": "Q4_K_M",
