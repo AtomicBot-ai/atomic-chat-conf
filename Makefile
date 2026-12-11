@@ -240,6 +240,7 @@ validate:
 	node --test .github/scripts/audiocpp-approve.test.mjs
 	npx --yes ajv-cli@5 validate -s backends/mlx-schema.json -d backends/mlx-manifest.json --strict=false
 	npx --yes ajv-cli@5 validate -s backends/mlx-schema.json -d backends/mlx-manifest.staging.json --strict=false
+	npx --yes ajv-cli@5 validate -r backends/mlx-schema.json -s backends/mlx-releases-schema.json -d backends/mlx-releases.json --strict=false
 	node --test .github/scripts/mlx-manifest.test.mjs
 	node --test .github/scripts/mlx-approve.test.mjs
 	npx --yes ajv-cli@5 validate -s backends/foundry-local-schema.json -d 'backends/foundry-local-manifest*.json' --strict=false

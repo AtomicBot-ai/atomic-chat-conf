@@ -20,7 +20,7 @@
 //       the tag and passed
 //   gate --engine audio-cpp --tag v0.9.3-a1b2c3d4 [--force]
 //       the same for a signed audio.cpp build (audiocpp-approve.yml)
-//   gate --engine mlx --tag mlxvlm-macos-arm64-a1b2c3d [--force]
+//   gate --engine mlx --tag mlxvlm-macos-arm64-a1b2c3d --min-core-version 0.25.1 --conf-sha <sha>
 //       the same for a mirrored mlx-server build (mlx-approve.yml)
 //
 // Runs are found by title, `engine-candidate <engine> <tag> [cid:<id>] core@<ref>`.
@@ -33,7 +33,7 @@ import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { TAG_RE as AUDIOCPP_TAG_RE } from './audiocpp-approve.mjs'
-import { TAG_RE as MLX_TAG_RE } from './mlx-approve.mjs'
+import { CONF_SHA_RE, FLOOR_RE, STAGING as MLX_STAGING, TAG_RE as MLX_TAG_RE } from './mlx-approve.mjs'
 import { TAG_RE as SDCPP_TAG_RE } from './sdcpp-approve.mjs'
 import { MIRROR_REPO, TAG_RE } from './upstream-releases.mjs'
 
@@ -92,12 +92,26 @@ export function gateRefusal(runs, tag) {
 }
 
 /** Why a run's results.json does not back the engine's tag on the signed mirror, or null when it does. */
-export function resultsRefusal(results, engine, tag) {
+export function resultsRefusal(results, engine, tag, approval) {
   const problems = []
   if (results?.status !== 'pass') problems.push(`status is ${results?.status}`)
   if (results?.engine !== engine) problems.push(`engine is ${results?.engine}`)
   if (results?.candidate?.repo !== MIRROR_REPO) problems.push(`candidate.repo is ${results?.candidate?.repo}`)
   if (results?.candidate?.tag !== tag) problems.push(`candidate.tag is ${results?.candidate?.tag}`)
+  if (engine === 'mlx') {
+    if (!approval) return 'MLX approval requires a release version and a conf commit'
+    if (results?.core?.ref !== `v${approval.floor}`) problems.push(`core.ref is ${results?.core?.ref}`)
+    if (results?.core?.version !== approval.floor) problems.push(`core.version is ${results?.core?.version}`)
+    if (results?.core?.sha !== approval.coreSha) problems.push(`core.sha is ${results?.core?.sha}`)
+    if (results?.conf?.sha !== approval.confSha) problems.push(`conf.sha is ${results?.conf?.sha}`)
+    const live = results?.cells?.find((c) => c.kind === 'live' && c.platform === 'macos-arm64' && c.role === 'candidate')
+    if (live?.status !== 'pass' || live.tag !== tag || live.repo !== MIRROR_REPO) {
+      problems.push('no passing macos-arm64 live cell on the mirrored candidate')
+    } else if (live.asset?.digest_verified !== true || live.asset.sha256 !== approval.asset.sha256 ||
+               live.asset.name !== approval.asset.name || live.asset.size !== approval.asset.size) {
+      problems.push('the verified macos-arm64 asset differs from the staging manifest')
+    }
+  }
   return problems.length === 0 ? null : problems.join(', ')
 }
 
@@ -106,13 +120,13 @@ export function resultsRefusal(results, engine, tag) {
  * (`{ run }`), or why there is none (`{ refusal }`). `readResults(run)` returns
  * that run's results.json and throws when it has none.
  */
-export function checkedRun(runs, tag, engine, readResults) {
+export function checkedRun(runs, tag, engine, readResults, approval) {
   const rejected = []
   for (const run of newestFirst(runs)) {
     if (run.conclusion !== 'success' || !namesTag(run.displayTitle, tag)) continue
     let why
     try {
-      why = resultsRefusal(readResults(run), engine, tag)
+      why = resultsRefusal(readResults(run), engine, tag, approval)
     } catch (err) {
       why = `no results.json (${err instanceof Error ? err.message : String(err)})`
     }
@@ -200,14 +214,29 @@ async function verify(tag) {
   return status === 'pass' ? 0 : 1
 }
 
-function gate(tag, force, engine) {
+function mlxApproval(argv) {
+  const floor = argValue(argv, '--min-core-version')
+  const confSha = argValue(argv, '--conf-sha')
+  if (!FLOOR_RE.test(floor ?? '') || !CONF_SHA_RE.test(confSha ?? '') || argv.includes('--force')) {
+    throw new Error('MLX needs --min-core-version X.Y.Z and --conf-sha <40 hex> and a passing run')
+  }
+  const ref = `v${floor}`
+  const release = JSON.parse(gh(['api', `repos/${CORE_REPO}/releases/tags/${ref}`]))
+  if (release.draft || release.tag_name !== ref) throw new Error(`${ref} is not a published core release`)
+  const coreSha = gh(['api', `repos/${CORE_REPO}/commits/${ref}`, '--jq', '.sha']).trim()
+  if (!CONF_SHA_RE.test(coreSha)) throw new Error(`no commit SHA for ${ref}`)
+  const staged = JSON.parse(execFileSync('git', ['show', `${confSha}:${MLX_STAGING}`], { encoding: 'utf8' }))
+  return { floor, coreSha, confSha, asset: staged.assets[0] }
+}
+
+function gate(tag, force, engine, approval) {
   if (force) {
     process.stderr.write(`FORCE=1: going ahead with ${tag} without checking for an engine-candidate run\n`)
     return 0
   }
   const runs = listRuns()
   const { run, refusal } = GATES[engine].readsResults
-    ? checkedRun(runs, tag, engine, (r) => downloadResults(r.databaseId).results)
+    ? checkedRun(runs, tag, engine, (r) => downloadResults(r.databaseId).results, approval)
     : { run: verifiedRun(runs, tag), refusal: gateRefusal(runs, tag) }
   if (refusal) {
     process.stderr.write(`${refusal}\n`)
@@ -234,7 +263,8 @@ async function main(argv) {
   if (!spec) throw new Error(`--engine must be one of ${Object.keys(GATES).join(', ')} (got "${engine}")`)
   if (command === 'verify' && engine !== 'llamacpp-upstream') throw new Error('verify checks llama.cpp tags only')
   if (!spec.tagRe.test(tag ?? '')) throw new Error(`--tag must look like ${spec.example} (got "${tag}")`)
-  return command === 'verify' ? verify(tag) : gate(tag, argv.includes('--force'), engine)
+  if (command === 'verify') return verify(tag)
+  return gate(tag, argv.includes('--force'), engine, engine === 'mlx' ? mlxApproval(argv) : undefined)
 }
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {

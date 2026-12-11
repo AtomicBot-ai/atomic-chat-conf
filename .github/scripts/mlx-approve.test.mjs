@@ -6,7 +6,7 @@ import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { test } from 'node:test'
 import { fakeGhPath } from '../fixtures/mlx/gh.mjs'
-import { LIVE, STAGING, TAG_RE, stagedRefusals } from './mlx-approve.mjs'
+import { CATALOG, STAGING, TAG_RE, stagedRefusals } from './mlx-approve.mjs'
 import { MIRROR_REPO } from './upstream-releases.mjs'
 
 // staging.json is a staging manifest of the mirrored build
@@ -71,7 +71,7 @@ test('the CLI checks and approves the staging manifest of a commit on the branch
   }
   git('init', '-q', '-b', 'main')
   mkdirSync(join(repo, 'backends'))
-  writeFileSync(join(repo, LIVE), '{"tag_name": "mlxvlm-macos-arm64-07ba5a1"}\n')
+  writeFileSync(join(repo, CATALOG), '{"schema_version":1,"releases":[{"tag_name":"mlxvlm-macos-arm64-07ba5a1"}]}\n')
   const checked = commit(staged, 'mirror the candidate')
   // A newer candidate takes the slot before the approval.
   commit({ ...staged, tag_name: 'mlxvlm-macos-arm64-b2c3d4e' }, 'mirror the next candidate')
@@ -87,10 +87,18 @@ test('the CLI checks and approves the staging manifest of a commit on the branch
   assert.equal(check.status, 0, check.stderr)
   assert.match(check.stdout, /1 archive\(s\) match the release/)
 
-  const approve = cli('approve', '--tag', TAG, '--conf-sha', checked)
+  const approveAt = (floor) => cli('approve', '--tag', TAG, '--conf-sha', checked, '--min-core-version', floor)
+  const approve = approveAt('0.25.1')
   assert.equal(approve.status, 0, approve.stderr)
-  // The live manifest is the checked staging manifest byte for byte: no field the schema forbids.
-  assert.deepEqual(JSON.parse(readFileSync(join(repo, LIVE), 'utf8')), staged)
+  const { $schema: _schema, ...fields } = staged
+  const approved = readFileSync(join(repo, CATALOG), 'utf8')
+  assert.deepEqual(JSON.parse(approved).releases, [
+    { tag_name: 'mlxvlm-macos-arm64-07ba5a1' }, { ...fields, min_core_version: '0.25.1' },
+  ])
+  assert.equal(approveAt('0.25.1').status, 0)
+  assert.match(approveAt('0.24.16').stderr, /different approval/)
+  assert.match(approveAt('latest').stderr, /release version/)
+  assert.equal(readFileSync(join(repo, CATALOG), 'utf8'), approved)
 
   const offBranch = cli('check', '--tag', TAG, '--conf-sha', side)
   assert.equal(offBranch.status, 1)
@@ -108,6 +116,6 @@ test('the CLI checks and approves the staging manifest of a commit on the branch
 
   assert.match(cli('check', '--tag', 'v0.7.12', '--conf-sha', checked).stderr, /--tag must look like/)
   assert.match(cli('check', '--tag', TAG, '--conf-sha', checked.slice(0, 7)).stderr, /--conf-sha must be a 40-character/)
-  assert.equal(existsSync(join(repo, LIVE)), true)
+  assert.equal(existsSync(join(repo, CATALOG)), true)
   assert.equal(cli('promote', '--tag', TAG).status, 2)
 })

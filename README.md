@@ -60,7 +60,8 @@ backends/
   audiocpp-manifest.json   # audio.cpp build catalog (read by core; appears with the first approval)
   audiocpp-manifest.staging.json # audio.cpp candidate slot: test builds, then audiocpp-approve.yml
   audiocpp-schema.json     # JSON Schema (Draft-07) for the audio.cpp manifest
-  mlx-manifest.json        # The pinned mlx-server build (read by core and the desktop Makefile)
+  mlx-releases.json        # Approved mlx-server builds and their minimum core versions
+  mlx-manifest.json        # Legacy client and desktop installer baseline
   mlx-manifest.staging.json # The MLX candidate slot (mirror-mlx.yml, mlx-approve.yml)
   mlx-schema.json          # JSON Schema (Draft-07) for the MLX manifest
   foundry-local-manifest.json # microsoft/foundry-local releases (read by core)
@@ -1193,115 +1194,49 @@ manifests name.
 
 ## MLX server manifest
 
-[`backends/mlx-manifest.json`](backends/mlx-manifest.json) pins the one
-`mlx-server` build Atomic Chat runs MLX models with on Apple Silicon. Builds
-come from the `AtomicBot-ai/mlx-vlm` fork, which builds a
-[Neywa-Labs/mlx-vlm](https://github.com/Neywa-Labs/mlx-vlm) release tag with
-its patch series, signs the binary with the Developer ID and notarizes it.
-[`mirror-mlx.yml`](.github/workflows/mirror-mlx.yml) copies such a build into
-a release here; the manifest points at that copy. Schema:
-[`backends/mlx-schema.json`](backends/mlx-schema.json).
+[The release catalog](backends/mlx-releases.json) lists approved `mlx-server`
+builds for Apple Silicon. A compatible core selects the entry with the newest
+`published_at` whose `min_core_version` is at most its own version. Each entry
+pins one macOS arm64 archive by name, size and SHA-256. Its `tag_name` is
+`mlxvlm-macos-arm64-<fork-commit>`; `upstream_tag` identifies the upstream
+mlx-vlm version. See [the catalog schema](backends/mlx-releases-schema.json).
 
-```json
-{
-  "$schema": "./mlx-schema.json",
-  "upstream_repo": "AtomicBot-ai/atomic-chat-conf",
-  "tag_name": "mlxvlm-macos-arm64-a1b2c3d",
-  "upstream_tag": "v0.7.12",
-  "published_at": "2026-11-12T10:00:00Z",
-  "assets": [
-    {
-      "backend": "macos-arm64",
-      "name": "mlxvlm-mlx-server-macos-arm64.tar.gz",
-      "sha256": "…",
-      "size": 287000000
-    }
-  ]
-}
-```
-
-[`backends/mlx-manifest.staging.json`](backends/mlx-manifest.staging.json) is
-the candidate slot, in the same form: `mirror-mlx.yml` writes it, core's
-`engine-candidate` checks it, `mlx-approve.yml` copies it into the live one.
-
-### Who reads it
-
-- **Atomic Chat core** reads it from `main` (no pinned commit) to show the MLX
-  build catalog, check for an MLX update and install one into
-  `<data>/mlx/backends`. It keeps the last accepted copy on disk and answers
-  from it when offline. `ATOMIC_MLX_MANIFEST_URL` (`https://` or `file://`)
-  points core at another copy during development.
-- **The desktop Makefile** (`make build-mlx-server` in `atomic-chat`) bundles
-  the same build into the installer, checking `sha256` before unpacking, and
-  writes `{tag, published_at}` next to the binary so core can compare the
-  bundled build with downloaded ones. `MLX_MANIFEST=<file>` points it at a
-  local copy.
-- **The hatchet pipeline** compares new Neywa-Labs/mlx-vlm releases with
-  `upstream_tag`.
-
-Because core reads `main` directly, **merging a newer `published_at` offers
-that build as an update to every running client** within about an hour.
-
-### Fields
-
-- `upstream_repo` — the repository whose release holds the archive: this one
-  for a mirrored build, `AtomicBot-ai/mlx-vlm` for the builds before
-  `mirror-mlx.yml`. The download URL is
-  `https://github.com/<upstream_repo>/releases/download/<tag_name>/<name>`.
-- `tag_name` — `mlxvlm-macos-arm64-<commit>`, the fork commit the build was
-  made at. Released cores accept no other form. The commit hash says nothing
-  about order.
-- `upstream_tag` (optional) — the Neywa-Labs/mlx-vlm release the build is
-  based on. Clients ignore it.
-- `published_at` — the release's `publishedAt` on GitHub. This is the version
-  order: clients treat a build as an update only when it was published
-  strictly later than the active one, so rolling the manifest back to an older
-  release never downgrades anyone. A bad build is fixed by a newer one.
-- `assets` — exactly one archive, `backend: "macos-arm64"`. `sha256` and
-  `size` are mandatory: the pinned hash is the only check on what gets
-  executed. `sha256` is the asset's GitHub `digest` without the `sha256:`
-  prefix.
-
-### The referenced release is never deleted or re-uploaded
-
-The release that `backends/mlx-manifest.json` on `main` points at **must not
-be deleted, and its asset must not be re-uploaded**. Deleting it breaks every
-MLX install and every desktop build (404); re-uploading the archive changes
-its hash, so every install and build fails the `sha256` check. To ship a
-different build, publish a new release and repoint the manifest. Once `main`
-points elsewhere, the old release may go. `mirror-mlx.yml` refuses to mirror
-the tag the live manifest names, and prunes only mirrored MLX releases no
-manifest names.
+Released clients that read [the single-build manifest](backends/mlx-manifest.json)
+and the desktop installer continue using the v0.7.12 baseline. The catalog
+also includes that build with `min_core_version` set to `0.0.0`.
 
 ### Updating MLX
 
-The hatchet pipeline does this for every new Neywa-Labs/mlx-vlm release; by
-hand it is the same three steps:
+Hatchet runs the following sequence for each new [mlx-vlm release](https://github.com/Neywa-Labs/mlx-vlm/releases).
 
-1. **Mirror the fork's build** of the tag. `atomic_rev` is the first seven
-   characters of the fork commit the build ran at (in the fork release's
-   notes):
-
-   ```bash
-   gh workflow run mirror-mlx.yml -R AtomicBot-ai/atomic-chat-conf -f tag=v0.7.12 -f atomic_rev=a1b2c3d
-   ```
-
-   It checks the Developer ID signature and the notarization on macOS, copies
-   the archive into the release `mlxvlm-macos-arm64-<atomic_rev>` here and
-   writes the staging manifest.
-2. **Check it on a core release**: core's `engine-candidate.yml` with
-   `engine=mlx`, `repo=AtomicBot-ai/atomic-chat-conf`,
-   `tag=mlxvlm-macos-arm64-<atomic_rev>`. Its `results.json` must say `pass`;
-   `conf.sha` in it is the commit of this repository it read.
-3. **Approve** with that commit:
+1. Mirror the signed, notarized fork build. Use the first seven hex characters
+   of the fork commit that produced the archive. The mirror verifies its
+   Developer ID signature and notarization, checks the release digest and
+   writes [the staging manifest](backends/mlx-manifest.staging.json).
 
    ```bash
-   gh workflow run mlx-approve.yml -R AtomicBot-ai/atomic-chat-conf -f tag=mlxvlm-macos-arm64-a1b2c3d -f conf_sha=<conf.sha>
+   gh workflow run mirror-mlx.yml -R AtomicBot-ai/atomic-chat-conf -f tag=v0.8.4 -f atomic_rev=fcfa6aa
    ```
 
-   It checks the staging manifest of that commit against the release, refuses
-   a tag no passing `engine-candidate` run backs, and pushes it to
-   `backends/mlx-manifest.json`.
+2. Check the mirrored tag against the core release that will be the minimum
+   supported version. The macOS arm64 candidate live cell must pass on the
+   mirrored archive. Take the conf SHA and core version from `results.json`.
+
+   ```bash
+   gh workflow run engine-candidate.yml -R AtomicBot-ai/atomic-chat-core -f engine=mlx -f repo=AtomicBot-ai/atomic-chat-conf -f tag=mlxvlm-macos-arm64-fcfa6aa -f core_ref=v0.25.1 -f suites=live
+   ```
+
+3. Approve the checked snapshot. Supply its conf commit even if a newer
+   candidate has since taken the staging slot.
+
+   ```bash
+   gh workflow run mlx-approve.yml -R AtomicBot-ai/atomic-chat-conf -f tag=mlxvlm-macos-arm64-fcfa6aa -f conf_sha="$CONF_SHA" -f min_core_version=0.25.1
+   ```
+
+   Approval matches the live result to the artifact digest, tag, repository,
+   conf commit, core release commit and package version. It appends the
+   snapshot to the catalog. The mirror preserves the legacy baseline and
+   every approved release during both re-mirroring and cleanup.
 
 ## Foundry Local runtime manifest
 
@@ -3121,7 +3056,8 @@ every push and pull request. It performs the following checks:
   `sha256` and `size`, and an RFC 3339 `published_at` (ajv ignores `format`
   here) on both, plus that broken copies fail the schema.
   `.github/scripts/mlx-approve.test.mjs` checks the approval against a fixture
-  release (`.github/fixtures/mlx/`).
+  release (`.github/fixtures/mlx/`). The catalog also validates against
+  `backends/mlx-releases-schema.json` and keeps the original build for older clients.
 - `ajv` validates `backends/foundry-local-manifest.json` against
   `backends/foundry-local-schema.json`, and
   `.github/scripts/foundry-local-manifest-check.mjs` checks unique tags,
@@ -3232,6 +3168,7 @@ npx ajv-cli@5 validate -s backends/turboquant-schema.json -d backends/turboquant
 npx ajv-cli@5 validate -s backends/sdcpp-schema.json -d backends/sdcpp-manifest.json --strict=false
 npx ajv-cli@5 validate -s backends/audiocpp-schema.json -d backends/audiocpp-manifest.staging.json --strict=false
 node .github/scripts/audiocpp-manifest-check.mjs
+npx ajv-cli@5 validate -r backends/mlx-schema.json -s backends/mlx-releases-schema.json -d backends/mlx-releases.json --strict=false
 npx ajv-cli@5 validate -s backends/mlx-schema.json -d backends/mlx-manifest.json --strict=false
 npx ajv-cli@5 validate -s backends/mlx-schema.json -d backends/mlx-manifest.staging.json --strict=false
 npx ajv-cli@5 validate -s backends/foundry-local-schema.json -d backends/foundry-local-manifest.json --strict=false

@@ -1,36 +1,17 @@
 #!/usr/bin/env node
-// Moves a checked MLX build from the staging manifest to the live one
-// (mlx-approve.yml).
-//
-//   check --tag mlxvlm-macos-arm64-a1b2c3d --conf-sha <40 hex>
-//       fail unless backends/mlx-manifest.staging.json at that commit names the
-//       tag, downloads from this repository, and its archive is in this
-//       repository's release of the tag with the same size and sha256 (the
-//       release's own digest)
-//   approve --tag mlxvlm-macos-arm64-a1b2c3d --conf-sha <40 hex>
-//       write that staging manifest to backends/mlx-manifest.json
-//
-// mirror-mlx.yml (by default into backends/mlx-manifest.staging.json) copies the
-// fork's signed and notarized build into a release here and writes the staging
-// manifest; core's engine-candidate checks that release and records the conf
-// commit it read (results.json conf.sha). The live manifest gets the staging
-// manifest of that commit, not of main: a newer candidate may hold the slot by
-// now.
-//
-// Released cores accept only tag_name ^mlxvlm-macos-arm64-[0-9a-f]{7,40}$ and
-// build the download URL from upstream_repo, so a mirrored build is named
-// mlxvlm-macos-arm64-<rev> (rev: the fork commit it was built at) and its
-// manifest names this repository. The manifest has no updated_at (the schema
-// allows none): cores order MLX builds by published_at, the mirror release's.
+// Approve the exact staging manifest checked by engine-candidate, preserving every
+// published entry and the single-build manifest used by released clients.
 
 import { execFileSync } from 'node:child_process'
-import { writeFileSync } from 'node:fs'
+import { readFileSync, writeFileSync } from 'node:fs'
+import { isDeepStrictEqual } from 'node:util'
 import { fileURLToPath } from 'node:url'
 import { MIRROR_REPO } from './upstream-releases.mjs'
 
 export const TAG_RE = /^mlxvlm-macos-arm64-[0-9a-f]{7}$/
 export const CONF_SHA_RE = /^[0-9a-f]{40}$/
-export const LIVE = 'backends/mlx-manifest.json'
+export const FLOOR_RE = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/
+export const CATALOG = 'backends/mlx-releases.json'
 export const STAGING = 'backends/mlx-manifest.staging.json'
 
 /**
@@ -87,7 +68,7 @@ const argValue = (argv, name) => {
 function main(argv) {
   const command = argv[0]
   if (command !== 'check' && command !== 'approve') {
-    process.stderr.write('Usage: mlx-approve.mjs check|approve --tag <tag> --conf-sha <sha> (see the header)\n')
+    process.stderr.write('Usage: mlx-approve.mjs check|approve --tag <tag> --conf-sha <sha> [--min-core-version X.Y.Z for approve]\n')
     return 2
   }
   const tag = argValue(argv, '--tag')
@@ -107,8 +88,18 @@ function main(argv) {
 
   // `check` ran first in the workflow; this only refuses a mixed-up pair.
   if (staged.tag_name !== tag) throw new Error(`${STAGING} at ${sha} names ${staged.tag_name}, not ${tag}`)
-  writeFileSync(LIVE, `${JSON.stringify(staged, null, 2)}\n`)
-  process.stdout.write(`${LIVE}: ${tag} from ${sha.slice(0, 7)}\n`)
+  const floor = argValue(argv, '--min-core-version')
+  if (!FLOOR_RE.test(floor ?? '')) throw new Error('--min-core-version must be a release version (e.g. 0.25.1)')
+  const { $schema: _schema, ...fields } = staged
+  const entry = { ...fields, min_core_version: floor }
+  const catalog = JSON.parse(readFileSync(CATALOG, 'utf8'))
+  const existing = catalog.releases.find((r) => r.tag_name === tag)
+  if (existing && !isDeepStrictEqual(existing, entry)) throw new Error(`${tag} already has a different approval`)
+  if (!existing) {
+    catalog.releases.push(entry)
+    writeFileSync(CATALOG, `${JSON.stringify(catalog, null, 2)}\n`)
+  }
+  process.stdout.write(`${CATALOG}: ${tag} from ${sha.slice(0, 7)} on core v${floor}\n`)
   return 0
 }
 

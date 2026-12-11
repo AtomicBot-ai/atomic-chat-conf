@@ -1,0 +1,55 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Approved MLX server releases",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "releases"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schema_version": {
+      "const": 1
+    },
+    "releases": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "tag_name",
+          "upstream_repo",
+          "upstream_tag",
+          "published_at",
+          "assets",
+          "min_core_version"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "tag_name": {
+            "$ref": "mlx-schema.json#/properties/tag_name"
+          },
+          "upstream_repo": {
+            "$ref": "mlx-schema.json#/properties/upstream_repo"
+          },
+          "upstream_tag": {
+            "$ref": "mlx-schema.json#/properties/upstream_tag"
+          },
+          "published_at": {
+            "$ref": "mlx-schema.json#/properties/published_at"
+          },
+          "assets": {
+            "$ref": "mlx-schema.json#/properties/assets"
+          },
+          "min_core_version": {
+            "type": "string",
+            "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$"
+          }
+        }
+      }
+    }
+  }
+}
