@@ -41,7 +41,7 @@ test('strata-catalog-compat: exact released core 0.21.2 reader accepts Strata an
 test('strata-catalog-compat: new reader accepts the old catalog without a Strata collection', () => {
   const data = validateCatalog(withoutStrata())
   assert.deepEqual(projectStrata(data), { schema_version: 1, models: [] })
-  assert.equal(projectStrata(validateCatalog(current())).models.filter(d => !d.profile_id).length, 35)
+  assert.equal(projectStrata(validateCatalog(current())).models.filter(d => !d.profile_id && d.family !== 'qwen4').length, 35)
 })
 
 test('strata-catalog-compat: documented file URLs read the production manifest and catalog', () => {
@@ -49,7 +49,7 @@ test('strata-catalog-compat: documented file URLs read the production manifest a
   assert.ok(manifest.releases.length > 0)
   assert.deepEqual(checkStrataManifest(manifest), [])
   const data = validateCatalog(read(pathToFileURL(resolve('models/catalog.json'))))
-  assert.equal(projectStrata(data).models.filter(d => !d.profile_id).length, 35)
+  assert.equal(projectStrata(data).models.filter(d => !d.profile_id && d.family !== 'qwen4').length, 35)
 })
 
 test('strata-catalog-compat: older Strata readers retain their six definitions', () => {

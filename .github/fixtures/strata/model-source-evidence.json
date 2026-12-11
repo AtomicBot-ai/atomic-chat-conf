@@ -2071,6 +2071,30 @@
       "size": 36771591232,
       "sha256": "18305a5afbf8087e1f88a9f2978cc74650357f482629d346349ed374cb7c8451",
       "hub_lfs_sha256": "18305a5afbf8087e1f88a9f2978cc74650357f482629d346349ed374cb7c8451"
+    },
+    {
+      "source": {
+        "id": "unsloth",
+        "host": "huggingface",
+        "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+        "revision": "85a51187d937d87d799be9a10fa30732ee31432c"
+      },
+      "source_path": "UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00001-of-00002.gguf",
+      "size": 24719106144,
+      "sha256": "c70ce391c1a6bb464837e52c5c5648292cb48b7ab38fb01b2238ed0676b97cb8",
+      "hub_lfs_sha256": "c70ce391c1a6bb464837e52c5c5648292cb48b7ab38fb01b2238ed0676b97cb8"
+    },
+    {
+      "source": {
+        "id": "unsloth",
+        "host": "huggingface",
+        "repo": "unsloth/Qwen4-35B-A3B-GGUF",
+        "revision": "85a51187d937d87d799be9a10fa30732ee31432c"
+      },
+      "source_path": "UD-Q4_K_XL/Qwen4-35B-A3B-UD-Q4_K_XL-00002-of-00002.gguf",
+      "size": 11520258240,
+      "sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4",
+      "hub_lfs_sha256": "419b93856e79a6f2338160d98d3b6b75042c57786af92c3010405b7b808dc4b4"
     }
   ]
 }

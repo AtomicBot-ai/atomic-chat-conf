@@ -47,7 +47,8 @@
               "fastflowlm",
               "strata",
               "strata-cuda",
-              "strata-profile"
+              "strata-profile",
+              "strata-qwen4-v2"
             ]
           },
           "definition": {
@@ -215,7 +216,7 @@
             "if": {
               "properties": {
                 "kind": {
-                  "enum": ["strata", "strata-cuda", "strata-profile"]
+                  "enum": ["strata", "strata-cuda", "strata-profile", "strata-qwen4-v2"]
                 }
               }
             },
@@ -329,6 +330,9 @@
               }
             }
           }
+        },
+        "strata-qwen4-v2-models": {
+          "$ref": "#/properties/collections/properties/strata-models"
         },
         "strata-profile-models": {
           "$ref": "#/properties/collections/properties/strata-models"
@@ -1040,7 +1044,8 @@
           "enum": [
             "qwen38",
             "qwen36",
-            "deepseek41"
+            "deepseek41",
+            "qwen4"
           ]
         },
         "variant_id": {
@@ -1078,7 +1083,8 @@
           "enum": [
             "strata-qwen38-v1",
             "strata-qwen36-v1",
-            "strata-deepseek41-v1"
+            "strata-deepseek41-v1",
+            "strata-qwen4-v1"
           ]
         },
         "sources": {
@@ -1176,7 +1182,6 @@
           "additionalProperties": false,
           "required": [
             "weights",
-            "vision",
             "tokenizer_from",
             "chat_template_from",
             "drafting"
@@ -1345,7 +1350,8 @@
               "enum": [
                 "strata-qwen38-v1",
                 "strata-qwen36-v1",
-                "strata-deepseek41-v1"
+                "strata-deepseek41-v1",
+                "strata-qwen4-v1"
               ]
             },
             "disk_components": {
@@ -1407,6 +1413,11 @@
         }
       },
       "allOf": [
+        {
+          "if": { "properties": { "family": { "const": "qwen4" } } },
+          "then": { "properties": { "inputs": { "not": { "required": ["vision"] } } } },
+          "else": { "properties": { "inputs": { "required": ["vision"] } } }
+        },
         {
           "if": {
             "properties": {
