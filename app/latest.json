@@ -1,7 +1,7 @@
 {
   "$schema": "./schema.json",
   "schema_version": 1,
-  "updated_at": "2026-12-11T21:56:35Z",
+  "updated_at": "2026-12-11T21:58:49Z",
   "version": "2.6.11",
   "tag": "v2.6.11",
   "release_url": "https://github.com/AtomicBot-ai/Atomic-Chat/releases/tag/v2.6.11",
