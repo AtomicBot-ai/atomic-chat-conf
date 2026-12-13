@@ -1,0 +1,47 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "enableCommunityMirror",
+    "routes"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "enableCommunityMirror": {
+      "type": "boolean"
+    },
+    "routes": {
+      "type": "object",
+      "patternProperties": {
+        "^[A-Za-z0-9_-][A-Za-z0-9_.-]*/[A-Za-z0-9_-][A-Za-z0-9_.-]*/resolve/[a-f0-9]{40}$": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "base",
+            "files"
+          ],
+          "properties": {
+            "base": {
+              "type": "string",
+              "pattern": "^https://(?:www\\.modelscope\\.cn/models|hf-mirror\\.net)/[A-Za-z0-9_-][A-Za-z0-9_.-]*/[A-Za-z0-9_-][A-Za-z0-9_.-]*/resolve/[a-f0-9]{40}$"
+            },
+            "files": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-][A-Za-z0-9_.-]*(?:/[A-Za-z0-9_-][A-Za-z0-9_.-]*)*$"
+              }
+            }
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

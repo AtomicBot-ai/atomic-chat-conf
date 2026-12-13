@@ -1,0 +1,446 @@
+{
+  "version": 1,
+  "enableCommunityMirror": false,
+  "routes": {
+    "Andycurrent/Qwen3.5-4B-Uncensored-HauhauCS-Aggressive/resolve/4c21f7568174721fc467790c0161e1c914fd8828": {
+      "base": "https://hf-mirror.net/Andycurrent/Qwen3.5-4B-Uncensored-HauhauCS-Aggressive/resolve/4c21f7568174721fc467790c0161e1c914fd8828",
+      "files": [
+        "Qwen3.5-4B-Uncensored-HauhauCS-Aggressive_Q3_k_m.gguf",
+        "mmproj-Qwen3.5-4B-Uncensored-HauhauCS-Aggressive-BF16.gguf",
+        "Qwen3.5-4B-Uncensored-HauhauCS-Aggressive_Q2_k.gguf"
+      ]
+    },
+    "AtomicChat/Inkling-2-Mini-GGUF/resolve/309509848b3151419aa26d069eb03db57fd29a00": {
+      "base": "https://www.modelscope.cn/models/AtomicChat/Inkling-2-Mini-GGUF/resolve/109cdd6060b742a1cdf158ebd364f47f6877f8aa",
+      "files": [
+        "Inkling-2-Mini-AD-IQ1_S.gguf"
+      ]
+    },
+    "AtomicChat/Inkling-2-Mini-GGUF/resolve/412917a4dbf42232b5366e00e5913926e63f2973": {
+      "base": "https://www.modelscope.cn/models/AtomicChat/Inkling-2-Mini-GGUF/resolve/109cdd6060b742a1cdf158ebd364f47f6877f8aa",
+      "files": [
+        "Inkling-2-Mini-AD-IQ1_S.gguf"
+      ]
+    },
+    "AtomicChat/LFM3-1.7B-GGUF/resolve/265bd3f609bd588c1c2c66851e36d4dd6557a063": {
+      "base": "https://www.modelscope.cn/models/AtomicChat/LFM3-1.7B-GGUF/resolve/eeb44215d8c411fb1a64d5804d979c211e6ad14e",
+      "files": [
+        "LFM3-1.7B-AD-Q4_K_M.gguf"
+      ]
+    },
+    "AtomicChat/LFM3-1.7B-Uncensored-GGUF/resolve/3ad712542eb9de349dbd28f2739b69c925cdec7d": {
+      "base": "https://hf-mirror.net/AtomicChat/LFM3-1.7B-Uncensored-GGUF/resolve/3ad712542eb9de349dbd28f2739b69c925cdec7d",
+      "files": [
+        "LFM3-1.7B-Uncensored-AD-Q4_K_M.gguf"
+      ]
+    },
+    "AtomicChat/Qwen4-35B-A3B-GGUF/resolve/bb40ef2c0b76d81df43724f2b0e3477badaee437": {
+      "base": "https://www.modelscope.cn/models/AtomicChat/Qwen4-35B-A3B-GGUF/resolve/1aeae3d015b619787b2f1d5db929448893e125d9",
+      "files": [
+        "Qwen4-35B-A3B-AD-IQ2_XS-PLE-00001-of-00002.gguf",
+        "Qwen4-35B-A3B-AD-IQ2_XS-PLE-00002-of-00002.gguf"
+      ]
+    },
+    "Edge0/Edge0-8B-A1B-preview/resolve/269b9a2c4a69d897c50e9f4e125328481d7c0fcf": {
+      "base": "https://www.modelscope.cn/models/Edge0/Edge0-8B-A1B-preview/resolve/d2eba0e03dd3ac2a6191417df88b832cacca5708",
+      "files": [
+        "config.json",
+        "lora_edge0_8b.safetensors",
+        "model.safetensors",
+        "prerouter_edge0_8b.safetensors",
+        "tokenizer.json"
+      ]
+    },
+    "Gatchamn/coreml-dreamshaper-8-8bit/resolve/f550f580a710a70291b4c2eadc42fb4df48332b3": {
+      "base": "https://hf-mirror.net/Gatchamn/coreml-dreamshaper-8-8bit/resolve/f550f580a710a70291b4c2eadc42fb4df48332b3",
+      "files": [
+        "TextEncoder.mlmodelc/analytics/coremldata.bin",
+        "TextEncoder.mlmodelc/coremldata.bin",
+        "TextEncoder.mlmodelc/metadata.json",
+        "TextEncoder.mlmodelc/model.mil",
+        "TextEncoder.mlmodelc/weights/weight.bin",
+        "Unet.mlmodelc/analytics/coremldata.bin",
+        "Unet.mlmodelc/coremldata.bin",
+        "Unet.mlmodelc/metadata.json",
+        "Unet.mlmodelc/model.mil",
+        "Unet.mlmodelc/weights/weight.bin",
+        "VAEDecoder.mlmodelc/analytics/coremldata.bin",
+        "VAEDecoder.mlmodelc/coremldata.bin",
+        "VAEDecoder.mlmodelc/metadata.json",
+        "VAEDecoder.mlmodelc/model.mil",
+        "VAEDecoder.mlmodelc/weights/weight.bin",
+        "demo.png",
+        "merges.txt",
+        "vocab.json"
+      ]
+    },
+    "HauhauCS/Qwen3.5-2B-Uncensored-HauhauCS-Aggressive/resolve/2bcf35c1ebf62c837c12c1aa90b578ff4717e831": {
+      "base": "https://hf-mirror.net/HauhauCS/Qwen3.5-2B-Uncensored-HauhauCS-Aggressive/resolve/2bcf35c1ebf62c837c12c1aa90b578ff4717e831",
+      "files": [
+        "Qwen3.5-2B-Uncensored-HauhauCS-Aggressive-Q4_K_M.gguf",
+        "mmproj-Qwen3.5-2B-Uncensored-HauhauCS-Aggressive-f16.gguf"
+      ]
+    },
+    "HauhauCS/Qwen3.5-4B-Uncensored-HauhauCS-Aggressive/resolve/c09cdbcdb1fefad6d335809d445621b5f5ba0c6e": {
+      "base": "https://hf-mirror.net/HauhauCS/Qwen3.5-4B-Uncensored-HauhauCS-Aggressive/resolve/c09cdbcdb1fefad6d335809d445621b5f5ba0c6e",
+      "files": [
+        "Qwen3.5-4B-Uncensored-HauhauCS-Aggressive-Q4_K_M.gguf",
+        "mmproj-Qwen3.5-4B-Uncensored-HauhauCS-Aggressive-BF16.gguf"
+      ]
+    },
+    "JMingo/gemma-4-E2B-it-ultra-uncensored-heretic-UD-GGUF/resolve/d5afd4d0d80a9b19abf3ca5cb792753c552a1cc0": {
+      "base": "https://hf-mirror.net/JMingo/gemma-4-E2B-it-ultra-uncensored-heretic-UD-GGUF/resolve/d5afd4d0d80a9b19abf3ca5cb792753c552a1cc0",
+      "files": [
+        "gemma-4-E2B-it-ultra-uncensored-heretic-Q3_K_M.gguf"
+      ]
+    },
+    "Jacknjill10101/Edge0-35B-A3B-repacked/resolve/72d9248c8ed0ecfa5a75fc978eabafc7a27d48ae": {
+      "base": "https://hf-mirror.net/Jacknjill10101/Edge0-35B-A3B-repacked/resolve/72d9248c8ed0ecfa5a75fc978eabafc7a27d48ae",
+      "files": [
+        "experts-L00.bin",
+        "experts-L01.bin",
+        "experts-L02.bin",
+        "experts-L03.bin",
+        "experts-L04.bin",
+        "experts-L05.bin",
+        "experts-L06.bin",
+        "experts-L07.bin",
+        "experts-L08.bin",
+        "experts-L09.bin",
+        "experts-L10.bin",
+        "experts-L11.bin",
+        "experts-L12.bin",
+        "experts-L13.bin",
+        "experts-L14.bin",
+        "experts-L15.bin",
+        "experts-L16.bin",
+        "experts-L17.bin",
+        "experts-L18.bin",
+        "experts-L19.bin",
+        "experts-L20.bin",
+        "experts-L21.bin",
+        "experts-L22.bin",
+        "experts-L23.bin",
+        "experts-L24.bin",
+        "experts-L25.bin",
+        "experts-L26.bin",
+        "experts-L27.bin",
+        "experts-L28.bin",
+        "experts-L29.bin",
+        "experts-L30.bin",
+        "experts-L31.bin",
+        "experts-L32.bin",
+        "experts-L33.bin",
+        "experts-L34.bin",
+        "experts-L35.bin",
+        "experts-L36.bin",
+        "experts-L37.bin",
+        "experts-L38.bin",
+        "experts-L39.bin",
+        "lora_edge0_35b.safetensors",
+        "model.safetensors.index.json",
+        "prerouter-stacked.safetensors",
+        "resident.safetensors",
+        "tokenizer.bin"
+      ]
+    },
+    "LiquidAI/LFM2-700M-GGUF/resolve/fd39e80d7a5ac61494ffff577e61bbbfddbd0d02": {
+      "base": "https://www.modelscope.cn/models/LiquidAI/LFM2-700M-GGUF/resolve/190070805c30bf36deb0803046267dc61cba7d68",
+      "files": [
+        "LFM2-700M-Q4_K_M.gguf"
+      ]
+    },
+    "LiquidAI/LFM2.5-1.2B-Thinking-GGUF/resolve/b71945805f7d4d87dabd73e26098d44bcad6c35f": {
+      "base": "https://www.modelscope.cn/models/LiquidAI/LFM2.5-1.2B-Thinking-GGUF/resolve/6ae105561fdb7db1f890b570d439d40637065a3a",
+      "files": [
+        "LFM2.5-1.2B-Thinking-Q4_K_M.gguf"
+      ]
+    },
+    "LiquidAI/LFM2.5-2.6B-GGUF/resolve/e7caca5d835a3901a8e0d63e94009429bafafdfc": {
+      "base": "https://www.modelscope.cn/models/LiquidAI/LFM2.5-2.6B-GGUF/resolve/985448f701ae46de72f63dfb09457944bd3a941e",
+      "files": [
+        "LFM2.5-2.6B-Q4_K_M.gguf"
+      ]
+    },
+    "LiquidAI/LFM2.5-VL-1.6B-GGUF/resolve/36fc16bc95133424921bcc3da009e83b2f23ffb5": {
+      "base": "https://www.modelscope.cn/models/LiquidAI/LFM2.5-VL-1.6B-GGUF/resolve/584393862a005ed01c646c3cf34f4d482e3c2fce",
+      "files": [
+        "LFM2.5-VL-1.6B-Q4_0.gguf",
+        "mmproj-LFM2.5-VL-1.6b-Q8_0.gguf"
+      ]
+    },
+    "LiquidAI/LFM2.5-VL-3B-GGUF/resolve/6f730e9a2c454e8af9adc29db58e638e01e5957f": {
+      "base": "https://www.modelscope.cn/models/LiquidAI/LFM2.5-VL-3B-GGUF/resolve/2f4b6f5ee4eee4e510fc5398eb35e8a4e9a62f6c",
+      "files": [
+        "LFM2.5-VL-3B-Q4_0.gguf",
+        "mmproj-LFM2.5-VL-3B-Q8_0.gguf"
+      ]
+    },
+    "LiquidAI/LFM3-Audio-2B-GGUF/resolve/39670cb5c42e9c4bfe046519ba7ffbe47f9552ad": {
+      "base": "https://www.modelscope.cn/models/LiquidAI/LFM3-Audio-2B-GGUF/resolve/81a17c3a60bbcc019a2e8566b8ec5981c5a61830",
+      "files": [
+        "LFM3-Audio-2B-Q4_K_M.gguf",
+        "mmproj-LFM3-Audio-2B-Q8_0.gguf"
+      ]
+    },
+    "LiquidAI/LFM3-Omni-2B-GGUF/resolve/d508b88f08a5b4286f2d2805a6a8d69a0ff44c72": {
+      "base": "https://www.modelscope.cn/models/LiquidAI/LFM3-Omni-2B-GGUF/resolve/c70b40d1504cf2bcc02f1b17baa196d04471b1e3",
+      "files": [
+        "LFM3-Omni-2B-Q4_K_M.gguf",
+        "mmproj-LFM3-Omni-2B-Q8_0.gguf"
+      ]
+    },
+    "SoreGus/Qwen3-1.7B-CoreAI/resolve/b43e265043bff7b8776dcf409ee0684efb19102f": {
+      "base": "https://hf-mirror.net/SoreGus/Qwen3-1.7B-CoreAI/resolve/b43e265043bff7b8776dcf409ee0684efb19102f",
+      "files": [
+        "macOS/qwen3_1_7b_4bit_dynamic/metadata.json",
+        "macOS/qwen3_1_7b_4bit_dynamic/qwen3_1_7b_4bit_dynamic.aimodel/main.hash",
+        "macOS/qwen3_1_7b_4bit_dynamic/qwen3_1_7b_4bit_dynamic.aimodel/main.mlirb",
+        "macOS/qwen3_1_7b_4bit_dynamic/qwen3_1_7b_4bit_dynamic.aimodel/metadata.json",
+        "macOS/qwen3_1_7b_4bit_dynamic/tokenizer/chat_template.jinja",
+        "macOS/qwen3_1_7b_4bit_dynamic/tokenizer/tokenizer.json",
+        "macOS/qwen3_1_7b_4bit_dynamic/tokenizer/tokenizer_config.json"
+      ]
+    },
+    "ageraeb/Qwen3.5-4B-Uncensored-HauhauCS-Aggressive-GGUF/resolve/1a3a7fbdab4870ffd96fe0992d345aad5773d04a": {
+      "base": "https://hf-mirror.net/ageraeb/Qwen3.5-4B-Uncensored-HauhauCS-Aggressive-GGUF/resolve/1a3a7fbdab4870ffd96fe0992d345aad5773d04a",
+      "files": [
+        "mmproj-Qwen3.5-4B-Uncensored-HauhauCS-Aggressive-BF16.gguf"
+      ]
+    },
+    "andrevp/Qwen3.5-2B-Distilled-OPUS-Heretic-MLX-VLM-4bit/resolve/472d6005461e7b48c2fab344899f433e5999d464": {
+      "base": "https://hf-mirror.net/andrevp/Qwen3.5-2B-Distilled-OPUS-Heretic-MLX-VLM-4bit/resolve/472d6005461e7b48c2fab344899f433e5999d464",
+      "files": [
+        "chat_template.jinja",
+        "config.json",
+        "generation_config.json",
+        "model.safetensors",
+        "model.safetensors.index.json",
+        "preprocessor_config.json",
+        "processor_config.json",
+        "tokenizer.json",
+        "tokenizer_config.json"
+      ]
+    },
+    "avan-ag/Qwen3.5-4B-Uncensored-MLX-4bit/resolve/fb98fbc59c71a567f3e23435386c9e93951261db": {
+      "base": "https://hf-mirror.net/avan-ag/Qwen3.5-4B-Uncensored-MLX-4bit/resolve/fb98fbc59c71a567f3e23435386c9e93951261db",
+      "files": [
+        "chat_template.jinja",
+        "config.json",
+        "generation_config.json",
+        "model.safetensors",
+        "model.safetensors.index.json",
+        "tokenizer.json",
+        "tokenizer_config.json"
+      ]
+    },
+    "belgrat/realistic-vision-v5.1-coreml/resolve/efe94cf64365f72a8bb8fbfcc767e230a96cea85": {
+      "base": "https://hf-mirror.net/belgrat/realistic-vision-v5.1-coreml/resolve/efe94cf64365f72a8bb8fbfcc767e230a96cea85",
+      "files": [
+        "realistic-vision-v5.1-coreml.zip"
+      ]
+    },
+    "deadbydawn101/gemma-4-E2B-Heretic-Uncensored-mlx-4bit/resolve/cde01efcb11f8a12e88a953b752fc16062aa1486": {
+      "base": "https://hf-mirror.net/deadbydawn101/gemma-4-E2B-Heretic-Uncensored-mlx-4bit/resolve/cde01efcb11f8a12e88a953b752fc16062aa1486",
+      "files": [
+        "chat_template.jinja",
+        "config.json",
+        "generation_config.json",
+        "model.safetensors",
+        "model.safetensors.index.json",
+        "processor_config.json",
+        "tokenizer.json",
+        "tokenizer_config.json"
+      ]
+    },
+    "ggml-org/SmolLM3-3B-GGUF/resolve/4965cb60b150737b68a0408c36aeefb65078f894": {
+      "base": "https://www.modelscope.cn/models/ggml-org/SmolLM3-3B-GGUF/resolve/19d6c287c7dd2438bb3e97107bbbae86d9a29951",
+      "files": [
+        "SmolLM3-Q4_K_M.gguf"
+      ]
+    },
+    "ggml-org/gemma-3-1b-it-GGUF/resolve/f9c28bcd85737ffc5aef028638d3341d49869c27": {
+      "base": "https://www.modelscope.cn/models/ggml-org/gemma-3-1b-it-GGUF/resolve/9676ad3d57c33604bce06ac569e75ded4da3e2f5",
+      "files": [
+        "gemma-3-1b-it-Q4_K_M.gguf"
+      ]
+    },
+    "mlboydaisuke/qwen3-0.6b-CoreAI-official/resolve/7406ece3596e2ea16185a98ae32aafd2753d40a3": {
+      "base": "https://hf-mirror.net/mlboydaisuke/qwen3-0.6b-CoreAI-official/resolve/7406ece3596e2ea16185a98ae32aafd2753d40a3",
+      "files": [
+        "macos/metadata.json",
+        "macos/qwen3_0_6b_4bit_dynamic.aimodel/main.hash",
+        "macos/qwen3_0_6b_4bit_dynamic.aimodel/main.mlirb",
+        "macos/qwen3_0_6b_4bit_dynamic.aimodel/metadata.json",
+        "macos/tokenizer/added_tokens.json",
+        "macos/tokenizer/chat_template.jinja",
+        "macos/tokenizer/merges.txt",
+        "macos/tokenizer/special_tokens_map.json",
+        "macos/tokenizer/tokenizer.json",
+        "macos/tokenizer/tokenizer_config.json",
+        "macos/tokenizer/vocab.json"
+      ]
+    },
+    "mlboydaisuke/qwen3-4b-CoreAI-official/resolve/f3d6746370fbb73ee57f2de9ebe111eb628287f1": {
+      "base": "https://hf-mirror.net/mlboydaisuke/qwen3-4b-CoreAI-official/resolve/f3d6746370fbb73ee57f2de9ebe111eb628287f1",
+      "files": [
+        "macos/metadata.json",
+        "macos/qwen3_4b_4bit_dynamic.aimodel/main.hash",
+        "macos/qwen3_4b_4bit_dynamic.aimodel/main.mlirb",
+        "macos/qwen3_4b_4bit_dynamic.aimodel/metadata.json",
+        "macos/tokenizer/added_tokens.json",
+        "macos/tokenizer/chat_template.jinja",
+        "macos/tokenizer/merges.txt",
+        "macos/tokenizer/special_tokens_map.json",
+        "macos/tokenizer/tokenizer.json",
+        "macos/tokenizer/tokenizer_config.json",
+        "macos/tokenizer/vocab.json"
+      ]
+    },
+    "mlx-community/Qwen3.5-0.8B-4bit/resolve/da28692b5f139cb0ec58a356b437486b7dac7462": {
+      "base": "https://www.modelscope.cn/models/mlx-community/Qwen3.5-0.8B-4bit/resolve/f607c492a6aeeb50ca73cca0b924c006331a02af",
+      "files": [
+        "chat_template.jinja",
+        "config.json",
+        "model.safetensors",
+        "model.safetensors.index.json",
+        "preprocessor_config.json",
+        "processor_config.json",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "video_preprocessor_config.json",
+        "vocab.json"
+      ]
+    },
+    "mlx-community/Qwen3.5-2B-4bit/resolve/674aaa7240b91e8012fcad5d791b7dfe5ba90207": {
+      "base": "https://www.modelscope.cn/models/mlx-community/Qwen3.5-2B-4bit/resolve/ffa48c63955c56e22d76c1b2acd9b89e26310618",
+      "files": [
+        "chat_template.jinja",
+        "config.json",
+        "model.safetensors",
+        "model.safetensors.index.json",
+        "preprocessor_config.json",
+        "processor_config.json",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "video_preprocessor_config.json",
+        "vocab.json"
+      ]
+    },
+    "mlx-community/Qwen3.5-4B-4bit/resolve/0e7ffd5c629ef7719d4cbc04069232580bfa9d9c": {
+      "base": "https://www.modelscope.cn/models/mlx-community/Qwen3.5-4B-4bit/resolve/ab9c7a42fd31095a40634b3362317779dee9e7fa",
+      "files": [
+        "chat_template.jinja",
+        "config.json",
+        "model.safetensors",
+        "model.safetensors.index.json",
+        "preprocessor_config.json",
+        "processor_config.json",
+        "tokenizer.json",
+        "tokenizer_config.json",
+        "video_preprocessor_config.json",
+        "vocab.json"
+      ]
+    },
+    "mlx-community/gemma-4-e2b-it-4bit/resolve/238767527555cb75a05732a84dff5d6ba0dd6809": {
+      "base": "https://www.modelscope.cn/models/mlx-community/gemma-4-e2b-it-4bit/resolve/3e9d138d26462b41728971de120827fdf4ab1859",
+      "files": [
+        "chat_template.jinja",
+        "config.json",
+        "generation_config.json",
+        "model.safetensors",
+        "model.safetensors.index.json",
+        "processor_config.json",
+        "tokenizer.json",
+        "tokenizer_config.json"
+      ]
+    },
+    "mradermacher/gemma-4-E2B-it-ultra-uncensored-heretic-GGUF/resolve/abda168a9ce7c142125135c2510908075d58b65e": {
+      "base": "https://hf-mirror.net/mradermacher/gemma-4-E2B-it-ultra-uncensored-heretic-GGUF/resolve/abda168a9ce7c142125135c2510908075d58b65e",
+      "files": [
+        "gemma-4-E2B-it-ultra-uncensored-heretic.mmproj-Q8_0.gguf"
+      ]
+    },
+    "prism-ml/Bonsai-27B-gguf/resolve/f10afb355f104535e3e3e98cf7ab7795c72bd292": {
+      "base": "https://www.modelscope.cn/models/prism-ml/Bonsai-27B-gguf/resolve/3b64a6c88934449194d27dd4ed977b33cb2ed498",
+      "files": [
+        "Bonsai-27B-Q1_0.gguf",
+        "Bonsai-27B-mmproj-Q8_0.gguf"
+      ]
+    },
+    "prism-ml/Bonsai-8B-gguf/resolve/48516770dd04643643e9f9019a2a349cf26c5dbd": {
+      "base": "https://www.modelscope.cn/models/prism-ml/Bonsai-8B-gguf/resolve/c23526cce90c581f180691c13a15c6723c32526e",
+      "files": [
+        "Bonsai-8B-Q1_0.gguf"
+      ]
+    },
+    "prism-ml/Ternary-Bonsai-2-2B-gguf/resolve/a6032a5089ac27e96be3a80c7b42d1ad0bd89887": {
+      "base": "https://www.modelscope.cn/models/prism-ml/Ternary-Bonsai-2-2B-gguf/resolve/74bbc05297116f1daad0c7c2fa4ced3467121cc0",
+      "files": [
+        "Ternary-Bonsai-2-2B-Q2_0.gguf",
+        "Ternary-Bonsai-2-2B-mmproj-Q8_0.gguf"
+      ]
+    },
+    "prism-ml/Ternary-Bonsai-2-4B-gguf/resolve/50ebba61be85e5be07e8083db468ace0fc1bac43": {
+      "base": "https://www.modelscope.cn/models/prism-ml/Ternary-Bonsai-2-4B-gguf/resolve/af4844baceecfb34dcd16be92668549f4216a16d",
+      "files": [
+        "Ternary-Bonsai-2-4B-Q2_0.gguf",
+        "Ternary-Bonsai-2-4B-mmproj-Q8_0.gguf"
+      ]
+    },
+    "prism-ml/Ternary-Bonsai-8B-gguf/resolve/c2aefbeb4b24469cd11579c3384b990404c17a30": {
+      "base": "https://www.modelscope.cn/models/prism-ml/Ternary-Bonsai-8B-gguf/resolve/e545b0e7d3b34c0112f45ef34fdfa782738db1c1",
+      "files": [
+        "Ternary-Bonsai-8B-Q2_0_g64.gguf"
+      ]
+    },
+    "prithivMLmods/Qwen3.5-0.8B-MTP-GGUF/resolve/e84039e503be9c81c5bfe3f0b0d00a7636894d9d": {
+      "base": "https://www.modelscope.cn/models/prithivMLmods/Qwen3.5-0.8B-MTP-GGUF/resolve/3607603d5add33350d94d1f76e312940c6d72cf9",
+      "files": [
+        "Qwen3.5-0.8B.Q4_K_M.gguf"
+      ]
+    },
+    "unsloth/Qwen3.5-0.8B-GGUF/resolve/6ab461498e2023f6e3c1baea90a8f0fe38ab64d0": {
+      "base": "https://www.modelscope.cn/models/unsloth/Qwen3.5-0.8B-GGUF/resolve/88467eb7c8e3b6e7894c794f373050d4dbc6ae8a",
+      "files": [
+        "Qwen3.5-0.8B-Q4_K_M.gguf",
+        "mmproj-F16.gguf"
+      ]
+    },
+    "unsloth/Qwen3.5-2B-GGUF/resolve/f6d5376be1edb4d416d56da11e5397a961aca8ae": {
+      "base": "https://www.modelscope.cn/models/unsloth/Qwen3.5-2B-GGUF/resolve/90057e31161eb95cc0bc1413c4f53b44de9b49c8",
+      "files": [
+        "Qwen3.5-2B-Q4_K_M.gguf",
+        "mmproj-F16.gguf"
+      ]
+    },
+    "unsloth/Qwen3.5-4B-GGUF/resolve/e87f176479d0855a907a41277aca2f8ee7a09523": {
+      "base": "https://www.modelscope.cn/models/unsloth/Qwen3.5-4B-GGUF/resolve/167b4afc359863325cb4164418c715421b4e9118",
+      "files": [
+        "Qwen3.5-4B-Q4_K_M.gguf",
+        "mmproj-F16.gguf"
+      ]
+    },
+    "unsloth/gemma-4-E2B-it-GGUF/resolve/0314792d7f1f7e229411f620751375812bb9faf2": {
+      "base": "https://www.modelscope.cn/models/unsloth/gemma-4-E2B-it-GGUF/resolve/ca58cd60378599dbbc95cde2872dd92b1c155344",
+      "files": [
+        "gemma-4-E2B-it-Q4_K_M.gguf",
+        "mmproj-F16.gguf"
+      ]
+    },
+    "unsloth/gemma-4-E2B-it-qat-mobile-GGUF/resolve/46af839dc23aceb4b965ab640dae7fc1bea39bba": {
+      "base": "https://www.modelscope.cn/models/unsloth/gemma-4-E2B-it-qat-mobile-GGUF/resolve/76046a4b7190d0ea2779de68e78aafe894b60fee",
+      "files": [
+        "gemma-4-E2B-it-qat-UD-Q2_K_XL.gguf",
+        "mmproj-F16.gguf"
+      ]
+    },
+    "unsloth/gemma-4-E4B-it-qat-mobile-GGUF/resolve/6a6e7121b977cefd85daa8fbc538fa485e7e8b1b": {
+      "base": "https://www.modelscope.cn/models/unsloth/gemma-4-E4B-it-qat-mobile-GGUF/resolve/90a6e0ab138bad2703d2df14929f492ce9d55ed3",
+      "files": [
+        "gemma-4-E4B-it-qat-UD-Q2_K_XL.gguf",
+        "mmproj-F16.gguf"
+      ]
+    }
+  }
+}

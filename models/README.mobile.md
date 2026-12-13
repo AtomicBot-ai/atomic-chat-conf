@@ -218,3 +218,13 @@ supported by iOS 1.9.2. It downloads 19.7 GB, supports text only, and requires a
 physical iPhone or iPad with 8 GB RAM and iOS 26+. The app applies the device
 eligibility check; this model is not an onboarding recommendation. Keep its
 stable id so existing downloads continue to resolve to the same model.
+
+## Mobile download mirrors
+
+Mobile clients with mirror support ship a snapshot of [the routes](mirrors/mobile.json).
+A successful refresh replaces that snapshot for subsequent file transfers. Each entry
+maps public files at a specific Hugging Face commit to identical files on a pinned
+mirror. Check sizes and content hashes before adding a route. Remove a route to
+disable its fallback, or publish an empty routes object to disable all fallbacks.
+The independent `enableCommunityMirror` switch controls the hf-mirror.net routes.
+ModelScope routes remain active when this switch is off.
