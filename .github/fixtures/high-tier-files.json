@@ -239,7 +239,7 @@
     },
     {
       "repo": "AtomicChat/Qwen4-35B-A3B-GGUF",
-      "revision": "60ab358dc553f33fccf14b8bc0e1f4df824731a5",
+      "revision": "8f85a88842a4298437b869364cece85eb4fd71cf",
       "quants": [
         {
           "pin": "Q4_K_M",
