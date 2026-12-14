@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-14T17:34:33Z",
+  "updated_at": "2026-12-14T17:42:39Z",
   "collections": {
     "popular": {
       "ios": [
@@ -41,7 +41,7 @@
     "qwen4-35b-a3b": {
       "name": "Qwen4 35B-A3B",
       "description": "On-device text chat with Atomic Engine.",
-      "iconUrl": "https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-conf/main/models/icons/qwen-blue-v1.png",
+      "iconUrl": "https://avatars.githubusercontent.com/u/141221163?s=256&v=4",
       "badges": [],
       "variants": [
         {
@@ -318,7 +318,7 @@
     "qwen-3-5-2b-uncensored": {
       "name": "Qwen 3.5 2B Uncensored",
       "description": "A compact HauhauCS fine-tune of Qwen 3.5 for local chat, reasoning and image questions.",
-      "iconUrl": "https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-conf/main/models/icons/qwen-blue-v1.png",
+      "iconUrl": "https://avatars.githubusercontent.com/u/141221163?s=256&v=4",
       "badges": [
         {
           "label": "thinking",
@@ -457,7 +457,7 @@
     "qwen-3-5-4b-uncensored": {
       "name": "Qwen 3.5 4B Uncensored",
       "description": "HauhauCS fine-tune of Qwen 3.5 for local chat, reasoning and image questions.",
-      "iconUrl": "https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-conf/main/models/icons/qwen-blue-v1.png",
+      "iconUrl": "https://avatars.githubusercontent.com/u/141221163?s=256&v=4",
       "badges": [
         {
           "label": "thinking",
@@ -721,7 +721,7 @@
     "qwen-3-5-2b-mlx": {
       "name": "Qwen 3.5 (2B) · MLX",
       "description": "A compact text model for everyday chat on the Apple GPU. 4-bit MLX weights. Physical iPhone or iPad with iOS 26+.",
-      "iconUrl": "https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-conf/main/models/icons/qwen-blue-v1.png",
+      "iconUrl": "https://avatars.githubusercontent.com/u/141221163?s=256&v=4",
       "badges": [
         {
           "label": "MLX",
@@ -814,7 +814,7 @@
     "qwen-3-5-4b-mlx": {
       "name": "Qwen 3.5 (4B) · MLX",
       "description": "A larger text model for the Apple GPU. 4-bit MLX weights; requires more free memory than the smaller variants. Physical iPhone or iPad with iOS 26+.",
-      "iconUrl": "https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-conf/main/models/icons/qwen-blue-v1.png",
+      "iconUrl": "https://avatars.githubusercontent.com/u/141221163?s=256&v=4",
       "badges": [
         {
           "label": "MLX",
@@ -906,7 +906,7 @@
     "qwen-3-5-4b-abliterated-mlx-vision": {
       "name": "Qwen 3.5 4B Abliterated · MLX Vision",
       "description": "A 4-bit multimodal Qwen for local text and image questions on iPhone and iPad.",
-      "iconUrl": "https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-conf/main/models/icons/qwen-blue-v1.png",
+      "iconUrl": "https://avatars.githubusercontent.com/u/141221163?s=256&v=4",
       "badges": [
         {
           "label": "MLX",
@@ -1075,7 +1075,7 @@
     "qwen-3-5-0-8b": {
       "name": "Qwen 3.5 (0.8B) · MLX",
       "description": "A lightweight text model for quick, simple conversations on the Apple GPU. 4-bit MLX weights. Physical iPhone or iPad with iOS 26+.",
-      "iconUrl": "https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-conf/main/models/icons/qwen-blue-v1.png",
+      "iconUrl": "https://avatars.githubusercontent.com/u/141221163?s=256&v=4",
       "badges": [
         {
           "label": "MLX",
@@ -1164,7 +1164,7 @@
     "qwen-3-5-0-8b-mtp": {
       "name": "Qwen 3.5 (0.8B) · MTP",
       "description": "Text-only GGUF with embedded MTP draft layers. Optional MTP is off by default; speed depends on the device and prompt.",
-      "iconUrl": "https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-conf/main/models/icons/qwen-blue-v1.png",
+      "iconUrl": "https://avatars.githubusercontent.com/u/141221163?s=256&v=4",
       "badges": [
         {
           "label": "MTP",
@@ -1539,7 +1539,7 @@
     "qwen3-0-6b-core-ai-preview": {
       "name": "Qwen3 0.6B · Core AI Preview",
       "description": "Experimental Core AI text model using the Apple GPU on iOS 27+. Downloads directly to your device.",
-      "iconUrl": "https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-conf/main/models/icons/qwen-blue-v1.png",
+      "iconUrl": "https://avatars.githubusercontent.com/u/141221163?s=256&v=4",
       "badges": [
         {
           "label": "Core AI",
@@ -1642,7 +1642,7 @@
     "qwen3-1-7b-core-ai-preview": {
       "name": "Qwen3 1.7B · Core AI Preview",
       "description": "Experimental Core AI text model using the Apple GPU on iOS 27+. Downloads directly to your device.",
-      "iconUrl": "https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-conf/main/models/icons/qwen-blue-v1.png",
+      "iconUrl": "https://avatars.githubusercontent.com/u/141221163?s=256&v=4",
       "badges": [
         {
           "label": "Core AI",
@@ -1725,7 +1725,7 @@
     "qwen3-4b-core-ai-preview": {
       "name": "Qwen3 4B · Core AI Preview",
       "description": "Experimental Core AI text model using the Apple GPU on iOS 27+. Downloads directly to your device. Requires a device with 8 GB RAM and at least 4 GiB of available app memory. Use MLX on smaller devices.",
-      "iconUrl": "https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-conf/main/models/icons/qwen-blue-v1.png",
+      "iconUrl": "https://avatars.githubusercontent.com/u/141221163?s=256&v=4",
       "badges": [
         {
           "label": "Core AI",

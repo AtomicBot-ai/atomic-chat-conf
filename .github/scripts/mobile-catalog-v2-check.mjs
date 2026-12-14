@@ -1,8 +1,6 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 
-const icons = 'https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-conf/main/models/icons/'
-
 for (const path of ['models/mobile-v2.json', 'models/mobile-v2-dev.json']) {
   const { models, collections, updated_at } = JSON.parse(readFileSync(path, 'utf8'))
   assert.equal(new Date(updated_at).toISOString(), updated_at.replace(/(\d{2})Z$/, '$1.000Z'), path)
@@ -26,12 +24,6 @@ for (const path of ['models/mobile-v2.json', 'models/mobile-v2-dev.json']) {
       if (!/^[a-z][\w-]*$/i.test(icon)) {
         const url = new URL(icon)
         assert(url.protocol === 'https:' && !url.username && !url.password, id)
-        if (icon.startsWith(icons)) {
-          const name = icon.slice(icons.length)
-          assert(/^[a-z0-9_-]+\.png$/i.test(name), icon)
-          const png = readFileSync('models/icons/' + name)
-          assert.equal(png.subarray(0, 8).toString('hex'), '89504e470d0a1a0a', icon)
-        }
       }
       assert.equal(new Set(v.platforms).size, v.platforms.length, id)
       if (['mlx', 'edge0', 'coreai', 'coreml-diffusion'].includes(engine)) {

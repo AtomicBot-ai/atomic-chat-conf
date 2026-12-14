@@ -35,7 +35,6 @@ models/
   mobile-dev.json    # Legacy test clients
   schema.mobile.json # Legacy mobile catalog schema
   schema.mobile-v2.json # Mobile v2 catalog schema
-  icons/             # Versioned PNGs referenced by mobile catalogs
   README.mobile.md   # Mobile contract, metadata reuse and admin migration
   decision.json      # Decision models (TurboQuant checkpoints and llama.cpp GGUFs)
   schema.decision.json # JSON Schema (Draft-07) for the decision catalog
@@ -2994,7 +2993,7 @@ every push and pull request. It performs the following checks:
   unique, and `description_key`, when present, must start with `hub:`.
 - `ajv` validates both v2 catalogs against `models/schema.mobile-v2.json`.
   `.github/scripts/mobile-catalog-v2-check.mjs` verifies collections, variants,
-  model files and versioned PNGs hosted in this repository.
+  model files and icon URLs.
 - `ajv` validates both legacy catalogs against `models/schema.mobile.json`.
   `.github/scripts/mobile-catalog-check.mjs` checks unique ids, valid UTC dates,
   safe model/projector paths and engine-specific artifacts;
