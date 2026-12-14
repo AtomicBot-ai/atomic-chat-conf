@@ -32,9 +32,8 @@ const ajvOnCopy = (name, mutate) => {
 }
 
 test('both published catalogs pass schema and integrity checks', () => {
-  const result = ajv('models/mobile*.json')
-  assert.equal(result.status, 0, result.stderr)
   for (const path of ['models/mobile.json', 'models/mobile-dev.json']) {
+    assert.equal(ajv(path).status, 0, path)
     assert.deepEqual(checkMobileCatalog(read(path)), [], path)
   }
 })

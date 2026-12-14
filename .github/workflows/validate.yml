@@ -367,8 +367,13 @@ jobs:
         run: |
           ajv validate \
             -s models/schema.mobile.json \
-            -d 'models/mobile*.json' \
+            -d models/mobile.json -d models/mobile-dev.json \
             --strict=false
+
+      - name: Validate mobile v2 catalogs
+        run: |
+          npx --yes ajv-cli@5 validate -s models/schema.mobile-v2.json -d 'models/mobile-v2*.json' --strict=false
+          node .github/scripts/mobile-catalog-v2-check.mjs
 
       - name: Check mobile catalog integrity
         run: node .github/scripts/mobile-catalog-check.mjs

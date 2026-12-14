@@ -1,5 +1,20 @@
 # Mobile model catalogs
 
+## Editing v2
+
+Start in [mobile-v2-dev.json](mobile-v2-dev.json) and promote reviewed changes to [mobile-v2.json](mobile-v2.json). Both use [schema.mobile-v2.json](schema.mobile-v2.json). Bump `updated_at` in UTC on each publication, including rollbacks.
+
+- To reorder Popular, edit `collections.popular.ios` or `collections.popular.android`. Each list contains keys from `models`. The app takes the first compatible variant per card. The same keys control `uncensored` and `onboarding`. The rest of the catalog keeps device-specific sorting.
+- A card holds the shared name, description, badges and icon. Use an existing asset key or an HTTPS image for `iconUrl`. A variant can override the presentation.
+- For external icons, use a direct HTTPS image URL such as [QwenLM’s logo](https://avatars.githubusercontent.com/u/141221163?s=256&v=4). Change the URL when replacing an image so cached copies can expire independently.
+- List the platform, engine and exact download ID for each variant. Keep the card key stable. For single-file GGUF the ID is owner/repository/file. For MLX it is owner/repository. Native bundles use their existing engine IDs. A new GGUF filename gets a new ID. Multiple GGUF variants share one picker.
+- Pin `source.repository`, the full commit hash in `revision`, and every file with relative name, byte size and SHA-256. Small MLX files may use Git blob SHA-1 instead. For GGUF vision provide a separate pinned `projector`. New quants can reuse a remote projector and have independent local transfers. Qwen4 needs both shards in load order.
+- Use boolean `features.vision`, `thinking`, `webSearch` and `mtp` within the installed engine's capabilities. Omit a flag to preserve runtime detection. Native backends, supported architectures and safety limits still require a client update. Keep existing CPU constraints on sensitive quants.
+- Keep optional additions backward compatible. Released v2 readers ignore extra properties. Preserve required fields, engine names and value types. Future incompatible engines need a client compatibility plan.
+- Run `make validate` and the mobile parser against both files. Check new weights on a device before promoting them. The client refreshes on launch or foreground with a one-hour cache. Installed and paused files keep their original revision.
+
+## Legacy readers (v1)
+
 `mobile.json` and `mobile-dev.json` are independent, self-contained catalogs for
 Atomic Chat Mobile. Both use [`schema.mobile.json`](schema.mobile.json), JSON
 Schema Draft-07, with `schema_version: 1`. Desktop clients continue to use their
@@ -191,7 +206,7 @@ together and continue using the same authoritative data.
 From the repository root:
 
 ```bash
-npx --yes ajv-cli@5 validate -s models/schema.mobile.json -d 'models/mobile*.json' --strict=false
+npx --yes ajv-cli@5 validate -s models/schema.mobile.json -d models/mobile.json -d models/mobile-dev.json --strict=false
 node .github/scripts/mobile-catalog-check.mjs
 node --test .github/scripts/mobile-catalog.test.mjs
 make validate

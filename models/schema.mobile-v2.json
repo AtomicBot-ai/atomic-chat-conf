@@ -1,0 +1,360 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "type": "number",
+      "const": 2
+    },
+    "updated_at": {
+      "type": "string"
+    },
+    "collections": {
+      "type": "object",
+      "properties": {
+        "popular": {
+          "$ref": "#/definitions/collection"
+        },
+        "uncensored": {
+          "$ref": "#/definitions/collection"
+        },
+        "onboarding": {
+          "$ref": "#/definitions/collection"
+        }
+      },
+      "required": [
+        "popular",
+        "uncensored",
+        "onboarding"
+      ]
+    },
+    "models": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9_-]*$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "$ref": "#/definitions/name"
+          },
+          "description": {
+            "$ref": "#/definitions/description"
+          },
+          "iconUrl": {
+            "$ref": "#/definitions/icon"
+          },
+          "badges": {
+            "$ref": "#/definitions/badges"
+          },
+          "variants": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "$ref": "#/definitions/variant"
+            }
+          }
+        },
+        "required": [
+          "name",
+          "description",
+          "iconUrl",
+          "badges",
+          "variants"
+        ]
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "updated_at",
+    "collections",
+    "models"
+  ],
+  "definitions": {
+    "collection": {
+      "type": "object",
+      "properties": {
+        "ios": {
+          "$ref": "#/definitions/order"
+        },
+        "android": {
+          "$ref": "#/definitions/order"
+        }
+      },
+      "required": [
+        "ios",
+        "android"
+      ]
+    },
+    "order": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/key"
+      },
+      "uniqueItems": true
+    },
+    "key": {
+      "type": "string",
+      "minLength": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "icon": {
+      "type": "string"
+    },
+    "badges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "tone": {
+            "type": "string",
+            "enum": [
+              "purple",
+              "green",
+              "orange",
+              "gray",
+              "blue"
+            ]
+          }
+        },
+        "required": [
+          "label"
+        ]
+      }
+    },
+    "variant": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/name"
+            }
+          ]
+        },
+        "description": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/description"
+            }
+          ]
+        },
+        "iconUrl": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/icon"
+            }
+          ]
+        },
+        "badges": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/badges"
+            }
+          ]
+        },
+        "id": {
+          "$ref": "#/definitions/id"
+        },
+        "platforms": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/platform"
+          }
+        },
+        "engine": {
+          "type": "string",
+          "enum": [
+            "llama",
+            "mlx",
+            "edge0",
+            "inkling",
+            "coreai",
+            "coreml-diffusion",
+            "lfm-audio"
+          ]
+        },
+        "categories": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/category"
+          }
+        },
+        "forceCpu": {
+          "type": "boolean"
+        },
+        "source": {
+          "type": "object",
+          "properties": {
+            "repository": {
+              "type": "string",
+              "pattern": "^[\\w][\\w.-]*\\/[\\w][\\w.-]*$"
+            },
+            "revision": {
+              "$ref": "#/definitions/revision"
+            },
+            "prefix": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_][\\w.-]*(?:\\/[A-Za-z0-9_][\\w.-]*)*$"
+            },
+            "files": {
+              "minItems": 1,
+              "maxItems": 512,
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/file"
+              }
+            }
+          },
+          "required": [
+            "repository",
+            "revision",
+            "files"
+          ]
+        },
+        "projector": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "#/definitions/id"
+            },
+            "revision": {
+              "$ref": "#/definitions/revision"
+            },
+            "size": {
+              "$ref": "#/definitions/bytes"
+            },
+            "sha256": {
+              "$ref": "#/definitions/sha256"
+            }
+          },
+          "required": [
+            "id",
+            "revision",
+            "size",
+            "sha256"
+          ]
+        },
+        "features": {
+          "default": {},
+          "type": "object",
+          "properties": {
+            "vision": {
+              "type": "boolean"
+            },
+            "thinking": {
+              "type": "boolean"
+            },
+            "webSearch": {
+              "type": "boolean"
+            },
+            "mtp": {
+              "type": "boolean"
+            }
+          }
+        }
+      },
+      "required": [
+        "id",
+        "platforms",
+        "engine",
+        "source"
+      ]
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_][\\w.-]*(?:/[A-Za-z0-9_][\\w.-]*)+$"
+    },
+    "platform": {
+      "type": "string",
+      "enum": [
+        "ios",
+        "android"
+      ]
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "general",
+        "reasoning",
+        "coding",
+        "vision",
+        "audio",
+        "tools",
+        "compact",
+        "multilingual",
+        "uncensored"
+      ]
+    },
+    "revision": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}$"
+    },
+    "file": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_][\\w.-]*(?:\\/[A-Za-z0-9_][\\w.-]*)*$"
+        },
+        "size": {
+          "$ref": "#/definitions/bytes"
+        },
+        "sha256": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/sha256"
+            }
+          ]
+        },
+        "gitBlob": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/revision"
+            }
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "size"
+      ],
+      "oneOf": [
+        {
+          "required": [
+            "sha256"
+          ]
+        },
+        {
+          "required": [
+            "gitBlob"
+          ]
+        }
+      ]
+    },
+    "bytes": {
+      "type": "integer",
+      "exclusiveMinimum": 0,
+      "maximum": 9007199254740991
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    }
+  }
+}

@@ -206,8 +206,10 @@ validate:
 	node .github/scripts/media-catalog-check.mjs
 	npx --yes ajv-cli@5 validate -s models/schema.json -d models/recommended.json --strict=false
 	npx --yes ajv-cli@5 validate -s models/schema.staff-picks.json -d models/staff-picks.json --strict=false
-	npx --yes ajv-cli@5 validate -s models/schema.mobile.json -d 'models/mobile*.json' --strict=false
+	npx --yes ajv-cli@5 validate -s models/schema.mobile.json -d models/mobile.json -d models/mobile-dev.json --strict=false
 	npx --yes ajv-cli@5 validate -s models/mirrors/schema.json -d models/mirrors/mobile.json --strict=false
+	npx --yes ajv-cli@5 validate -s models/schema.mobile-v2.json -d 'models/mobile-v2*.json' --strict=false
+	node .github/scripts/mobile-catalog-v2-check.mjs
 	node .github/scripts/mobile-catalog-check.mjs
 	node --test .github/scripts/mobile-catalog.test.mjs
 	npx --yes ajv-cli@5 validate -s models/schema.diffusion.json -d models/diffusion.json --strict=false
