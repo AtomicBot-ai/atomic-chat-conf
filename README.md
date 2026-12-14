@@ -29,9 +29,13 @@ models/
   schema.json        # JSON Schema (Draft-07) for the recommended-models manifest
   staff-picks.json   # Curated Staff Picks list shown by default in Hub
   schema.staff-picks.json # JSON Schema (Draft-07) for the staff-picks manifest
-  mobile.json        # Mobile production catalog (exact download artifacts)
-  mobile-dev.json    # Independent mobile dev catalog
-  schema.mobile.json # JSON Schema (Draft-07) shared by both mobile catalogs
+  mobile-v2.json     # Mobile cards, platform variants and collections
+  mobile-v2-dev.json # Independent test catalog
+  mobile.json        # Legacy production clients
+  mobile-dev.json    # Legacy test clients
+  schema.mobile.json # Legacy mobile catalog schema
+  schema.mobile-v2.json # Mobile v2 catalog schema
+  icons/             # Versioned PNGs referenced by mobile catalogs
   README.mobile.md   # Mobile contract, metadata reuse and admin migration
   decision.json      # Decision models (TurboQuant checkpoints and llama.cpp GGUFs)
   schema.decision.json # JSON Schema (Draft-07) for the decision catalog
@@ -2988,7 +2992,10 @@ every push and pull request. It performs the following checks:
   `models/schema.staff-picks.json`.
 - Every `model_name` and every `order` in the staff-picks manifest must be
   unique, and `description_key`, when present, must start with `hub:`.
-- `ajv` validates both mobile catalogs against `models/schema.mobile.json`.
+- `ajv` validates both v2 catalogs against `models/schema.mobile-v2.json`.
+  `.github/scripts/mobile-catalog-v2-check.mjs` verifies collections, variants,
+  model files and versioned PNGs hosted in this repository.
+- `ajv` validates both legacy catalogs against `models/schema.mobile.json`.
   `.github/scripts/mobile-catalog-check.mjs` checks unique ids, valid UTC dates,
   safe model/projector paths and engine-specific artifacts;
   `.github/scripts/mobile-catalog.test.mjs` exercises valid catalogs and rejects
@@ -3154,7 +3161,9 @@ If you want to run the schema checks individually before pushing:
 npx ajv-cli@5 validate -s providers/schema.json -d providers/registry.json --strict=false
 npx ajv-cli@5 validate -s models/schema.json    -d models/recommended.json   --strict=false
 npx ajv-cli@5 validate -s models/schema.staff-picks.json -d models/staff-picks.json --strict=false
-npx ajv-cli@5 validate -s models/schema.mobile.json -d 'models/mobile*.json' --strict=false
+npx ajv-cli@5 validate -s models/schema.mobile.json -d models/mobile.json -d models/mobile-dev.json --strict=false
+npx ajv-cli@5 validate -s models/schema.mobile-v2.json -d 'models/mobile-v2*.json' --strict=false
+node .github/scripts/mobile-catalog-v2-check.mjs
 node .github/scripts/mobile-catalog-check.mjs
 node --test .github/scripts/mobile-catalog.test.mjs
 npx ajv-cli@5 validate -s models/schema.decision.json -d models/decision.json --strict=false

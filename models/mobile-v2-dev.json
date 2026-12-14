@@ -1,0 +1,2046 @@
+{
+  "schema_version": 2,
+  "updated_at": "2026-12-14T17:34:33Z",
+  "collections": {
+    "popular": {
+      "ios": [
+        "qwen4-35b-a3b",
+        "inkling-2-mini-iq1-s",
+        "lfm3-1-7b-uncensored",
+        "qwen-3-5-0-8b"
+      ],
+      "android": [
+        "qwen4-35b-a3b",
+        "lfm3-1-7b-uncensored"
+      ]
+    },
+    "uncensored": {
+      "ios": [
+        "qwen-3-5-2b-uncensored",
+        "qwen-3-5-4b-uncensored",
+        "lfm3-1-7b-uncensored",
+        "gemma-4-e2b-uncensored",
+        "qwen-3-5-4b-abliterated-mlx-vision"
+      ],
+      "android": [
+        "qwen-3-5-2b-uncensored",
+        "qwen-3-5-4b-uncensored",
+        "lfm3-1-7b-uncensored",
+        "gemma-4-e2b-uncensored"
+      ]
+    },
+    "onboarding": {
+      "ios": [
+        "qwen-3-5-0-8b",
+        "qwen-3-5-2b-mlx"
+      ],
+      "android": []
+    }
+  },
+  "models": {
+    "qwen4-35b-a3b": {
+      "name": "Qwen4 35B-A3B",
+      "description": "On-device text chat with Atomic Engine.",
+      "iconUrl": "https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-conf/main/models/icons/qwen-blue-v1.png",
+      "badges": [],
+      "variants": [
+        {
+          "id": "AtomicChat/Qwen4-35B-A3B-GGUF/Qwen4-35B-A3B-AD-IQ2_XS.gguf",
+          "engine": "inkling",
+          "platforms": [
+            "ios",
+            "android"
+          ],
+          "categories": [
+            "general"
+          ],
+          "features": {
+            "vision": false,
+            "webSearch": true,
+            "thinking": true
+          },
+          "source": {
+            "repository": "AtomicChat/Qwen4-35B-A3B-GGUF",
+            "revision": "bb40ef2c0b76d81df43724f2b0e3477badaee437",
+            "files": [
+              {
+                "name": "Qwen4-35B-A3B-AD-IQ2_XS-PLE-00001-of-00002.gguf",
+                "size": 12578576672,
+                "sha256": "0067808d48a47a8db6550121f6ea49660fdcbb9fdae0a856ea177a2e713eb64d"
+              },
+              {
+                "name": "Qwen4-35B-A3B-AD-IQ2_XS-PLE-00002-of-00002.gguf",
+                "size": 11520258240,
+                "sha256": "864fccf96080ea16aad8d15b85bab4fdae8a193b28ff44f6907bf6b3f1f1fae2"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "inkling-2-mini-iq1-s": {
+      "name": "Inkling 2 Mini · IQ1_S",
+      "description": "A model from Thinking Machines Lab for local text chat. On iPhone, it supports a 1,024-token context and replies of up to 128 tokens.",
+      "iconUrl": "thinkingMachines",
+      "badges": [],
+      "variants": [
+        {
+          "id": "AtomicChat/Inkling-2-Mini-GGUF/Inkling-2-Mini-AD-IQ1_S.gguf",
+          "engine": "inkling",
+          "platforms": [
+            "ios"
+          ],
+          "categories": [
+            "general"
+          ],
+          "features": {
+            "vision": false,
+            "webSearch": true
+          },
+          "source": {
+            "repository": "AtomicChat/Inkling-2-Mini-GGUF",
+            "revision": "412917a4dbf42232b5366e00e5913926e63f2973",
+            "files": [
+              {
+                "name": "Inkling-2-Mini-AD-IQ1_S.gguf",
+                "size": 6881463904,
+                "sha256": "4d3cab7e88016548136e13f7ec465db7fc49ab8cf9559a60f3daad1f3f15c9d5"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "inkling-2-mini-iq2-m": {
+      "name": "Inkling 2 Mini · IQ2_M",
+      "description": "A model from Thinking Machines Lab for local text chat. On iPhone, it supports a 1,024-token context and replies of up to 128 tokens.",
+      "iconUrl": "thinkingMachines",
+      "badges": [],
+      "variants": [
+        {
+          "id": "AtomicChat/Inkling-2-Mini-GGUF/Inkling-2-Mini-AD-IQ2_M.gguf",
+          "engine": "inkling",
+          "platforms": [
+            "ios"
+          ],
+          "categories": [
+            "general"
+          ],
+          "features": {
+            "vision": false,
+            "webSearch": true
+          },
+          "source": {
+            "repository": "AtomicChat/Inkling-2-Mini-GGUF",
+            "revision": "309509848b3151419aa26d069eb03db57fd29a00",
+            "files": [
+              {
+                "name": "Inkling-2-Mini-AD-IQ2_M.gguf",
+                "size": 8665091680,
+                "sha256": "7321d77bd62fb1b4ee620ec12e677a4b4b99668d083c1e6e350fd1c3376e29bf"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "lfm3-1-7b": {
+      "name": "LFM3 1.7B",
+      "description": "A compact text model for everyday chat. Atomic-Dynamic Q4 quantization.",
+      "iconUrl": "liquid",
+      "badges": [
+        {
+          "label": "thinking",
+          "tone": "purple"
+        }
+      ],
+      "variants": [
+        {
+          "id": "AtomicChat/LFM3-1.7B-GGUF/LFM3-1.7B-AD-Q4_K_M.gguf",
+          "engine": "llama",
+          "platforms": [
+            "ios",
+            "android"
+          ],
+          "categories": [
+            "general",
+            "reasoning",
+            "compact"
+          ],
+          "features": {
+            "vision": false,
+            "webSearch": true,
+            "thinking": true
+          },
+          "source": {
+            "repository": "AtomicChat/LFM3-1.7B-GGUF",
+            "revision": "265bd3f609bd588c1c2c66851e36d4dd6557a063",
+            "files": [
+              {
+                "name": "LFM3-1.7B-AD-Q4_K_M.gguf",
+                "size": 1132207488,
+                "sha256": "8b0cdd0c294b11092cbb094caae0b792f48cc9b81bc7b382b0490a0e84bda342"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "gemma-4-e2b-uncensored": {
+      "name": "Gemma 4 E2B Uncensored",
+      "description": "Heretic fine-tune of Gemma 4 E2B for local chat, reasoning and image questions.",
+      "iconUrl": "google",
+      "badges": [
+        {
+          "label": "thinking",
+          "tone": "purple"
+        },
+        {
+          "label": "vision",
+          "tone": "blue"
+        }
+      ],
+      "variants": [
+        {
+          "id": "JMingo/gemma-4-E2B-it-ultra-uncensored-heretic-UD-GGUF/gemma-4-E2B-it-ultra-uncensored-heretic-Q3_K_M.gguf",
+          "engine": "llama",
+          "platforms": [
+            "android"
+          ],
+          "categories": [
+            "general",
+            "reasoning",
+            "vision"
+          ],
+          "features": {
+            "vision": true,
+            "webSearch": true,
+            "thinking": true
+          },
+          "source": {
+            "repository": "JMingo/gemma-4-E2B-it-ultra-uncensored-heretic-UD-GGUF",
+            "revision": "d5afd4d0d80a9b19abf3ca5cb792753c552a1cc0",
+            "files": [
+              {
+                "name": "gemma-4-E2B-it-ultra-uncensored-heretic-Q3_K_M.gguf",
+                "size": 2527392352,
+                "sha256": "88e660eafd4a59fb54c9c3523d342e1035805f30f8862cc808b1ef6fa3904a2c"
+              }
+            ]
+          },
+          "projector": {
+            "id": "mradermacher/gemma-4-E2B-it-ultra-uncensored-heretic-GGUF/gemma-4-E2B-it-ultra-uncensored-heretic.mmproj-Q8_0.gguf",
+            "revision": "abda168a9ce7c142125135c2510908075d58b65e",
+            "size": 557368192,
+            "sha256": "6cd7c356651fb4a5b561d0cb85029a51904ad1571952f5377fb9f84c490f73a7"
+          }
+        },
+        {
+          "id": "deadbydawn101/gemma-4-E2B-Heretic-Uncensored-mlx-4bit",
+          "engine": "mlx",
+          "platforms": [
+            "ios"
+          ],
+          "description": "4-bit MLX conversion of the Gemma 4 E2B Heretic fine-tune for local chat, reasoning and image questions.",
+          "badges": [
+            {
+              "label": "MLX",
+              "tone": "purple"
+            },
+            {
+              "label": "thinking",
+              "tone": "purple"
+            },
+            {
+              "label": "vision",
+              "tone": "blue"
+            }
+          ],
+          "categories": [
+            "general",
+            "reasoning",
+            "vision"
+          ],
+          "features": {
+            "vision": true,
+            "webSearch": true,
+            "thinking": true
+          },
+          "source": {
+            "repository": "deadbydawn101/gemma-4-E2B-Heretic-Uncensored-mlx-4bit",
+            "revision": "cde01efcb11f8a12e88a953b752fc16062aa1486",
+            "files": [
+              {
+                "name": "chat_template.jinja",
+                "size": 11926,
+                "gitBlob": "afb1d517bedb410d5bb32df4300d17f6e5888e2a"
+              },
+              {
+                "name": "config.json",
+                "size": 6035,
+                "gitBlob": "c9c8987047d33d4e7481d7e291b47c4df05ee383"
+              },
+              {
+                "name": "generation_config.json",
+                "size": 208,
+                "gitBlob": "e605bb4523b1462ea9d9a3810b9e3ecf7ab7b1f6"
+              },
+              {
+                "name": "model.safetensors",
+                "size": 3581100878,
+                "sha256": "d4a2995ce3fdafbbd4a3376bc8524a8d26bcbf0f51197701b4e21ab27faa37e1"
+              },
+              {
+                "name": "model.safetensors.index.json",
+                "size": 230329,
+                "gitBlob": "cbba8cce606b3549efd993cdc055372bcc9cb42d"
+              },
+              {
+                "name": "processor_config.json",
+                "size": 598,
+                "gitBlob": "07b3da5c8ecc9690c639d6c3248d7a171f387987"
+              },
+              {
+                "name": "tokenizer.json",
+                "size": 32169626,
+                "sha256": "cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f"
+              },
+              {
+                "name": "tokenizer_config.json",
+                "size": 2685,
+                "gitBlob": "59dd4b62a8146872b850e3ce072ceaf157d01bdc"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "qwen-3-5-2b-uncensored": {
+      "name": "Qwen 3.5 2B Uncensored",
+      "description": "A compact HauhauCS fine-tune of Qwen 3.5 for local chat, reasoning and image questions.",
+      "iconUrl": "https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-conf/main/models/icons/qwen-blue-v1.png",
+      "badges": [
+        {
+          "label": "thinking",
+          "tone": "purple"
+        },
+        {
+          "label": "vision",
+          "tone": "blue"
+        }
+      ],
+      "variants": [
+        {
+          "id": "HauhauCS/Qwen3.5-2B-Uncensored-HauhauCS-Aggressive/Qwen3.5-2B-Uncensored-HauhauCS-Aggressive-Q4_K_M.gguf",
+          "engine": "llama",
+          "platforms": [
+            "android"
+          ],
+          "categories": [
+            "general",
+            "reasoning",
+            "vision",
+            "compact"
+          ],
+          "features": {
+            "vision": true,
+            "webSearch": true,
+            "thinking": true
+          },
+          "source": {
+            "repository": "HauhauCS/Qwen3.5-2B-Uncensored-HauhauCS-Aggressive",
+            "revision": "2bcf35c1ebf62c837c12c1aa90b578ff4717e831",
+            "files": [
+              {
+                "name": "Qwen3.5-2B-Uncensored-HauhauCS-Aggressive-Q4_K_M.gguf",
+                "size": 1270808032,
+                "sha256": "be3ccca13a9d1bc8b67165ea80bd103cd6151a37ad131183cc7ca388f78d9517"
+              }
+            ]
+          },
+          "projector": {
+            "id": "HauhauCS/Qwen3.5-2B-Uncensored-HauhauCS-Aggressive/mmproj-Qwen3.5-2B-Uncensored-HauhauCS-Aggressive-f16.gguf",
+            "revision": "2bcf35c1ebf62c837c12c1aa90b578ff4717e831",
+            "size": 668226688,
+            "sha256": "a86ac75fbd9a11d1883c688969d88a11d3d24a729cc7e181833fd2e1b3865c9d"
+          }
+        },
+        {
+          "id": "andrevp/Qwen3.5-2B-Distilled-OPUS-Heretic-MLX-VLM-4bit",
+          "engine": "mlx",
+          "platforms": [
+            "ios"
+          ],
+          "description": "A compact Heretic fine-tune of Qwen 3.5 2B for local chat, reasoning and image questions.",
+          "badges": [
+            {
+              "label": "MLX",
+              "tone": "purple"
+            },
+            {
+              "label": "4-bit",
+              "tone": "gray"
+            },
+            {
+              "label": "thinking",
+              "tone": "purple"
+            },
+            {
+              "label": "vision",
+              "tone": "blue"
+            }
+          ],
+          "categories": [
+            "general",
+            "reasoning",
+            "vision"
+          ],
+          "features": {
+            "vision": true,
+            "webSearch": true,
+            "thinking": true
+          },
+          "source": {
+            "repository": "andrevp/Qwen3.5-2B-Distilled-OPUS-Heretic-MLX-VLM-4bit",
+            "revision": "472d6005461e7b48c2fab344899f433e5999d464",
+            "files": [
+              {
+                "name": "chat_template.jinja",
+                "size": 7755,
+                "gitBlob": "0ef09f214eaa6d9bca297988afc1454b5827b2c7"
+              },
+              {
+                "name": "config.json",
+                "size": 3418,
+                "gitBlob": "bfd8a9ae5913c952db2f6ceaf9f51e6888e10c13"
+              },
+              {
+                "name": "generation_config.json",
+                "size": 142,
+                "gitBlob": "4957a1b1380cf4d15d41d544f1ae6d3e29699f28"
+              },
+              {
+                "name": "model.safetensors",
+                "size": 1722271227,
+                "sha256": "6a2e0ea33a3efffa72f5e39527da1827f9e91718f55c75142008d5b66fbb8e2d"
+              },
+              {
+                "name": "model.safetensors.index.json",
+                "size": 81722,
+                "gitBlob": "bbd5b6abfa1b8b9a3b5988bdb8927b995b595b90"
+              },
+              {
+                "name": "preprocessor_config.json",
+                "size": 390,
+                "gitBlob": "2ea84a437d448ff71b08df68fdd949d5cc4ebb64"
+              },
+              {
+                "name": "processor_config.json",
+                "size": 1358,
+                "gitBlob": "a999a52234b892dfdac4d87796374f8939bf53db"
+              },
+              {
+                "name": "tokenizer.json",
+                "size": 19989343,
+                "sha256": "87a7830d63fcf43bf241c3c5242e96e62dd3fdc29224ca26fed8ea333db72de4"
+              },
+              {
+                "name": "tokenizer_config.json",
+                "size": 1167,
+                "gitBlob": "acca40e2768679e57011d9371f0d8fcd7cc6fcd6"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "qwen-3-5-4b-uncensored": {
+      "name": "Qwen 3.5 4B Uncensored",
+      "description": "HauhauCS fine-tune of Qwen 3.5 for local chat, reasoning and image questions.",
+      "iconUrl": "https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-conf/main/models/icons/qwen-blue-v1.png",
+      "badges": [
+        {
+          "label": "thinking",
+          "tone": "purple"
+        },
+        {
+          "label": "vision",
+          "tone": "blue"
+        }
+      ],
+      "variants": [
+        {
+          "id": "HauhauCS/Qwen3.5-4B-Uncensored-HauhauCS-Aggressive/Qwen3.5-4B-Uncensored-HauhauCS-Aggressive-Q4_K_M.gguf",
+          "engine": "llama",
+          "platforms": [
+            "android"
+          ],
+          "categories": [
+            "general",
+            "reasoning"
+          ],
+          "features": {
+            "vision": true,
+            "webSearch": true,
+            "thinking": true
+          },
+          "source": {
+            "repository": "HauhauCS/Qwen3.5-4B-Uncensored-HauhauCS-Aggressive",
+            "revision": "c09cdbcdb1fefad6d335809d445621b5f5ba0c6e",
+            "files": [
+              {
+                "name": "Qwen3.5-4B-Uncensored-HauhauCS-Aggressive-Q4_K_M.gguf",
+                "size": 2707513696,
+                "sha256": "79e28ecacf84e75b6056cf4059636d435aa9eb67795780f7b7dbc7d32a962741"
+              }
+            ]
+          },
+          "projector": {
+            "id": "HauhauCS/Qwen3.5-4B-Uncensored-HauhauCS-Aggressive/mmproj-Qwen3.5-4B-Uncensored-HauhauCS-Aggressive-BF16.gguf",
+            "revision": "c09cdbcdb1fefad6d335809d445621b5f5ba0c6e",
+            "size": 675568768,
+            "sha256": "a1e32e86ea99aa7a56f3dcfe7e63c1d0be9439d31fd07087099f15bc0fda0f22"
+          }
+        },
+        {
+          "id": "Andycurrent/Qwen3.5-4B-Uncensored-HauhauCS-Aggressive/Qwen3.5-4B-Uncensored-HauhauCS-Aggressive_Q3_k_m.gguf",
+          "engine": "llama",
+          "platforms": [
+            "android"
+          ],
+          "categories": [
+            "general",
+            "reasoning"
+          ],
+          "features": {
+            "vision": true,
+            "webSearch": true,
+            "thinking": true
+          },
+          "source": {
+            "repository": "Andycurrent/Qwen3.5-4B-Uncensored-HauhauCS-Aggressive",
+            "revision": "4c21f7568174721fc467790c0161e1c914fd8828",
+            "files": [
+              {
+                "name": "Qwen3.5-4B-Uncensored-HauhauCS-Aggressive_Q3_k_m.gguf",
+                "size": 2257475936,
+                "sha256": "bbbfe9dc0189ef9adf9f5eb43ccd6de52755637d82c1f3e78d32aeaa2ffe2be1"
+              }
+            ]
+          },
+          "projector": {
+            "id": "Andycurrent/Qwen3.5-4B-Uncensored-HauhauCS-Aggressive/mmproj-Qwen3.5-4B-Uncensored-HauhauCS-Aggressive-BF16.gguf",
+            "revision": "4c21f7568174721fc467790c0161e1c914fd8828",
+            "size": 675568768,
+            "sha256": "a1e32e86ea99aa7a56f3dcfe7e63c1d0be9439d31fd07087099f15bc0fda0f22"
+          }
+        },
+        {
+          "id": "Andycurrent/Qwen3.5-4B-Uncensored-HauhauCS-Aggressive/Qwen3.5-4B-Uncensored-HauhauCS-Aggressive_Q2_k.gguf",
+          "engine": "llama",
+          "platforms": [
+            "android"
+          ],
+          "categories": [
+            "general",
+            "reasoning"
+          ],
+          "features": {
+            "vision": true,
+            "webSearch": true,
+            "thinking": true
+          },
+          "source": {
+            "repository": "Andycurrent/Qwen3.5-4B-Uncensored-HauhauCS-Aggressive",
+            "revision": "4c21f7568174721fc467790c0161e1c914fd8828",
+            "files": [
+              {
+                "name": "Qwen3.5-4B-Uncensored-HauhauCS-Aggressive_Q2_k.gguf",
+                "size": 1797505376,
+                "sha256": "becc3d343e4444ce713e4d443a6a8347dcfcfb38418be21ee45230fdab479af4"
+              }
+            ]
+          },
+          "projector": {
+            "id": "ageraeb/Qwen3.5-4B-Uncensored-HauhauCS-Aggressive-GGUF/mmproj-Qwen3.5-4B-Uncensored-HauhauCS-Aggressive-BF16.gguf",
+            "revision": "1a3a7fbdab4870ffd96fe0992d345aad5773d04a",
+            "size": 675568768,
+            "sha256": "a1e32e86ea99aa7a56f3dcfe7e63c1d0be9439d31fd07087099f15bc0fda0f22"
+          }
+        },
+        {
+          "id": "avan-ag/Qwen3.5-4B-Uncensored-MLX-4bit",
+          "engine": "mlx",
+          "platforms": [
+            "ios"
+          ],
+          "name": "Qwen 3.5 4B Uncensored · MLX",
+          "description": "4-bit MLX conversion of the DavidAU Qwen 3.5 4B fine-tune for local text chat on iPhone and iPad.",
+          "badges": [
+            {
+              "label": "MLX",
+              "tone": "purple"
+            },
+            {
+              "label": "4-bit",
+              "tone": "gray"
+            },
+            {
+              "label": "thinking",
+              "tone": "purple"
+            }
+          ],
+          "categories": [
+            "general",
+            "reasoning"
+          ],
+          "features": {
+            "vision": false,
+            "webSearch": true,
+            "thinking": true
+          },
+          "source": {
+            "repository": "avan-ag/Qwen3.5-4B-Uncensored-MLX-4bit",
+            "revision": "fb98fbc59c71a567f3e23435386c9e93951261db",
+            "files": [
+              {
+                "name": "chat_template.jinja",
+                "size": 7967,
+                "gitBlob": "5a663a52f8d29ce0807acafb3f47257020b3efb5"
+              },
+              {
+                "name": "config.json",
+                "size": 3024,
+                "gitBlob": "1270ab0574bf37ce283aa837218fd0830f12baef"
+              },
+              {
+                "name": "generation_config.json",
+                "size": 115,
+                "gitBlob": "affcdf188ba614483df3d704e436a8e2da880075"
+              },
+              {
+                "name": "model.safetensors",
+                "size": 2367237149,
+                "sha256": "0dfd6217f56cadcc373c90283d58d5e673833650fed1d6c299313fb536999043"
+              },
+              {
+                "name": "model.safetensors.index.json",
+                "size": 81008,
+                "gitBlob": "e28a031a71d2d8c5f5819f558fb6ff5b79351e0e"
+              },
+              {
+                "name": "tokenizer.json",
+                "size": 19989343,
+                "sha256": "87a7830d63fcf43bf241c3c5242e96e62dd3fdc29224ca26fed8ea333db72de4"
+              },
+              {
+                "name": "tokenizer_config.json",
+                "size": 9432,
+                "gitBlob": "79eb738d3c2f4921dbcc97350759f598bbebef2c"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "lfm3-1-7b-uncensored": {
+      "name": "LFM3 1.7B Uncensored",
+      "description": "LFM3 1.7B with reduced refusals. Atomic-Dynamic Q4 quantization.",
+      "iconUrl": "liquid",
+      "badges": [
+        {
+          "label": "thinking",
+          "tone": "purple"
+        }
+      ],
+      "variants": [
+        {
+          "id": "AtomicChat/LFM3-1.7B-Uncensored-GGUF/LFM3-1.7B-Uncensored-AD-Q4_K_M.gguf",
+          "engine": "llama",
+          "platforms": [
+            "ios",
+            "android"
+          ],
+          "categories": [
+            "general",
+            "reasoning",
+            "compact"
+          ],
+          "features": {
+            "vision": false,
+            "webSearch": true,
+            "thinking": true
+          },
+          "source": {
+            "repository": "AtomicChat/LFM3-1.7B-Uncensored-GGUF",
+            "revision": "3ad712542eb9de349dbd28f2739b69c925cdec7d",
+            "files": [
+              {
+                "name": "LFM3-1.7B-Uncensored-AD-Q4_K_M.gguf",
+                "size": 1132208000,
+                "sha256": "b22df65673b54ed326f18f74826d76f3b65dadc237ffd6306cd52be04544827d"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "lfm2-5-2-6b": {
+      "name": "LFM2.5-2.6B",
+      "description": "Hello",
+      "iconUrl": "liquid",
+      "badges": [],
+      "variants": [
+        {
+          "id": "LiquidAI/LFM2.5-2.6B-GGUF/LFM2.5-2.6B-Q4_K_M.gguf",
+          "engine": "llama",
+          "platforms": [
+            "ios",
+            "android"
+          ],
+          "forceCpu": false,
+          "features": {
+            "vision": false,
+            "webSearch": true,
+            "thinking": false
+          },
+          "source": {
+            "repository": "LiquidAI/LFM2.5-2.6B-GGUF",
+            "revision": "e7caca5d835a3901a8e0d63e94009429bafafdfc",
+            "files": [
+              {
+                "name": "LFM2.5-2.6B-Q4_K_M.gguf",
+                "size": 1674455040,
+                "sha256": "02a8b7e17487d326e46d68ce0ba24211e1b80a14c4cd0597fa73c1cd697f52ed"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "qwen-3-5-2b-mlx": {
+      "name": "Qwen 3.5 (2B) · MLX",
+      "description": "A compact text model for everyday chat on the Apple GPU. 4-bit MLX weights. Physical iPhone or iPad with iOS 26+.",
+      "iconUrl": "https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-conf/main/models/icons/qwen-blue-v1.png",
+      "badges": [
+        {
+          "label": "MLX",
+          "tone": "purple"
+        },
+        {
+          "label": "4-bit",
+          "tone": "gray"
+        },
+        {
+          "label": "thinking",
+          "tone": "purple"
+        }
+      ],
+      "variants": [
+        {
+          "id": "mlx-community/Qwen3.5-2B-4bit",
+          "engine": "mlx",
+          "platforms": [
+            "ios"
+          ],
+          "categories": [
+            "general",
+            "compact"
+          ],
+          "features": {
+            "vision": true,
+            "webSearch": true,
+            "thinking": true
+          },
+          "source": {
+            "repository": "mlx-community/Qwen3.5-2B-4bit",
+            "revision": "674aaa7240b91e8012fcad5d791b7dfe5ba90207",
+            "files": [
+              {
+                "name": "chat_template.jinja",
+                "size": 7755,
+                "gitBlob": "0ef09f214eaa6d9bca297988afc1454b5827b2c7"
+              },
+              {
+                "name": "config.json",
+                "size": 3113,
+                "gitBlob": "6d901903a287e72c3677c1f8242a9f30c39dd117"
+              },
+              {
+                "name": "model.safetensors",
+                "size": 1722271785,
+                "sha256": "713fe7e5d3c3965f7106b0d0ee17615f7869c23c8d327996df8c1196fbcf07d5"
+              },
+              {
+                "name": "model.safetensors.index.json",
+                "size": 81722,
+                "gitBlob": "2d9ef9d4c10685ab801a5d2011821d700b688d5f"
+              },
+              {
+                "name": "preprocessor_config.json",
+                "size": 390,
+                "gitBlob": "2ea84a437d448ff71b08df68fdd949d5cc4ebb64"
+              },
+              {
+                "name": "processor_config.json",
+                "size": 1300,
+                "gitBlob": "7ad6acdf4203f22b7b990e36ccc3a1fe38563d5e"
+              },
+              {
+                "name": "tokenizer.json",
+                "size": 19989343,
+                "sha256": "87a7830d63fcf43bf241c3c5242e96e62dd3fdc29224ca26fed8ea333db72de4"
+              },
+              {
+                "name": "tokenizer_config.json",
+                "size": 1139,
+                "gitBlob": "a068e2468cff426a9b105006e74e044030a6faf4"
+              },
+              {
+                "name": "video_preprocessor_config.json",
+                "size": 385,
+                "gitBlob": "3ba673a5ad7d4d13f54155ecd38b2a94a6dac8fe"
+              },
+              {
+                "name": "vocab.json",
+                "size": 6722759,
+                "gitBlob": "0aa0ce0658d60ac4a5d609f4eadb0e8e43514176"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "qwen-3-5-4b-mlx": {
+      "name": "Qwen 3.5 (4B) · MLX",
+      "description": "A larger text model for the Apple GPU. 4-bit MLX weights; requires more free memory than the smaller variants. Physical iPhone or iPad with iOS 26+.",
+      "iconUrl": "https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-conf/main/models/icons/qwen-blue-v1.png",
+      "badges": [
+        {
+          "label": "MLX",
+          "tone": "purple"
+        },
+        {
+          "label": "4-bit",
+          "tone": "gray"
+        },
+        {
+          "label": "thinking",
+          "tone": "purple"
+        }
+      ],
+      "variants": [
+        {
+          "id": "mlx-community/Qwen3.5-4B-4bit",
+          "engine": "mlx",
+          "platforms": [
+            "ios"
+          ],
+          "categories": [
+            "general"
+          ],
+          "features": {
+            "vision": true,
+            "webSearch": true,
+            "thinking": true
+          },
+          "source": {
+            "repository": "mlx-community/Qwen3.5-4B-4bit",
+            "revision": "0e7ffd5c629ef7719d4cbc04069232580bfa9d9c",
+            "files": [
+              {
+                "name": "chat_template.jinja",
+                "size": 7756,
+                "gitBlob": "a585dec894e63da457d9440ec6aa7caa16d20860"
+              },
+              {
+                "name": "config.json",
+                "size": 3366,
+                "gitBlob": "cb3e1a878a5c4a0505e0c9967da45820b2ca6bd3"
+              },
+              {
+                "name": "model.safetensors",
+                "size": 3034300695,
+                "sha256": "5fb9acd0246866381cf8c5c354c6db1019f6498eec4ccb4f5edcc71ffeacb2db"
+              },
+              {
+                "name": "model.safetensors.index.json",
+                "size": 101944,
+                "gitBlob": "40196ba58595ef9b3fad25a8a6daf3288b953c19"
+              },
+              {
+                "name": "preprocessor_config.json",
+                "size": 390,
+                "gitBlob": "2ea84a437d448ff71b08df68fdd949d5cc4ebb64"
+              },
+              {
+                "name": "processor_config.json",
+                "size": 1300,
+                "gitBlob": "7ad6acdf4203f22b7b990e36ccc3a1fe38563d5e"
+              },
+              {
+                "name": "tokenizer.json",
+                "size": 19989343,
+                "sha256": "87a7830d63fcf43bf241c3c5242e96e62dd3fdc29224ca26fed8ea333db72de4"
+              },
+              {
+                "name": "tokenizer_config.json",
+                "size": 1139,
+                "gitBlob": "a068e2468cff426a9b105006e74e044030a6faf4"
+              },
+              {
+                "name": "video_preprocessor_config.json",
+                "size": 385,
+                "gitBlob": "3ba673a5ad7d4d13f54155ecd38b2a94a6dac8fe"
+              },
+              {
+                "name": "vocab.json",
+                "size": 6722759,
+                "gitBlob": "0aa0ce0658d60ac4a5d609f4eadb0e8e43514176"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "qwen-3-5-4b-abliterated-mlx-vision": {
+      "name": "Qwen 3.5 4B Abliterated · MLX Vision",
+      "description": "A 4-bit multimodal Qwen for local text and image questions on iPhone and iPad.",
+      "iconUrl": "https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-conf/main/models/icons/qwen-blue-v1.png",
+      "badges": [
+        {
+          "label": "MLX",
+          "tone": "purple"
+        },
+        {
+          "label": "4-bit",
+          "tone": "gray"
+        },
+        {
+          "label": "vision",
+          "tone": "blue"
+        },
+        {
+          "label": "thinking",
+          "tone": "purple"
+        }
+      ],
+      "variants": [
+        {
+          "id": "dream-vault-community/Qwen3.5-4B-4bit-Abliterated",
+          "engine": "mlx",
+          "platforms": [
+            "ios"
+          ],
+          "categories": [
+            "general",
+            "reasoning"
+          ],
+          "features": {
+            "vision": true,
+            "webSearch": true,
+            "thinking": true
+          },
+          "source": {
+            "repository": "dream-vault-community/Qwen3.5-4B-4bit-Abliterated",
+            "revision": "a40c9a8d5c6f6f70d678120ccb46a3f6456c727c",
+            "files": [
+              {
+                "name": "chat_template.jinja",
+                "size": 7756,
+                "gitBlob": "a585dec894e63da457d9440ec6aa7caa16d20860"
+              },
+              {
+                "name": "config.json",
+                "size": 3645,
+                "gitBlob": "7c152aa751173d48bff39bb9d715c4c9e5d79ffe"
+              },
+              {
+                "name": "model.safetensors",
+                "size": 3034300695,
+                "sha256": "a8b882de33e05db3d1e863a6b2ff6e42d7d5b991eeae1e81b25095c28b9f5e92"
+              },
+              {
+                "name": "model.safetensors.index.json",
+                "size": 101944,
+                "gitBlob": "40196ba58595ef9b3fad25a8a6daf3288b953c19"
+              },
+              {
+                "name": "preprocessor_config.json",
+                "size": 518,
+                "gitBlob": "8055efef93706e7253ea74e72e998caa5ceeb3cb"
+              },
+              {
+                "name": "processor_config.json",
+                "size": 1300,
+                "gitBlob": "7ad6acdf4203f22b7b990e36ccc3a1fe38563d5e"
+              },
+              {
+                "name": "tokenizer.json",
+                "size": 19989343,
+                "sha256": "87a7830d63fcf43bf241c3c5242e96e62dd3fdc29224ca26fed8ea333db72de4"
+              },
+              {
+                "name": "tokenizer_config.json",
+                "size": 9190,
+                "gitBlob": "15ac03fef602fb949dac9eed763dba5e9d2a18e4"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "gemma-4-e2b-mlx": {
+      "name": "Gemma 4 E2B · MLX",
+      "description": "Google Gemma 4 for text chat on the Apple GPU. 4-bit MLX weights; requires more free memory than compact models. Physical iPhone or iPad with iOS 26+.",
+      "iconUrl": "google",
+      "badges": [
+        {
+          "label": "MLX",
+          "tone": "purple"
+        },
+        {
+          "label": "4-bit",
+          "tone": "gray"
+        },
+        {
+          "label": "thinking",
+          "tone": "purple"
+        }
+      ],
+      "variants": [
+        {
+          "id": "mlx-community/gemma-4-e2b-it-4bit",
+          "engine": "mlx",
+          "platforms": [
+            "ios"
+          ],
+          "categories": [
+            "general"
+          ],
+          "features": {
+            "vision": true,
+            "webSearch": true,
+            "thinking": true
+          },
+          "source": {
+            "repository": "mlx-community/gemma-4-e2b-it-4bit",
+            "revision": "238767527555cb75a05732a84dff5d6ba0dd6809",
+            "files": [
+              {
+                "name": "chat_template.jinja",
+                "size": 17336,
+                "gitBlob": "c19999a347da729cf62806a8ddb7eb8e315223b5"
+              },
+              {
+                "name": "config.json",
+                "size": 6395,
+                "gitBlob": "1f8a26de63cd505f2fb5c98ad3f08f3e7f47a9de"
+              },
+              {
+                "name": "generation_config.json",
+                "size": 208,
+                "gitBlob": "e605bb4523b1462ea9d9a3810b9e3ecf7ab7b1f6"
+              },
+              {
+                "name": "model.safetensors",
+                "size": 3550670554,
+                "sha256": "038e39a37a7667373d2c3991375446b10c96ae1d717a68674870343db376b76e"
+              },
+              {
+                "name": "model.safetensors.index.json",
+                "size": 218323,
+                "gitBlob": "b145d4f0cf82ffc8c1f9bef70da4b4083646382d"
+              },
+              {
+                "name": "processor_config.json",
+                "size": 1316,
+                "gitBlob": "a086fb7e04b477c291a120b0a004abb78b11c6d2"
+              },
+              {
+                "name": "tokenizer.json",
+                "size": 32169626,
+                "sha256": "cc8d3a0ce36466ccc1278bf987df5f71db1719b9ca6b4118264f45cb627bfe0f"
+              },
+              {
+                "name": "tokenizer_config.json",
+                "size": 2740,
+                "gitBlob": "cf6235aee46a24bf71f251c0a4e7a0379948f7d2"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "qwen-3-5-0-8b": {
+      "name": "Qwen 3.5 (0.8B) · MLX",
+      "description": "A lightweight text model for quick, simple conversations on the Apple GPU. 4-bit MLX weights. Physical iPhone or iPad with iOS 26+.",
+      "iconUrl": "https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-conf/main/models/icons/qwen-blue-v1.png",
+      "badges": [
+        {
+          "label": "MLX",
+          "tone": "purple"
+        },
+        {
+          "label": "4-bit",
+          "tone": "gray"
+        }
+      ],
+      "variants": [
+        {
+          "id": "mlx-community/Qwen3.5-0.8B-4bit",
+          "engine": "mlx",
+          "platforms": [
+            "ios"
+          ],
+          "categories": [
+            "general",
+            "compact"
+          ],
+          "features": {
+            "vision": true,
+            "webSearch": true,
+            "thinking": false
+          },
+          "source": {
+            "repository": "mlx-community/Qwen3.5-0.8B-4bit",
+            "revision": "da28692b5f139cb0ec58a356b437486b7dac7462",
+            "files": [
+              {
+                "name": "chat_template.jinja",
+                "size": 7755,
+                "gitBlob": "0ef09f214eaa6d9bca297988afc1454b5827b2c7"
+              },
+              {
+                "name": "config.json",
+                "size": 3112,
+                "gitBlob": "f2a232ff3224989be3b1a4db407475dbef3247f6"
+              },
+              {
+                "name": "model.safetensors",
+                "size": 625229487,
+                "sha256": "f5a0d9dd3efa73510542a8023d610ff26be2b4b020d181cfc4bedaa1fcc5dd9e"
+              },
+              {
+                "name": "model.safetensors.index.json",
+                "size": 71473,
+                "gitBlob": "e9a7b6207ef38295c02bbdb5e5e98a27161a4a51"
+              },
+              {
+                "name": "preprocessor_config.json",
+                "size": 390,
+                "gitBlob": "2ea84a437d448ff71b08df68fdd949d5cc4ebb64"
+              },
+              {
+                "name": "processor_config.json",
+                "size": 1300,
+                "gitBlob": "7ad6acdf4203f22b7b990e36ccc3a1fe38563d5e"
+              },
+              {
+                "name": "tokenizer.json",
+                "size": 19989343,
+                "sha256": "87a7830d63fcf43bf241c3c5242e96e62dd3fdc29224ca26fed8ea333db72de4"
+              },
+              {
+                "name": "tokenizer_config.json",
+                "size": 1139,
+                "gitBlob": "a068e2468cff426a9b105006e74e044030a6faf4"
+              },
+              {
+                "name": "video_preprocessor_config.json",
+                "size": 385,
+                "gitBlob": "3ba673a5ad7d4d13f54155ecd38b2a94a6dac8fe"
+              },
+              {
+                "name": "vocab.json",
+                "size": 6722759,
+                "gitBlob": "0aa0ce0658d60ac4a5d609f4eadb0e8e43514176"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "qwen-3-5-0-8b-mtp": {
+      "name": "Qwen 3.5 (0.8B) · MTP",
+      "description": "Text-only GGUF with embedded MTP draft layers. Optional MTP is off by default; speed depends on the device and prompt.",
+      "iconUrl": "https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-conf/main/models/icons/qwen-blue-v1.png",
+      "badges": [
+        {
+          "label": "MTP",
+          "tone": "purple"
+        },
+        {
+          "label": "Q4_K_M",
+          "tone": "gray"
+        }
+      ],
+      "variants": [
+        {
+          "id": "prithivMLmods/Qwen3.5-0.8B-MTP-GGUF/Qwen3.5-0.8B.Q4_K_M.gguf",
+          "engine": "llama",
+          "platforms": [
+            "ios",
+            "android"
+          ],
+          "categories": [
+            "general",
+            "compact"
+          ],
+          "features": {
+            "vision": false,
+            "webSearch": true,
+            "thinking": false
+          },
+          "source": {
+            "repository": "prithivMLmods/Qwen3.5-0.8B-MTP-GGUF",
+            "revision": "e84039e503be9c81c5bfe3f0b0d00a7636894d9d",
+            "files": [
+              {
+                "name": "Qwen3.5-0.8B.Q4_K_M.gguf",
+                "size": 541903680,
+                "sha256": "5299ead9d218984b28aba772079104c3a2d422f579fc02d7b54a5029db515e00"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "edge0-8b-a1b-preview": {
+      "name": "Edge0 8B-A1B · Preview",
+      "description": "Local text-only model with experts streamed from storage. Downloads 4.6 GB; supports background download and pause/resume. Physical iPhone or iPad, iOS 26+.",
+      "iconUrl": "custom",
+      "badges": [
+        {
+          "label": "Edge0",
+          "tone": "purple"
+        },
+        {
+          "label": "Preview",
+          "tone": "orange"
+        },
+        {
+          "label": "4-bit",
+          "tone": "gray"
+        }
+      ],
+      "variants": [
+        {
+          "id": "Edge0/Edge0-8B-A1B-preview",
+          "engine": "edge0",
+          "platforms": [
+            "ios"
+          ],
+          "categories": [
+            "general"
+          ],
+          "features": {
+            "vision": false,
+            "webSearch": true,
+            "thinking": false
+          },
+          "source": {
+            "repository": "Edge0/Edge0-8B-A1B-preview",
+            "revision": "269b9a2c4a69d897c50e9f4e125328481d7c0fcf",
+            "files": [
+              {
+                "name": "config.json",
+                "size": 3069,
+                "sha256": "5790c795d490d7b90eb04b269f5db4faad08bcc560f8da6e30b61057b1606340"
+              },
+              {
+                "name": "lora_edge0_8b.safetensors",
+                "size": 16413656,
+                "sha256": "a32ff07ba3d3b3c9811146c43a3f0e96af4ec2960ebc5072910f9a6663dc2e2e"
+              },
+              {
+                "name": "model.safetensors",
+                "size": 4508697328,
+                "sha256": "5bcde14438cfe13a547965573471e8ddc830de3a047dd2dfd38a0eb2b390d2b6"
+              },
+              {
+                "name": "prerouter_edge0_8b.safetensors",
+                "size": 38802304,
+                "sha256": "5f05d25e52ce18103d0867e5a0c79ec4e3334ad8c8906c22ec6266a95db2047c"
+              },
+              {
+                "name": "tokenizer.json",
+                "size": 12205732,
+                "sha256": "40fb9d7d7795b8bd305aeff39ce9963f3f450915b9553f2938e009be9a1fed60"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "edge0-35b-a3b": {
+      "name": "Edge0 35B-A3B",
+      "description": "Qwen3.5 MoE with expert streaming from storage. Downloads 19.7 GB. Text only. Requires a physical iPhone or iPad with 8 GB RAM and iOS 26+.",
+      "iconUrl": "custom",
+      "badges": [
+        {
+          "label": "Edge0",
+          "tone": "purple"
+        },
+        {
+          "label": "4-bit",
+          "tone": "gray"
+        }
+      ],
+      "variants": [
+        {
+          "id": "Edge0/Edge0-35B-A3B-preview",
+          "engine": "edge0",
+          "platforms": [
+            "ios"
+          ],
+          "categories": [
+            "general"
+          ],
+          "features": {
+            "vision": false,
+            "webSearch": true,
+            "thinking": false
+          },
+          "source": {
+            "repository": "Jacknjill10101/Edge0-35B-A3B-repacked",
+            "revision": "72d9248c8ed0ecfa5a75fc978eabafc7a27d48ae",
+            "files": [
+              {
+                "name": "experts-L00.bin",
+                "size": 452984832,
+                "sha256": "f7e8fbd29d58b6073bcfaaf08ca1e3e8373e1b66861c82fa6c385026dc7005b8"
+              },
+              {
+                "name": "experts-L01.bin",
+                "size": 452984832,
+                "sha256": "d183602f0072355b327a212d065baf9c51210d0042c58187d3aeb53aa2653993"
+              },
+              {
+                "name": "experts-L02.bin",
+                "size": 452984832,
+                "sha256": "d427407c248be3e24e0200580f62951abb2b2e83d7282ffa33c9568c30dfbce8"
+              },
+              {
+                "name": "experts-L03.bin",
+                "size": 452984832,
+                "sha256": "511ea7859025c408a713546806f6d113310ff194a0da2f82016a6644515a7181"
+              },
+              {
+                "name": "experts-L04.bin",
+                "size": 452984832,
+                "sha256": "45ebd70309e69f867d6ba3a0b734fe9d5eacbb5ae80725774c27b342212250f8"
+              },
+              {
+                "name": "experts-L05.bin",
+                "size": 452984832,
+                "sha256": "7020f8d2f0948f0cd50a5679454aaf8d4121789a875e841836425eb928df9ec0"
+              },
+              {
+                "name": "experts-L06.bin",
+                "size": 452984832,
+                "sha256": "7b926a76f23898b115fc79456c910a63ac19c814bca717a8e42b611743c3be2c"
+              },
+              {
+                "name": "experts-L07.bin",
+                "size": 452984832,
+                "sha256": "64da0ad2e70daf037212c649bdd61d5f99ed0407d31ae616e48bed8591f1fa19"
+              },
+              {
+                "name": "experts-L08.bin",
+                "size": 452984832,
+                "sha256": "2af661e63504476cb9a32fbca802d7c3b1cfa8e4d9c8476d3d4da34f38d1aa46"
+              },
+              {
+                "name": "experts-L09.bin",
+                "size": 452984832,
+                "sha256": "acf1ca5d66e623bb04a4336d640859c46646067fe2ee434196a343d88bf0f766"
+              },
+              {
+                "name": "experts-L10.bin",
+                "size": 452984832,
+                "sha256": "ae796efde0efd7aaef03e6c559fa549bf2133a2042c38e0182e90d3c905dfb08"
+              },
+              {
+                "name": "experts-L11.bin",
+                "size": 452984832,
+                "sha256": "9e2ff7c11641319eab071f5f7a6a6cbf2bd9c2545947430143da78bc50264c03"
+              },
+              {
+                "name": "experts-L12.bin",
+                "size": 452984832,
+                "sha256": "40a7f06f5b3dcfe6a553da0f6ee3379fc095aea2999169e44a66b42960b87e3e"
+              },
+              {
+                "name": "experts-L13.bin",
+                "size": 452984832,
+                "sha256": "a104e66266d0c2ed133de7ce84c0e3c6426f5f0eae4726fb71f980328af6cd01"
+              },
+              {
+                "name": "experts-L14.bin",
+                "size": 452984832,
+                "sha256": "76f92b6569cf881be0dda50b387c780e47c9701da077da50c651f592d317a406"
+              },
+              {
+                "name": "experts-L15.bin",
+                "size": 452984832,
+                "sha256": "a96a53c9b12c08dc2917525ea8a94d44de6aed6de367a3b4af4789294c4978d3"
+              },
+              {
+                "name": "experts-L16.bin",
+                "size": 452984832,
+                "sha256": "f4d76fa5426083e70eeab25f3dd79a51e45f89cac281644a7df9087a4388e08f"
+              },
+              {
+                "name": "experts-L17.bin",
+                "size": 452984832,
+                "sha256": "e63130e7c71fa471ab0045d9effd775fcf2dfc0c7c142fb7f5809afc46d23f88"
+              },
+              {
+                "name": "experts-L18.bin",
+                "size": 452984832,
+                "sha256": "218767d58654b465939825b0d5c3d365fb2ab2d1ff8f17174eb6d3484f4e2453"
+              },
+              {
+                "name": "experts-L19.bin",
+                "size": 452984832,
+                "sha256": "52e214ef343f537d248fa37ccbb86b9216020851bc4ee3d6ab6f8300a2819491"
+              },
+              {
+                "name": "experts-L20.bin",
+                "size": 452984832,
+                "sha256": "3757d8a48ec46bb50e680f2a11db6351cfea01bd2cfba4201cc2ff1bc53f06c3"
+              },
+              {
+                "name": "experts-L21.bin",
+                "size": 452984832,
+                "sha256": "553b822c5abc9ca8b60a1a38654a8ee689e96f1a00c1920c6f1dee204b237792"
+              },
+              {
+                "name": "experts-L22.bin",
+                "size": 452984832,
+                "sha256": "74d22074126c03a97944eebb2fb8919dfc0cc0474d587f82c893b6d883040cd6"
+              },
+              {
+                "name": "experts-L23.bin",
+                "size": 452984832,
+                "sha256": "f31bb79fec5656c55dcea7b47a5efb2f8755a643b4fd02da3b18ecb1aa11bf45"
+              },
+              {
+                "name": "experts-L24.bin",
+                "size": 452984832,
+                "sha256": "df0c51ec7f7939768f32f94d1589da580a4adcbd7171edf885e2f71fca89d56d"
+              },
+              {
+                "name": "experts-L25.bin",
+                "size": 452984832,
+                "sha256": "b93b0587f381ba8abfe21f05ebb21197cf87557a12f5bb217fde0503bc3f7bd8"
+              },
+              {
+                "name": "experts-L26.bin",
+                "size": 452984832,
+                "sha256": "1d5dec76c8675f2577c251a9f859c37fdf410f3cfa3a6aba01cf3803727268d7"
+              },
+              {
+                "name": "experts-L27.bin",
+                "size": 452984832,
+                "sha256": "3d594a093126ce33162e510f79b15254e742a6d8805940007ed091e2ea20057e"
+              },
+              {
+                "name": "experts-L28.bin",
+                "size": 452984832,
+                "sha256": "27e752c2558ba291471d18b5a610e2b9e0618d41c6a9e1196770584a4ec8a0f6"
+              },
+              {
+                "name": "experts-L29.bin",
+                "size": 452984832,
+                "sha256": "6c6669210e90c49de64d03514cc1b8a940b962cb0178406b3be6f2298e961853"
+              },
+              {
+                "name": "experts-L30.bin",
+                "size": 452984832,
+                "sha256": "9730968251b94ee8bd2f68e6766fdcb32931e2d385240860f3f3f8e9a8544ae5"
+              },
+              {
+                "name": "experts-L31.bin",
+                "size": 452984832,
+                "sha256": "68bb731a2d09cf452a9b5d0d11b87c9350ad36dc679e9d3433d94e444503d276"
+              },
+              {
+                "name": "experts-L32.bin",
+                "size": 452984832,
+                "sha256": "fc335b49c0bb83667bd1037495c203e920bab6b5ce0e155c4e4f2d5580634a05"
+              },
+              {
+                "name": "experts-L33.bin",
+                "size": 452984832,
+                "sha256": "d4d9af1c7b6397a67683758fbdc4180d566109319a01dfebb1bcddc470855f90"
+              },
+              {
+                "name": "experts-L34.bin",
+                "size": 452984832,
+                "sha256": "8180d7efccbb9c0f28d13094e9bc46a113c7a852ba07613a145bcded7f72dac1"
+              },
+              {
+                "name": "experts-L35.bin",
+                "size": 452984832,
+                "sha256": "e695e634c8c92e378e3221ba1240b1ae56a60357acba0dfdfbde4742ed61d57c"
+              },
+              {
+                "name": "experts-L36.bin",
+                "size": 452984832,
+                "sha256": "300681b992213a9ae67d9de887fcfeb3c91d73d3e2625e4ff6e86d9bb3f73400"
+              },
+              {
+                "name": "experts-L37.bin",
+                "size": 452984832,
+                "sha256": "01ba001da1ad2c41164c3d257dbf06f4701c319c8011dda772d83c16a6bc6902"
+              },
+              {
+                "name": "experts-L38.bin",
+                "size": 452984832,
+                "sha256": "1d439cecbc69ede60db7c08ed57dc5e67fdbc1f0d323cfe065de50af8288e2de"
+              },
+              {
+                "name": "experts-L39.bin",
+                "size": 452984832,
+                "sha256": "e1fa9e70174ab328e52914906c5ad1e536c2ba78124eef2ce58d16a9ebbdffcf"
+              },
+              {
+                "name": "lora_edge0_35b.safetensors",
+                "size": 42413928,
+                "sha256": "a407f6d27bb55e39e6461bd4bce1fd90489e70c7582b68a796fb764bdb441ec1"
+              },
+              {
+                "name": "model.safetensors.index.json",
+                "size": 125626,
+                "sha256": "4d59361371837824e5d8d85e719adb6718636602bd01a47c8fd444532e46ef6b"
+              },
+              {
+                "name": "prerouter-stacked.safetensors",
+                "size": 138412524,
+                "sha256": "0ef3774dac3380db375427f38e23ee20c2ee88345efb57936c89c63cbcef8ea9"
+              },
+              {
+                "name": "resident.safetensors",
+                "size": 1389579123,
+                "sha256": "8362b9ab6d354c46baec1ec375043f5079a3cd0b5321dd6e2b27338f60da4795"
+              },
+              {
+                "name": "tokenizer.bin",
+                "size": 5838231,
+                "sha256": "b99d2ddd926996dfd8529e6cdfd77b5d76de7a1d5456744bf0832d232359081c"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "qwen3-0-6b-core-ai-preview": {
+      "name": "Qwen3 0.6B · Core AI Preview",
+      "description": "Experimental Core AI text model using the Apple GPU on iOS 27+. Downloads directly to your device.",
+      "iconUrl": "https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-conf/main/models/icons/qwen-blue-v1.png",
+      "badges": [
+        {
+          "label": "Core AI",
+          "tone": "purple"
+        },
+        {
+          "label": "Preview",
+          "tone": "orange"
+        },
+        {
+          "label": "4-bit",
+          "tone": "gray"
+        },
+        {
+          "label": "GPU",
+          "tone": "gray"
+        }
+      ],
+      "variants": [
+        {
+          "id": "AtomicChat/Qwen3-0.6B-CoreAI-preview",
+          "engine": "coreai",
+          "platforms": [
+            "ios"
+          ],
+          "categories": [
+            "general",
+            "compact"
+          ],
+          "features": {
+            "vision": false,
+            "webSearch": true,
+            "thinking": false
+          },
+          "source": {
+            "repository": "mlboydaisuke/qwen3-0.6b-CoreAI-official",
+            "revision": "7406ece3596e2ea16185a98ae32aafd2753d40a3",
+            "prefix": "macos",
+            "files": [
+              {
+                "name": "metadata.json",
+                "size": 568,
+                "sha256": "ac650a87d4fd25333ae5e02bb89039dcb409f5b5d6413bcc1ae88cf3091bd6de"
+              },
+              {
+                "name": "qwen3_0_6b_4bit_dynamic.aimodel/main.hash",
+                "size": 32,
+                "sha256": "73669a06ee4f157578db3ed3f2363d347dde3ef363dda0088aff112d99d03a2a"
+              },
+              {
+                "name": "qwen3_0_6b_4bit_dynamic.aimodel/main.mlirb",
+                "size": 335678144,
+                "sha256": "9752caf7f72d1d38e2f3e63409f70312f6791ca6772bbace4a0b364905fed8b8"
+              },
+              {
+                "name": "qwen3_0_6b_4bit_dynamic.aimodel/metadata.json",
+                "size": 105,
+                "sha256": "8ddfc427fa510d0bd6dfc6fbae5524ca153ccb27ef3c1b2823169e70977f389c"
+              },
+              {
+                "name": "tokenizer/added_tokens.json",
+                "size": 707,
+                "sha256": "c0284b582e14987fbd3d5a2cb2bd139084371ed9acbae488829a1c900833c680"
+              },
+              {
+                "name": "tokenizer/chat_template.jinja",
+                "size": 4168,
+                "sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8"
+              },
+              {
+                "name": "tokenizer/merges.txt",
+                "size": 1671853,
+                "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5"
+              },
+              {
+                "name": "tokenizer/special_tokens_map.json",
+                "size": 613,
+                "sha256": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd"
+              },
+              {
+                "name": "tokenizer/tokenizer.json",
+                "size": 11422654,
+                "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+              },
+              {
+                "name": "tokenizer/tokenizer_config.json",
+                "size": 5404,
+                "sha256": "443bfa629eb16387a12edbf92a76f6a6f10b2af3b53d87ba1550adfcf45f7fa0"
+              },
+              {
+                "name": "tokenizer/vocab.json",
+                "size": 2776833,
+                "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "qwen3-1-7b-core-ai-preview": {
+      "name": "Qwen3 1.7B · Core AI Preview",
+      "description": "Experimental Core AI text model using the Apple GPU on iOS 27+. Downloads directly to your device.",
+      "iconUrl": "https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-conf/main/models/icons/qwen-blue-v1.png",
+      "badges": [
+        {
+          "label": "Core AI",
+          "tone": "purple"
+        },
+        {
+          "label": "Preview",
+          "tone": "orange"
+        },
+        {
+          "label": "4-bit",
+          "tone": "gray"
+        },
+        {
+          "label": "GPU",
+          "tone": "gray"
+        }
+      ],
+      "variants": [
+        {
+          "id": "AtomicChat/Qwen3-1.7B-CoreAI-preview",
+          "engine": "coreai",
+          "platforms": [
+            "ios"
+          ],
+          "categories": [
+            "general",
+            "compact"
+          ],
+          "features": {
+            "vision": false,
+            "webSearch": true,
+            "thinking": false
+          },
+          "source": {
+            "repository": "SoreGus/Qwen3-1.7B-CoreAI",
+            "revision": "b43e265043bff7b8776dcf409ee0684efb19102f",
+            "prefix": "macOS/qwen3_1_7b_4bit_dynamic",
+            "files": [
+              {
+                "name": "metadata.json",
+                "size": 569,
+                "sha256": "f3502ba3e6c7631684cc69ef02e25527682ef7384f1c649b84738ce0a466481c"
+              },
+              {
+                "name": "qwen3_1_7b_4bit_dynamic.aimodel/main.hash",
+                "size": 32,
+                "sha256": "746ba1fc3ce739851839d529014584e8a57189223c05ef7e5f41e2f4fe4142f4"
+              },
+              {
+                "name": "qwen3_1_7b_4bit_dynamic.aimodel/main.mlirb",
+                "size": 968500583,
+                "sha256": "61e2cc9d9d63b483968b5e91c208d12b256e505636ea6743e022aae153cf9263"
+              },
+              {
+                "name": "qwen3_1_7b_4bit_dynamic.aimodel/metadata.json",
+                "size": 307,
+                "sha256": "3324662c9137c5e704e5803fb80c7aa24b2690a2f09cc14a882d848177e8dc1b"
+              },
+              {
+                "name": "tokenizer/chat_template.jinja",
+                "size": 4168,
+                "sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8"
+              },
+              {
+                "name": "tokenizer/tokenizer.json",
+                "size": 11422650,
+                "sha256": "be75606093db2094d7cd20f3c2f385c212750648bd6ea4fb2bf507a6a4c55506"
+              },
+              {
+                "name": "tokenizer/tokenizer_config.json",
+                "size": 694,
+                "sha256": "04b1682c59acbd057f4c9072297faa73d56fc9de053094c659cdb4c464f58f86"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "qwen3-4b-core-ai-preview": {
+      "name": "Qwen3 4B · Core AI Preview",
+      "description": "Experimental Core AI text model using the Apple GPU on iOS 27+. Downloads directly to your device. Requires a device with 8 GB RAM and at least 4 GiB of available app memory. Use MLX on smaller devices.",
+      "iconUrl": "https://raw.githubusercontent.com/AtomicBot-ai/atomic-chat-conf/main/models/icons/qwen-blue-v1.png",
+      "badges": [
+        {
+          "label": "Core AI",
+          "tone": "purple"
+        },
+        {
+          "label": "Preview",
+          "tone": "orange"
+        },
+        {
+          "label": "4-bit",
+          "tone": "gray"
+        },
+        {
+          "label": "GPU",
+          "tone": "gray"
+        }
+      ],
+      "variants": [
+        {
+          "id": "AtomicChat/Qwen3-4B-CoreAI-preview",
+          "engine": "coreai",
+          "platforms": [
+            "ios"
+          ],
+          "categories": [
+            "general"
+          ],
+          "features": {
+            "vision": false,
+            "webSearch": true,
+            "thinking": false
+          },
+          "source": {
+            "repository": "mlboydaisuke/qwen3-4b-CoreAI-official",
+            "revision": "f3d6746370fbb73ee57f2de9ebe111eb628287f1",
+            "prefix": "macos",
+            "files": [
+              {
+                "name": "metadata.json",
+                "size": 561,
+                "sha256": "ba2d02c2a62bac35e17c888a76b018cd8cffa25fa19ced981ebabdeceb220932"
+              },
+              {
+                "name": "qwen3_4b_4bit_dynamic.aimodel/main.hash",
+                "size": 32,
+                "sha256": "86b44f47892e5daddbf5b75cd319a8e2db42e4df23bc1781c37a1d14c3f41fe1"
+              },
+              {
+                "name": "qwen3_4b_4bit_dynamic.aimodel/main.mlirb",
+                "size": 2263457254,
+                "sha256": "9942c85b98d16a122a948bd1dfe787f1f1e280781d9513310f0804ad4705d5f3"
+              },
+              {
+                "name": "qwen3_4b_4bit_dynamic.aimodel/metadata.json",
+                "size": 105,
+                "sha256": "5bc12dd0fda788a9afb6bb124609f8cda89b2c11237a9cc4fda7173a0e18b62b"
+              },
+              {
+                "name": "tokenizer/added_tokens.json",
+                "size": 707,
+                "sha256": "c0284b582e14987fbd3d5a2cb2bd139084371ed9acbae488829a1c900833c680"
+              },
+              {
+                "name": "tokenizer/chat_template.jinja",
+                "size": 4168,
+                "sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8"
+              },
+              {
+                "name": "tokenizer/merges.txt",
+                "size": 1671853,
+                "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5"
+              },
+              {
+                "name": "tokenizer/special_tokens_map.json",
+                "size": 613,
+                "sha256": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd"
+              },
+              {
+                "name": "tokenizer/tokenizer.json",
+                "size": 11422654,
+                "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+              },
+              {
+                "name": "tokenizer/tokenizer_config.json",
+                "size": 5404,
+                "sha256": "443bfa629eb16387a12edbf92a76f6a6f10b2af3b53d87ba1550adfcf45f7fa0"
+              },
+              {
+                "name": "tokenizer/vocab.json",
+                "size": 2776833,
+                "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "ternary-bonsai-2-2b": {
+      "name": "Ternary Bonsai 2 (2B)",
+      "description": "Compact vision-language model for local chat, image questions and reasoning.",
+      "iconUrl": "bonsai",
+      "badges": [
+        {
+          "label": "thinking",
+          "tone": "purple"
+        },
+        {
+          "label": "vision",
+          "tone": "blue"
+        },
+        {
+          "label": "efficient",
+          "tone": "green"
+        }
+      ],
+      "variants": [
+        {
+          "id": "prism-ml/Ternary-Bonsai-2-2B-gguf/Ternary-Bonsai-2-2B-Q2_0.gguf",
+          "engine": "llama",
+          "platforms": [
+            "ios",
+            "android"
+          ],
+          "categories": [
+            "general",
+            "vision",
+            "reasoning",
+            "compact"
+          ],
+          "features": {
+            "vision": true,
+            "webSearch": true,
+            "thinking": true
+          },
+          "source": {
+            "repository": "prism-ml/Ternary-Bonsai-2-2B-gguf",
+            "revision": "a6032a5089ac27e96be3a80c7b42d1ad0bd89887",
+            "files": [
+              {
+                "name": "Ternary-Bonsai-2-2B-Q2_0.gguf",
+                "size": 546689504,
+                "sha256": "c2893fa6f951daee8b7263d5f49b455e57989ef56417a22125b03566dc560650"
+              }
+            ]
+          },
+          "projector": {
+            "id": "prism-ml/Ternary-Bonsai-2-2B-gguf/Ternary-Bonsai-2-2B-mmproj-Q8_0.gguf",
+            "revision": "a6032a5089ac27e96be3a80c7b42d1ad0bd89887",
+            "size": 364664352,
+            "sha256": "ac9934e8d7966d0d62442c202ec8fdad99a045dea79366c1a4a246a46f5c0533"
+          }
+        }
+      ]
+    },
+    "ternary-bonsai-2-4b": {
+      "name": "Ternary Bonsai 2 (4B)",
+      "description": "A 4B vision-language model for local chat, image questions and reasoning.",
+      "iconUrl": "bonsai",
+      "badges": [
+        {
+          "label": "thinking",
+          "tone": "purple"
+        },
+        {
+          "label": "vision",
+          "tone": "blue"
+        },
+        {
+          "label": "efficient",
+          "tone": "green"
+        }
+      ],
+      "variants": [
+        {
+          "id": "prism-ml/Ternary-Bonsai-2-4B-gguf/Ternary-Bonsai-2-4B-Q2_0.gguf",
+          "engine": "llama",
+          "platforms": [
+            "ios",
+            "android"
+          ],
+          "categories": [
+            "general",
+            "vision",
+            "reasoning",
+            "compact"
+          ],
+          "features": {
+            "vision": true,
+            "webSearch": true,
+            "thinking": true
+          },
+          "source": {
+            "repository": "prism-ml/Ternary-Bonsai-2-4B-gguf",
+            "revision": "50ebba61be85e5be07e8083db468ace0fc1bac43",
+            "files": [
+              {
+                "name": "Ternary-Bonsai-2-4B-Q2_0.gguf",
+                "size": 1212103520,
+                "sha256": "64a5183b44921bdb5ac4a6f5f92007821d6ebe5c66997d3c147fd214ab9433d4"
+              }
+            ]
+          },
+          "projector": {
+            "id": "prism-ml/Ternary-Bonsai-2-4B-gguf/Ternary-Bonsai-2-4B-mmproj-Q8_0.gguf",
+            "revision": "50ebba61be85e5be07e8083db468ace0fc1bac43",
+            "size": 366894624,
+            "sha256": "db939d5f9b7014137810205e91d05e5f54afd72b0b3af9d33bd7d82f7906a55d"
+          }
+        }
+      ]
+    },
+    "lfm3-audio-2b": {
+      "name": "LFM3 Audio 2B",
+      "description": "Talk naturally in English and hear a spoken reply, entirely on your device. Includes the voice model and audio codec. Keep the app open while talking.",
+      "iconUrl": "liquid",
+      "badges": [
+        {
+          "label": "voice",
+          "tone": "purple"
+        },
+        {
+          "label": "English",
+          "tone": "gray"
+        },
+        {
+          "label": "Q4_K_M",
+          "tone": "gray"
+        }
+      ],
+      "variants": [
+        {
+          "id": "LiquidAI/LFM3-Audio-2B-GGUF",
+          "engine": "lfm-audio",
+          "platforms": [
+            "ios"
+          ],
+          "categories": [
+            "audio"
+          ],
+          "features": {
+            "vision": false,
+            "webSearch": false,
+            "thinking": false
+          },
+          "source": {
+            "repository": "LiquidAI/LFM3-Audio-2B-GGUF",
+            "revision": "39670cb5c42e9c4bfe046519ba7ffbe47f9552ad",
+            "files": [
+              {
+                "name": "LFM3-Audio-2B-Q4_K_M.gguf",
+                "size": 1099626016,
+                "sha256": "9a773289bd321ed879cd3a76545f6aca506e403851a45fb315420aee45625be2"
+              },
+              {
+                "name": "mmproj-LFM3-Audio-2B-Q8_0.gguf",
+                "size": 303811840,
+                "sha256": "2b6648b1fd48af16aa0877b0592b144d15070783673e038a379fdbc51d40e365"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "lfm3-omni-2b": {
+      "name": "LFM3 Omni 2B",
+      "description": "Talk in English with LFM3 Omni and hear a spoken reply, entirely on your device. Voice conversations only in this app; image and video input are not yet available.",
+      "iconUrl": "liquid",
+      "badges": [
+        {
+          "label": "voice",
+          "tone": "purple"
+        },
+        {
+          "label": "English",
+          "tone": "gray"
+        },
+        {
+          "label": "Q4_K_M",
+          "tone": "gray"
+        }
+      ],
+      "variants": [
+        {
+          "id": "LiquidAI/LFM3-Omni-2B-GGUF",
+          "engine": "lfm-audio",
+          "platforms": [
+            "ios"
+          ],
+          "categories": [
+            "audio"
+          ],
+          "features": {
+            "vision": false,
+            "webSearch": false,
+            "thinking": false
+          },
+          "source": {
+            "repository": "LiquidAI/LFM3-Omni-2B-GGUF",
+            "revision": "d508b88f08a5b4286f2d2805a6a8d69a0ff44c72",
+            "files": [
+              {
+                "name": "LFM3-Omni-2B-Q4_K_M.gguf",
+                "size": 1099630080,
+                "sha256": "9f8d30e9d4fd7a9349d586e077988229b3ca0a0e4ad730897563d1eccc9893e2"
+              },
+              {
+                "name": "mmproj-LFM3-Omni-2B-Q8_0.gguf",
+                "size": 506842528,
+                "sha256": "8a25f9d1931244429de404fccacfb7fb933970a36aa5688d2f5069f29c6b27b1"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}
