@@ -1,0 +1,27 @@
+name: Refresh Pi package catalog
+on:
+  schedule:
+    - cron: '21 4 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: pi-package-catalog
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test .github/scripts/sync-pi-packages.test.mjs
+      - run: node .github/scripts/sync-pi-packages.mjs
+      - run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add app/pi-packages.json
+          git commit -m 'Refresh the Pi package catalog'
+          git pull --rebase origin main
+          git push origin HEAD:main
