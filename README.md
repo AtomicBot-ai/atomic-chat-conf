@@ -3488,6 +3488,31 @@ quant when its weight layout matches the loader. Use the discovery variant's
 Keep the upstream source for sizes with a different layout. The Run action
 and release generator use only `atomic-engine-models`.
 
+#### Adding compatible weights to an installed build
+
+For a new model ID supported by an existing worker, add the verified files to
+`models/catalog.json` and the card's `atomic-engine` selection. Keep the existing
+IDs and file pins intact. Generate the additional pins with this command.
+
+```sh
+node .github/scripts/prepare-atomic-engine.mjs --extra-quants AtomicChat/DeepSeek-V4.1-Flash-1214-GSQ-RCO-IQ1_M
+```
+
+Put the result in `quants` in a top-level `extra_quants` group in
+`backends/atomic-engine-manifest.json`. Set `tag` to the exact qualified release
+and `targets` to the qualified platforms. Keep `releases` unchanged. The group
+for r7 adds IQ1_M and IQ2_XXS on both DeepSeek cards for Linux and Windows CUDA 13.
+Uncensored also has new IQ2_XS and Q2_K-Fast builds. Their filenames stayed the
+same while shards 4–7 changed. The Hub uses distinct `-v2-` IDs for these downloads.
+The original r7 IDs still verify previously installed files. Keep the original
+card in the r7 test fixture when refreshing the Hub.
+Follow the same loader and generation checks as for a release. Run the Atomic
+Engine manifest tests. A duplicate model ID on a target invalidates the update.
+
+After a catalog refresh, Core uses the cached additions for matching installs.
+Core 0.26.0 and earlier ignore this field. Remove an addition to withdraw it on
+the next refresh. New engine revisions still require their own qualification.
+
 #### Releasing an Atomic Engine revision
 
 1. **Allocate a fresh tag.** Use the next unused `atomic-vMAJOR.MINOR.PATCH-rN`

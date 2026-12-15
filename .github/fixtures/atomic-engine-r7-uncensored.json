@@ -1,0 +1,161 @@
+{
+  "kind": "chat",
+  "definition": {
+    "model_name": "AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF",
+    "title": "DeepSeek V4.1 Flash 1214 Uncensored GSQ-RCO",
+    "summary": "DeepSeek V4.1 Flash 1214 Uncensored GSQ-RCO with tool use, reasoning, optional DSpark and image input on NVIDIA CUDA 13.",
+    "icon": "deepseek",
+    "format": "gguf",
+    "categories": [
+      "general",
+      "vision"
+    ],
+    "revision": "f4bcd25a1c9123bdda5c7bbf5b27d380995c5837"
+  },
+  "format": "gguf",
+  "variants": {
+    "atomic-engine": {
+      "runtime": "maya-ds4",
+      "files": [
+        "DeepSeek-V4.1-Flash-1214-GSQ-RCO-IQ2_XS-00001-of-00007.gguf",
+        "DeepSeek-V4.1-Flash-1214-GSQ-RCO-IQ2_XS-00002-of-00007.gguf",
+        "DeepSeek-V4.1-Flash-1214-GSQ-RCO-IQ2_XS-00003-of-00007.gguf",
+        "DeepSeek-V4.1-Flash-1214-GSQ-RCO-IQ2_XS-00004-of-00007.gguf",
+        "DeepSeek-V4.1-Flash-1214-GSQ-RCO-IQ2_XS-00005-of-00007.gguf",
+        "DeepSeek-V4.1-Flash-1214-GSQ-RCO-IQ2_XS-00006-of-00007.gguf",
+        "DeepSeek-V4.1-Flash-1214-GSQ-RCO-IQ2_XS-00007-of-00007.gguf",
+        "DeepSeek-V4.1-Flash-1214-GSQ-RCO-Q2_K-Fast-00001-of-00007.gguf",
+        "DeepSeek-V4.1-Flash-1214-GSQ-RCO-Q2_K-Fast-00002-of-00007.gguf",
+        "DeepSeek-V4.1-Flash-1214-GSQ-RCO-Q2_K-Fast-00003-of-00007.gguf",
+        "DeepSeek-V4.1-Flash-1214-GSQ-RCO-Q2_K-Fast-00004-of-00007.gguf",
+        "DeepSeek-V4.1-Flash-1214-GSQ-RCO-Q2_K-Fast-00005-of-00007.gguf",
+        "DeepSeek-V4.1-Flash-1214-GSQ-RCO-Q2_K-Fast-00006-of-00007.gguf",
+        "DeepSeek-V4.1-Flash-1214-GSQ-RCO-Q2_K-Fast-00007-of-00007.gguf"
+      ],
+      "dspark": "DeepSeek-V4.1-Flash-1214-DSpark.gguf",
+      "projector": "mmproj-DeepSeek-V4.1-Flash-1214-BF16.gguf",
+      "context_length": 1048576
+    }
+  },
+  "files": [
+    {
+      "path": "DeepSeek-V4.1-Flash-1214-GSQ-RCO-IQ2_XS-00001-of-00007.gguf",
+      "size": 5779232,
+      "sha256": "5ef51ba8a14107cb4d9f331f2cc2aa6135c35804747b59e8c71d39bf2e4182fa",
+      "model_id": "AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-IQ2_XS"
+    },
+    {
+      "path": "DeepSeek-V4.1-Flash-1214-GSQ-RCO-IQ2_XS-00002-of-00007.gguf",
+      "size": 455086304,
+      "sha256": "88b0e2a33ccf45dc836aeeba101f00b66af255c675dcece7e72c59fad96d0c84",
+      "model_id": "AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-IQ2_XS"
+    },
+    {
+      "path": "DeepSeek-V4.1-Flash-1214-GSQ-RCO-IQ2_XS-00003-of-00007.gguf",
+      "size": 110595290592,
+      "sha256": "b3540b5769fe93263ecaad4d231cfc66cc68bc777b9f333193ba228578530b93",
+      "model_id": "AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-IQ2_XS"
+    },
+    {
+      "path": "DeepSeek-V4.1-Flash-1214-GSQ-RCO-IQ2_XS-00004-of-00007.gguf",
+      "size": 48206071360,
+      "sha256": "bc8ba5963a4babbd66ab495aff53e86917e3951c3d7abf181fb420974004940e",
+      "model_id": "AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-IQ2_XS"
+    },
+    {
+      "path": "DeepSeek-V4.1-Flash-1214-GSQ-RCO-IQ2_XS-00005-of-00007.gguf",
+      "size": 48308041888,
+      "sha256": "4b2462cb647f451df03ef0e323170a8580da8ed4cf4cb780f2c9635eceb65c97",
+      "model_id": "AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-IQ2_XS"
+    },
+    {
+      "path": "DeepSeek-V4.1-Flash-1214-GSQ-RCO-IQ2_XS-00006-of-00007.gguf",
+      "size": 47699866560,
+      "sha256": "9c5be3f7cd1e8468bdd0f4835e3c38c03654340442bd1f3d63963942b1f3a7a2",
+      "model_id": "AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-IQ2_XS"
+    },
+    {
+      "path": "DeepSeek-V4.1-Flash-1214-GSQ-RCO-IQ2_XS-00007-of-00007.gguf",
+      "size": 36896523616,
+      "sha256": "2e6b88991ec7d2a73e2b91520ecf08cc64d1d62ed2b3d599b43a80c132bb5b7d",
+      "model_id": "AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-IQ2_XS"
+    },
+    {
+      "path": "DeepSeek-V4.1-Flash-1214-GSQ-RCO-Q2_K-Fast-00001-of-00007.gguf",
+      "size": 5779232,
+      "sha256": "ae90552d2c00f310c0488c5fb4dc6819c1773b27c51b0fe40c9bf9ccec58b41c",
+      "model_id": "AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-Q2_K-Fast"
+    },
+    {
+      "path": "DeepSeek-V4.1-Flash-1214-GSQ-RCO-Q2_K-Fast-00002-of-00007.gguf",
+      "size": 455086304,
+      "sha256": "88b0e2a33ccf45dc836aeeba101f00b66af255c675dcece7e72c59fad96d0c84",
+      "model_id": "AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-Q2_K-Fast"
+    },
+    {
+      "path": "DeepSeek-V4.1-Flash-1214-GSQ-RCO-Q2_K-Fast-00003-of-00007.gguf",
+      "size": 110595290592,
+      "sha256": "b3540b5769fe93263ecaad4d231cfc66cc68bc777b9f333193ba228578530b93",
+      "model_id": "AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-Q2_K-Fast"
+    },
+    {
+      "path": "DeepSeek-V4.1-Flash-1214-GSQ-RCO-Q2_K-Fast-00004-of-00007.gguf",
+      "size": 48968643904,
+      "sha256": "a1febc283aeb1b3648a784b8bdbe71e67b6eedf2501a033c90302d1478c9499d",
+      "model_id": "AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-Q2_K-Fast"
+    },
+    {
+      "path": "DeepSeek-V4.1-Flash-1214-GSQ-RCO-Q2_K-Fast-00005-of-00007.gguf",
+      "size": 48874817440,
+      "sha256": "db156f4fe178c0f14c4679aa1ba5626a42f86f7deebf1c413513b00cb1ae3eab",
+      "model_id": "AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-Q2_K-Fast"
+    },
+    {
+      "path": "DeepSeek-V4.1-Flash-1214-GSQ-RCO-Q2_K-Fast-00006-of-00007.gguf",
+      "size": 48209663168,
+      "sha256": "777bce2b5dfdf8c2304810de3de113cf9488f6533a9c37a3f017b9869c421ab4",
+      "model_id": "AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-Q2_K-Fast"
+    },
+    {
+      "path": "DeepSeek-V4.1-Flash-1214-GSQ-RCO-Q2_K-Fast-00007-of-00007.gguf",
+      "size": 46594336416,
+      "sha256": "d7cfdb1dafd22b659466d27a4d3b67873d76bab1590d5dbb13fda52a254df845",
+      "model_id": "AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-Q2_K-Fast"
+    },
+    {
+      "path": "DeepSeek-V4.1-Flash-1214-DSpark.gguf",
+      "size": 8506279680,
+      "sha256": "d469e2c3f121d89beeb6967e9c4e487372a7d96654bcb6c5c3e7304d2322cb6c"
+    },
+    {
+      "path": "mmproj-DeepSeek-V4.1-Flash-1214-BF16.gguf",
+      "size": 972208064,
+      "sha256": "f64f55130b490ef480df81e86a6cfcdc03e644e0213168428633bc1cca7d1437"
+    }
+  ],
+  "metadata": {
+    "author": "AtomicChat",
+    "downloads": 0,
+    "likes": 166,
+    "tags": [
+      "gguf",
+      "atomic-chat",
+      "deepseek",
+      "deepseek41",
+      "gsq",
+      "rco",
+      "uncensored",
+      "abliteration",
+      "refusal-direction",
+      "text-generation",
+      "base_model:deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "base_model:quantized:deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "license:mit",
+      "region:us"
+    ],
+    "pipeline_tag": "text-generation",
+    "createdAt": "2026-12-14T13:04:55.000Z",
+    "lastModified": "2026-12-15T03:41:13.000Z",
+    "library_name": "gguf"
+  }
+}
