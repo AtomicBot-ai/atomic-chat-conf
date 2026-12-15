@@ -4,11 +4,24 @@ import { pathToFileURL } from 'node:url'
 const read = (file) => JSON.parse(readFileSync(file, 'utf8'))
 const config = (file) => read(new URL('../../' + file, import.meta.url))
 
+function companion(card, path) {
+  const file = card.files.find((f) => f.path === path)
+  if (
+    !file || file.model_id || !/^[\w-][\w.-]*\.gguf$/.test(path) ||
+    !Number.isSafeInteger(file.size) || file.size <= 0 || !/^[a-f0-9]{64}$/.test(file.sha256)
+  )
+    throw new Error('Invalid Maya companion: ' + path)
+  return [{ name: path, size: file.size, sha256: file.sha256 }]
+}
+
 function catalogQuants(catalog) {
   const quants = []
   for (const { model, variant } of catalog.collections['atomic-engine-models'].entries) {
     const card = catalog.models[model]
-    const paths = card?.variants?.[variant]?.files
+    const selection = card?.variants?.[variant]
+    const paths = selection?.files
+    const maya = selection?.runtime === 'maya-ds4'
+    if (selection?.runtime !== undefined && !maya) throw new Error('Unknown runtime for ' + model)
     if (!model.startsWith('chat:') || card?.format !== 'gguf' || !paths?.length)
       throw new Error('Invalid Atomic Engine catalog variant: ' + model)
     const ids = new Set()
@@ -32,10 +45,29 @@ function catalogQuants(catalog) {
         .filter((f) => f.model_id === model_id)
         .sort((a, b) => a.path.localeCompare(b.path))
       if (!files.every((f) => paths.includes(f.path))) throw new Error('Incomplete shard set for ' + model_id)
-      quants.push({
+      const pin = {
         model_repo: model.slice('chat:'.length),
         model_id,
         weights: files.map(({ size, sha256 }) => ({ size, sha256 })),
+      }
+      if (maya) {
+        if (!Number.isSafeInteger(selection.context_length) || selection.context_length <= 0 ||
+            selection.dspark === selection.projector)
+          throw new Error('Invalid Maya selection for ' + model)
+        quants.push({
+          ...pin,
+          runtime: selection.runtime,
+          context_length: selection.context_length,
+          tools: true,
+          reasoning: true,
+          mtp: false,
+          dspark: companion(card, selection.dspark),
+          projectors: companion(card, selection.projector),
+        })
+        continue
+      }
+      quants.push({
+        ...pin,
         resident_weight_bytes: files.reduce(
           (total, file) => total + file.size - (file.lazy_tensor_bytes ?? 0),
           0
@@ -62,33 +94,57 @@ export function prepareAtomicEngine(index, revision, catalog, previous) {
   const template = previous.releases[0]
   if (!template) throw new Error('Missing published Atomic Engine release template')
   const pins = catalogQuants(catalog)
+  const maya = template.adapter_version === 3 ||
+    index.artifacts.some((a) => a.executable_paths?.includes('maya-ds4') || a.executable_paths?.includes('maya-ds4.exe'))
   const variants = template.variants.map((base) => {
     const rows = index.artifacts.filter((a) => a.target === base.target)
     const asset = rows[0]
     const windows = base.target.startsWith('windows')
+    const worker = maya && base.target.endsWith('-cuda13') ? (windows ? 'maya-ds4.exe' : 'maya-ds4') : undefined
     const filename = 'atomic-engine-' + version + '-' + base.target + (windows ? '.zip' : '.tar.gz')
     if (
       rows.length !== 1 ||
       asset.engine_version !== version ||
       asset.filename !== filename ||
       asset.source_revision !== revision ||
-      !asset.executable_paths?.includes(base.executable) ||
+      !Array.isArray(asset.executable_paths) ||
+      !asset.executable_paths.includes(base.executable) ||
+      (worker && !asset.executable_paths.includes(worker)) ||
       !Number.isSafeInteger(asset.size) ||
       asset.size <= 0 ||
       !/^[a-f0-9]{64}$/.test(asset.sha256)
     )
       throw new Error('Incomplete or mismatched release asset for ' + base.target)
     const metal = base.target === 'macos-arm64-metal'
+    // Keep each qualified Qwen context limit, including the smaller MTP-v2 windows.
+    const qwen = base.quants.filter((q) => !q.runtime)
+    const qwenPins = pins.filter((pin) => !pin.runtime)
+    // Keep the published order when the Hub groups shards differently.
+    const order = new Map(qwen.map((q, i) => [q.model_id, i]))
+    qwenPins.sort((a, b) =>
+      (order.get(a.model_id) ?? qwen.length) - (order.get(b.model_id) ?? qwen.length)
+    )
+    const quants = qwenPins.map((pin) => {
+      const prior = qwen.find((q) => q.model_id === pin.model_id)
+      return { ...(prior ?? qwen[0]), ...pin, context_length: maya && prior ? prior.context_length : 131072 }
+    })
+    if (worker) quants.push(...pins.filter((pin) => pin.runtime === 'maya-ds4'))
     return {
       ...base,
+      ...(worker ? { maya_executable: worker } : {}),
       engine: { name: filename, size: asset.size, sha256: asset.sha256 },
       args: ['--model', '{weights}', '--max-context', '{context}', ...(metal ? ['--qwen4-metal-fast'] : [])],
       mtp_args: metal ? ['--qwen4-mtp', '--window', '2', '--lookup', '0'] : [],
       mtp_off_args: ['--no-draft'],
-      quants: pins.map((pin) => ({ ...base.quants[0], ...pin, context_length: 131072 })),
+      quants,
     }
   })
-  return { tag: index.tag, minimum_core_version: template.minimum_core_version, adapter_version: 2, variants }
+  return {
+    tag: index.tag,
+    minimum_core_version: maya && template.adapter_version === 2 ? '0.26.0' : template.minimum_core_version,
+    adapter_version: maya ? 3 : 2,
+    variants,
+  }
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

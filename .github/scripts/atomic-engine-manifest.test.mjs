@@ -6,6 +6,10 @@ import { prepareAtomicEngine } from './prepare-atomic-engine.mjs'
 const json = (path) => JSON.parse(readFileSync(new URL('../../' + path, import.meta.url), 'utf8'))
 const repo = 'AtomicChat/Qwen4-35B-A3B-GGUF'
 const uncensored = 'AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF'
+const deepseek = [
+  'AtomicChat/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF',
+  'AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF',
+]
 const catalog = json('models/catalog.json')
 const { releases } = json('backends/atomic-engine-manifest.json')
 const allowed = new Map(
@@ -144,7 +148,7 @@ test('prepares r2-compatible launch options and complete quant pins from matchin
 })
 
 test('discovery weights have immutable downloads and grant no release eligibility', () => {
-  assert.deepEqual([...allowed.keys()], ['chat:' + repo, 'chat:' + uncensored])
+  assert.deepEqual([...allowed.keys()], [repo, uncensored, ...deepseek].map((id) => 'chat:' + id))
   const entries = catalog.collections['atomic-engine-discovery'].entries
   for (const { model, variant } of entries) {
     const card = catalog.models[model]
@@ -185,4 +189,73 @@ test('every release from r4 offers the Uncensored Q4_K_M on each target', () => 
       assert.ok(quants.some((q) => q.model_repo === uncensored && q.model_id === modelId), tag + ' ' + target)
     }
   }
+})
+
+test('r7 retains the Qwen4 matrix and selects both DeepSeek cards only on CUDA 13', () => {
+  const r7 = releases.find((r) => r.tag === 'atomic-v0.1.66-r7')
+  const r5 = releases.find((r) => r.tag === 'atomic-v0.1.66-r5')
+  assert.equal(r7.adapter_version, 3)
+  assert.equal(r7.minimum_core_version, '0.26.0')
+  assert.equal(r7.variants.length, r5.variants.length)
+  for (const v of r7.variants) {
+    const previous = r5.variants.find((base) => base.target === v.target)
+    const { engine, maya_executable, quants, ...common } = v
+    assert.deepEqual({ ...common, engine: previous.engine, quants: quants.filter((q) => !q.runtime) }, previous)
+    const maya = quants.filter((q) => q.runtime === 'maya-ds4')
+    if (!v.target.endsWith('-cuda13')) {
+      assert.equal(maya_executable, undefined)
+      assert.deepEqual(maya, [])
+      continue
+    }
+    assert.equal(maya_executable, v.target.startsWith('windows-') ? 'maya-ds4.exe' : 'maya-ds4')
+    assert.equal(maya.length, 4)
+    for (const model of deepseek) {
+      const card = catalog.models['chat:' + model]
+      assert.match(card.definition.revision, /^[a-f0-9]{40}$/)
+      const selection = card.variants['atomic-engine']
+      assert.equal(selection.files.length, 14)
+      for (const quant of ['IQ2_XS', 'Q2_K-Fast']) {
+        const id = model.slice(0, -'-GGUF'.length) + '-' + quant
+        const q = maya.find((item) => item.model_id === id)
+        assert.equal(q.model_repo, model)
+        assert.equal(q.context_length, 1048576)
+        assert.deepEqual([q.tools, q.reasoning, q.mtp], [true, true, false])
+        const prefix = model.includes('Uncensored') ? '' : quant + '/'
+        const names = Array.from({ length: 7 }, (_, i) =>
+          prefix + 'DeepSeek-V4.1-Flash-1214-GSQ-RCO-' + quant + '-0000' + (i + 1) + '-of-00007.gguf'
+        )
+        assert.deepEqual(card.files.filter((f) => f.model_id === id).map((f) => f.path), names)
+        for (const [field, path] of [['dspark', selection.dspark], ['projectors', selection.projector]]) {
+          const file = card.files.find((f) => f.path === path)
+          assert.ok(!file.model_id && !selection.files.includes(path))
+          assert.deepEqual(q[field], [{ name: path, ...pin(file) }])
+        }
+      }
+    }
+    for (const i of [0, 1]) assert.notDeepEqual(maya[i].weights, maya[i + 2].weights)
+  }
+})
+
+test('prepares adapter 3 from r5 and refuses missing CUDA workers or companion pins', () => {
+  const r7 = releases.find((r) => r.tag === 'atomic-v0.1.66-r7')
+  const previous = { releases: releases.slice(releases.indexOf(r7) + 1) }
+  const revision = 'a'.repeat(40)
+  const index = {
+    schema_version: 1,
+    tag: r7.tag,
+    artifacts: r7.variants.map((v) => ({
+      target: v.target,
+      engine_version: '0.1.66',
+      source_revision: revision,
+      filename: v.engine.name,
+      executable_paths: [v.executable, v.maya_executable].filter(Boolean),
+      ...pin(v.engine),
+    })),
+  }
+  assert.deepEqual(prepareAtomicEngine(index, revision, catalog, previous), r7)
+  const broken = structuredClone(catalog)
+  broken.models['chat:' + deepseek[0]].variants['atomic-engine'].projector = 'missing.gguf'
+  assert.throws(() => prepareAtomicEngine(index, revision, broken, previous), /Invalid Maya companion/)
+  index.artifacts.find((a) => a.target.startsWith('windows-')).executable_paths.pop()
+  assert.throws(() => prepareAtomicEngine(index, revision, catalog, previous), /mismatched release asset/)
 })

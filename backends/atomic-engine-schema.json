@@ -107,6 +107,37 @@
         "model_repo": {
           "type": "string",
           "pattern": "^[a-zA-Z0-9_-][\\w.-]*/[a-zA-Z0-9_-][\\w.-]*$"
+        },
+        "runtime": {
+          "const": "maya-ds4"
+        },
+        "dspark": {
+          "$ref": "#/definitions/companion"
+        },
+        "projectors": {
+          "$ref": "#/definitions/companion"
+        }
+      },
+      "if": {
+        "required": [
+          "runtime"
+        ]
+      },
+      "then": {
+        "required": [
+          "dspark",
+          "projectors"
+        ],
+        "properties": {
+          "mtp": {
+            "const": false
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "dspark": false,
+          "projectors": false
         }
       }
     },
@@ -170,6 +201,52 @@
         },
         "mtp_off_args": {
           "$ref": "#/definitions/variant/properties/args"
+        },
+        "maya_executable": {
+          "enum": [
+            "maya-ds4",
+            "maya-ds4.exe"
+          ]
+        }
+      },
+      "if": {
+        "required": [
+          "maya_executable"
+        ]
+      },
+      "then": {
+        "oneOf": [
+          {
+            "properties": {
+              "target": {
+                "const": "windows-x86_64-cuda13"
+              },
+              "maya_executable": {
+                "const": "maya-ds4.exe"
+              }
+            }
+          },
+          {
+            "properties": {
+              "target": {
+                "const": "linux-x86_64-cuda13"
+              },
+              "maya_executable": {
+                "const": "maya-ds4"
+              }
+            }
+          }
+        ]
+      },
+      "else": {
+        "properties": {
+          "quants": {
+            "items": {
+              "properties": {
+                "runtime": false
+              }
+            }
+          }
         }
       }
     },
@@ -188,7 +265,10 @@
           "pattern": "^atomic-v\\d+\\.\\d+\\.\\d+-r[1-9]\\d*$"
         },
         "adapter_version": {
-          "const": 2
+          "enum": [
+            2,
+            3
+          ]
         },
         "variants": {
           "type": "array",
@@ -201,6 +281,43 @@
           "type": "string",
           "pattern": "^\\d+\\.\\d+\\.\\d+$"
         }
+      },
+      "if": {
+        "properties": {
+          "adapter_version": {
+            "const": 2
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "variants": {
+            "items": {
+              "properties": {
+                "maya_executable": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "companion": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 1,
+      "items": {
+        "allOf": [
+          {
+            "$ref": "#/definitions/archive"
+          },
+          {
+            "properties": {
+              "name": {
+                "pattern": "\\.gguf$"
+              }
+            }
+          }
+        ]
       }
     }
   }

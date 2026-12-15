@@ -3477,9 +3477,9 @@ For offline schema tests, set `AJV_CLI` to an installed
 
 ### Atomic Engine
 
-The Hub collection `atomic-engine-models` references exact GGUF files on two AtomicChat cards.
+The Hub collection `atomic-engine-models` references exact GGUF files on the Qwen4 and DeepSeek V4.1 Flash 1214 cards.
 The release manifest lists the quants qualified for each target. Base and
-Uncensored weights have separate file hashes.
+Uncensored models use distinct model IDs because some shards are byte-identical.
 The Hub filter takes its other GGUF choices from the `strata-poly` families
 in the setup catalog of the pinned Atomic Engine release. A split weight set
 counts as one choice. Prefer an AtomicChat release of the same checkpoint and
@@ -3518,8 +3518,8 @@ be published directly (use the same filename for `engine.name` and `executable`)
 For CUDA libraries or Metal resources, publish a zip or tar.gz and set
 `executable` to the relative path inside it.
 
-Set `adapter_version` to 2 and `minimum_core_version` to the first released
-core that supports that build. Core owns the OpenAI endpoints and Qwen4
+Use adapter 2 for the original Qwen4 releases. Set `minimum_core_version`
+to the first released core that supports the selected adapter. Core owns the OpenAI endpoints and Qwen4
 tokenization. It starts the executable with `--serve` and uses its native
 READY/GEN/T/DONE protocol. A change to that protocol requires a compatible
 core adapter.
@@ -3534,7 +3534,7 @@ targets of the newest published release. It copies `gpu_architectures` and
 `minimum_driver` for each target from that release. Compare each generated variant with the
 last production release and the qualification results for the new archive.
 
-| Target | Architectures in r4 | Minimum CUDA driver in r4 |
+| Target | Architectures in r7 | Minimum CUDA driver in r7 |
 | --- | --- | --- |
 | `macos-arm64-metal` | `apple-gpu` | — |
 | `windows-x86_64-cuda13` | `sm_86`, `sm_89`, `sm_120` | `580.65` |
@@ -3561,6 +3561,26 @@ release entry to expand its allowed quants. To add another model using the same
 Qwen4 tokenizer and chat format, add its GGUF card to `atomic-engine-models`
 and pin its tested quants in the release. Another tokenizer or chat format
 requires a corresponding core adapter.
+
+##### DeepSeek V4.1 Flash 1214 on CUDA 13
+
+Release r7 uses adapter 3 and requires Core 0.26.0 or later. Keep `strata-poly`
+as the primary executable. Only the Linux and Windows CUDA 13 archives include
+the additional `maya_executable`. The catalog variant selects `runtime: maya-ds4`.
+Metal continues to offer Qwen4 only.
+
+For each GSQ-RCO card, pin the seven numbered shards of each quant in
+`files` under one unique model ID. Use the quant subdirectory on the base
+card and root files on Uncensored. Use the LFS digests at the pinned revision.
+Keep the optional `dspark` and `projector` paths outside the weight selection.
+The generator resolves them against the card's file pins. Install the selected
+companions beside the shards. DSpark is opt-in and separate from Qwen4 MTP.
+
+Both `IQ2_XS` and `Q2_K-Fast` carry IQ4_NL Engram tables. The r7 reader
+rejects Q2_K and Q3_K Engram tables. Check the Core-generated index with
+`maya-ds4 --pack <directory> --pack-info` before testing full loads and
+generation on each target. The GGUF context limit is 1,048,576 tokens.
+Core starts with 4,096 or 8,192 in automatic mode.
 
 ##### Withdrawing a conflicting revision
 
