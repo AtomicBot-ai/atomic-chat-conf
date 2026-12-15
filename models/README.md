@@ -25,6 +25,13 @@ Deprecation ends independent authoring, not client support. Do not remove export
 
 Mobile catalogs and versioned engine/runtime descriptors retain their own supported contracts.
 
+## Public ModelScope mirrors
+
+Run `node .github/scripts/modelscope.mjs` from the repository root for a read-only JSON report. Counts refer to file entries across plans. The report lists missing paths, unavailable listings, mismatches and plans without a pinned file list. Private, gated, Uncensored and abliterated sources are excluded.
+
+The recommendation sync runs the audit with `--write` and uploads the report. Each eligible file in a model's `files` array can carry a `modelscope_revision` when the public mirror has the same repository, path, byte count and SHA-256. Other plans can check the same metadata at download time. The expected hash always comes from the original source.
+
+Use `--write --hash-configs` to fill missing MLX draft file metadata and hash small configuration files from pinned HF commits. For an older release, use `node .github/scripts/export-model-catalog.mjs --mirror-baseline-from <release-catalog.json> --baseline <client-baseline.json>` to retain its model and quant selections. Add `--check` to verify the generated snapshot.
 
 ## FastFlowLM contract
 

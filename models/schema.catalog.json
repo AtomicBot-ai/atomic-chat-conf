@@ -96,6 +96,11 @@
                   "type": "string",
                   "pattern": "^[0-9a-f]{64}$"
                 },
+                "modelscope_revision": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{40}$",
+                  "description": "Audited ModelScope revision of this exact path, size and SHA-256."
+                },
                 "model_id": {
                   "type": "string"
               },

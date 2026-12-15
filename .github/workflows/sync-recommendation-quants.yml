@@ -38,9 +38,17 @@ jobs:
             0|2) echo "status=$status" >> "$GITHUB_OUTPUT" ;;
             *) exit "$status" ;;
           esac
+          node .github/scripts/modelscope.mjs --write > "$RUNNER_TEMP/modelscope-coverage.json"
+          node -e 'const r = require(process.argv[1]); console.log("ModelScope matched " + r.matched + " of " + r.total + " file entries.")' "$RUNNER_TEMP/modelscope-coverage.json" >> "$GITHUB_STEP_SUMMARY"
           if ! git diff --quiet -- models/catalog.json; then
             echo 'changed=true' >> "$GITHUB_OUTPUT"
           fi
+
+      - name: Report missing ModelScope files
+        uses: actions/upload-artifact@v4
+        with:
+          name: modelscope-coverage
+          path: ${{ runner.temp }}/modelscope-coverage.json
 
       - name: Verify the catalog
         if: steps.discover.outputs.changed == 'true' || github.event_name == 'workflow_dispatch'

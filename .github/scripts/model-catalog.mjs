@@ -42,6 +42,10 @@ export function validateCatalog(catalog, options) {
     }
     if (model.kind === 'chat' && (!Array.isArray(model.files) || model.files.length === 0)) throw new Error('Missing catalog file plan')
     if (Array.isArray(model.files)) for (const file of model.files) {
+      if (file?.modelscope_revision !== undefined && (!COMMIT.test(file.modelscope_revision) ||
+          !file.sha256 || model.definition.gated || model.definition.private ||
+          /uncensored|abliterated/i.test([id, model.definition.model_name, model.definition.repo, file.path].join('/'))))
+        throw new Error('Invalid ModelScope mirror pin')
       if (file?.lazy_tensor_bytes !== undefined && (model.kind !== 'chat' || model.format !== 'gguf' || !file.sha256 || !Number.isSafeInteger(file.lazy_tensor_bytes) || file.lazy_tensor_bytes <= 0 || file.lazy_tensor_bytes >= file.size)) throw new Error('Invalid lazy GGUF tensor bytes')
       if (!record(file) || typeof file.path !== 'string' || file.path.split(/[\\/]/).some(p => !p || p === '.' || p === '..') || !Number.isSafeInteger(file.size) || file.size < 0 || (file.sha256 !== undefined && !/^[0-9a-f]{64}$/.test(file.sha256))) throw new Error('Invalid catalog file metadata')
     }
