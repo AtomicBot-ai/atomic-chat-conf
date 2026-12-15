@@ -1,17 +1,17 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-14T17:42:39Z",
+  "updated_at": "2026-12-15T10:19:45Z",
   "collections": {
     "popular": {
       "ios": [
-        "qwen4-35b-a3b",
-        "inkling-2-mini-iq1-s",
+        "qwen-3-5-0-8b",
         "lfm3-1-7b-uncensored",
-        "qwen-3-5-0-8b"
+        "ternary-bonsai-2-2b"
       ],
       "android": [
-        "qwen4-35b-a3b",
-        "lfm3-1-7b-uncensored"
+        "qwen-3-5-0-8b-mtp",
+        "lfm3-1-7b-uncensored",
+        "ternary-bonsai-2-2b"
       ]
     },
     "uncensored": {
