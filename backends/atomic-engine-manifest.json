@@ -1870,5 +1870,334 @@
         }
       ]
     }
+  ],
+  "extra_quants": [
+    {
+      "tag": "atomic-v0.1.66-r7",
+      "targets": [
+        "windows-x86_64-cuda13",
+        "linux-x86_64-cuda13"
+      ],
+      "quants": [
+        {
+          "model_repo": "AtomicChat/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF",
+          "model_id": "AtomicChat/DeepSeek-V4.1-Flash-1214-GSQ-RCO-IQ1_M",
+          "weights": [
+            {
+              "size": 5779232,
+              "sha256": "30c77997638e5dcff515f7653ea112e469901ee284594a60ca10a05bc6335e5c"
+            },
+            {
+              "size": 455086304,
+              "sha256": "88b0e2a33ccf45dc836aeeba101f00b66af255c675dcece7e72c59fad96d0c84"
+            },
+            {
+              "size": 110595290592,
+              "sha256": "b3540b5769fe93263ecaad4d231cfc66cc68bc777b9f333193ba228578530b93"
+            },
+            {
+              "size": 32985007296,
+              "sha256": "f1f75f1902bc38b4b529a8bf5aa201cbfeff0b65f863252fdc9a69de7b6a25d8"
+            },
+            {
+              "size": 32221841856,
+              "sha256": "c2c9d58b1f379e9d792c69a4e39e55b3c43341e6d6faf258f168e46f7a8a0cd8"
+            },
+            {
+              "size": 32085238592,
+              "sha256": "6a424176f0221f9249a250d351b3fe886e5429bbfddcd35da64b883959ea3085"
+            },
+            {
+              "size": 23125526112,
+              "sha256": "d2dd519f7adf69251ef02a8a5c789f2e71000a09fb4259940b6b075cb22a84d6"
+            }
+          ],
+          "runtime": "maya-ds4",
+          "context_length": 1048576,
+          "tools": true,
+          "reasoning": true,
+          "mtp": false,
+          "dspark": [
+            {
+              "name": "DeepSeek-V4.1-Flash-1214-DSpark.gguf",
+              "size": 8506279680,
+              "sha256": "d469e2c3f121d89beeb6967e9c4e487372a7d96654bcb6c5c3e7304d2322cb6c"
+            }
+          ],
+          "projectors": [
+            {
+              "name": "mmproj-DeepSeek-V4.1-Flash-1214-BF16.gguf",
+              "size": 972208064,
+              "sha256": "f64f55130b490ef480df81e86a6cfcdc03e644e0213168428633bc1cca7d1437"
+            }
+          ]
+        },
+        {
+          "model_repo": "AtomicChat/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF",
+          "model_id": "AtomicChat/DeepSeek-V4.1-Flash-1214-GSQ-RCO-IQ2_XXS",
+          "weights": [
+            {
+              "size": 5779232,
+              "sha256": "6dc8ea53ac8d2a3db43aee954b80b13f6e43c3cc2ed6f33d0bdf8fad1c7f8fff"
+            },
+            {
+              "size": 455086304,
+              "sha256": "88b0e2a33ccf45dc836aeeba101f00b66af255c675dcece7e72c59fad96d0c84"
+            },
+            {
+              "size": 110595290592,
+              "sha256": "b3540b5769fe93263ecaad4d231cfc66cc68bc777b9f333193ba228578530b93"
+            },
+            {
+              "size": 37857465952,
+              "sha256": "fe767d9528510fe33c1b41b0580cfbb66cfdbb8c1cae5c203542ca7bcc02fc09"
+            },
+            {
+              "size": 37282531776,
+              "sha256": "fedaafc99b59a9366ea97a25bc9bc00e5c8e117fa1f6ce939f4921e0781f9417"
+            },
+            {
+              "size": 36755743168,
+              "sha256": "94fe94bf30a2060355cec24645aa635e69752cea93a301b1b2160b635233a0e3"
+            },
+            {
+              "size": 26039645760,
+              "sha256": "5b00bbff550918c9e641b0260678b601293c1c344ab7e3bb3cc1fe261d45f50e"
+            }
+          ],
+          "runtime": "maya-ds4",
+          "context_length": 1048576,
+          "tools": true,
+          "reasoning": true,
+          "mtp": false,
+          "dspark": [
+            {
+              "name": "DeepSeek-V4.1-Flash-1214-DSpark.gguf",
+              "size": 8506279680,
+              "sha256": "d469e2c3f121d89beeb6967e9c4e487372a7d96654bcb6c5c3e7304d2322cb6c"
+            }
+          ],
+          "projectors": [
+            {
+              "name": "mmproj-DeepSeek-V4.1-Flash-1214-BF16.gguf",
+              "size": 972208064,
+              "sha256": "f64f55130b490ef480df81e86a6cfcdc03e644e0213168428633bc1cca7d1437"
+            }
+          ]
+        },
+        {
+          "model_repo": "AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF",
+          "model_id": "AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-v2-IQ2_XS",
+          "weights": [
+            {
+              "size": 5779232,
+              "sha256": "5ef51ba8a14107cb4d9f331f2cc2aa6135c35804747b59e8c71d39bf2e4182fa"
+            },
+            {
+              "size": 455086304,
+              "sha256": "88b0e2a33ccf45dc836aeeba101f00b66af255c675dcece7e72c59fad96d0c84"
+            },
+            {
+              "size": 110595290592,
+              "sha256": "b3540b5769fe93263ecaad4d231cfc66cc68bc777b9f333193ba228578530b93"
+            },
+            {
+              "size": 48206071360,
+              "sha256": "5ed8039e0d981727731e417130c085fda9417e2a9b532cf5196f514b101af30d"
+            },
+            {
+              "size": 48308041888,
+              "sha256": "9bad3325918997991598b67483e225a7f2d2fedf3dde526aaad1505c7372b805"
+            },
+            {
+              "size": 47699866560,
+              "sha256": "2f6c5fcc35608e2f1589746d87f60aa27820a12433beeb08e46ad3f70ea709cc"
+            },
+            {
+              "size": 36896523616,
+              "sha256": "0ed2ca84572b5dfa27ae46d089b3c70d6ec94ac556963da5f58fd04ccc3df8d8"
+            }
+          ],
+          "runtime": "maya-ds4",
+          "context_length": 1048576,
+          "tools": true,
+          "reasoning": true,
+          "mtp": false,
+          "dspark": [
+            {
+              "name": "DeepSeek-V4.1-Flash-1214-DSpark.gguf",
+              "size": 8506279680,
+              "sha256": "d469e2c3f121d89beeb6967e9c4e487372a7d96654bcb6c5c3e7304d2322cb6c"
+            }
+          ],
+          "projectors": [
+            {
+              "name": "mmproj-DeepSeek-V4.1-Flash-1214-BF16.gguf",
+              "size": 972208064,
+              "sha256": "f64f55130b490ef480df81e86a6cfcdc03e644e0213168428633bc1cca7d1437"
+            }
+          ]
+        },
+        {
+          "model_repo": "AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF",
+          "model_id": "AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-v2-Q2_K-Fast",
+          "weights": [
+            {
+              "size": 5779232,
+              "sha256": "ae90552d2c00f310c0488c5fb4dc6819c1773b27c51b0fe40c9bf9ccec58b41c"
+            },
+            {
+              "size": 455086304,
+              "sha256": "88b0e2a33ccf45dc836aeeba101f00b66af255c675dcece7e72c59fad96d0c84"
+            },
+            {
+              "size": 110595290592,
+              "sha256": "b3540b5769fe93263ecaad4d231cfc66cc68bc777b9f333193ba228578530b93"
+            },
+            {
+              "size": 48968643904,
+              "sha256": "215d0a7dae6c7b23c65f34e57a9a931a40621eb466936c13bf5ad5df1a6b4c6f"
+            },
+            {
+              "size": 48874817440,
+              "sha256": "27741c24e91591ed201affdede433ed9183a9cd0f62c0afd8e7c99acce370f8f"
+            },
+            {
+              "size": 48209663168,
+              "sha256": "700221b44746a0ab7c95b4d3f8c8f7b0e5a1b40fe4bdfa434a40bbe39d25feb0"
+            },
+            {
+              "size": 46594336416,
+              "sha256": "fc1c5a98e17d045da8035c3be72424f8dce8d22fc9d205f1ace8f23170e67654"
+            }
+          ],
+          "runtime": "maya-ds4",
+          "context_length": 1048576,
+          "tools": true,
+          "reasoning": true,
+          "mtp": false,
+          "dspark": [
+            {
+              "name": "DeepSeek-V4.1-Flash-1214-DSpark.gguf",
+              "size": 8506279680,
+              "sha256": "d469e2c3f121d89beeb6967e9c4e487372a7d96654bcb6c5c3e7304d2322cb6c"
+            }
+          ],
+          "projectors": [
+            {
+              "name": "mmproj-DeepSeek-V4.1-Flash-1214-BF16.gguf",
+              "size": 972208064,
+              "sha256": "f64f55130b490ef480df81e86a6cfcdc03e644e0213168428633bc1cca7d1437"
+            }
+          ]
+        },
+        {
+          "model_repo": "AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF",
+          "model_id": "AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-IQ1_M",
+          "weights": [
+            {
+              "size": 5779232,
+              "sha256": "30c77997638e5dcff515f7653ea112e469901ee284594a60ca10a05bc6335e5c"
+            },
+            {
+              "size": 455086304,
+              "sha256": "88b0e2a33ccf45dc836aeeba101f00b66af255c675dcece7e72c59fad96d0c84"
+            },
+            {
+              "size": 110595290592,
+              "sha256": "b3540b5769fe93263ecaad4d231cfc66cc68bc777b9f333193ba228578530b93"
+            },
+            {
+              "size": 32985007296,
+              "sha256": "faf348fcb2dda1b101a780c2278fb1297585b3439a881180a0870598a3204b06"
+            },
+            {
+              "size": 32221841856,
+              "sha256": "eb027d6e37d6fd3a5b3e519f4dc8e2de710e69e04b1017f5503a963df105f953"
+            },
+            {
+              "size": 32085238592,
+              "sha256": "0843c487f980fb6c8a5e8ddb983c652ad231a5ea4791d198a847292b065eaef1"
+            },
+            {
+              "size": 23125526112,
+              "sha256": "0f7983dccf0135fa46d888d04777cd3a1b4739da66f5de981eafa60370eecf5e"
+            }
+          ],
+          "runtime": "maya-ds4",
+          "context_length": 1048576,
+          "tools": true,
+          "reasoning": true,
+          "mtp": false,
+          "dspark": [
+            {
+              "name": "DeepSeek-V4.1-Flash-1214-DSpark.gguf",
+              "size": 8506279680,
+              "sha256": "d469e2c3f121d89beeb6967e9c4e487372a7d96654bcb6c5c3e7304d2322cb6c"
+            }
+          ],
+          "projectors": [
+            {
+              "name": "mmproj-DeepSeek-V4.1-Flash-1214-BF16.gguf",
+              "size": 972208064,
+              "sha256": "f64f55130b490ef480df81e86a6cfcdc03e644e0213168428633bc1cca7d1437"
+            }
+          ]
+        },
+        {
+          "model_repo": "AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF",
+          "model_id": "AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-IQ2_XXS",
+          "weights": [
+            {
+              "size": 5779232,
+              "sha256": "6dc8ea53ac8d2a3db43aee954b80b13f6e43c3cc2ed6f33d0bdf8fad1c7f8fff"
+            },
+            {
+              "size": 455086304,
+              "sha256": "88b0e2a33ccf45dc836aeeba101f00b66af255c675dcece7e72c59fad96d0c84"
+            },
+            {
+              "size": 110595290592,
+              "sha256": "b3540b5769fe93263ecaad4d231cfc66cc68bc777b9f333193ba228578530b93"
+            },
+            {
+              "size": 37857465952,
+              "sha256": "39ce17dfcb4b96aa4d7cc4d46fd5f8d42545f154943b234008bb1589006746c2"
+            },
+            {
+              "size": 37282531776,
+              "sha256": "4ea768091908ab3cd2109fb72da2a551401ad1560dd4bfce8b5ed41beaef1346"
+            },
+            {
+              "size": 36755743168,
+              "sha256": "c1d54cb8c09d764cd831525adc0e3511c79c3cc2f0e181a1ad2cb1849cfcd6fa"
+            },
+            {
+              "size": 26039645760,
+              "sha256": "36fc2ac30d44eee1025c250cd19218ffeaf12418dd17d5704fe05ff27bf70acd"
+            }
+          ],
+          "runtime": "maya-ds4",
+          "context_length": 1048576,
+          "tools": true,
+          "reasoning": true,
+          "mtp": false,
+          "dspark": [
+            {
+              "name": "DeepSeek-V4.1-Flash-1214-DSpark.gguf",
+              "size": 8506279680,
+              "sha256": "d469e2c3f121d89beeb6967e9c4e487372a7d96654bcb6c5c3e7304d2322cb6c"
+            }
+          ],
+          "projectors": [
+            {
+              "name": "mmproj-DeepSeek-V4.1-Flash-1214-BF16.gguf",
+              "size": 972208064,
+              "sha256": "f64f55130b490ef480df81e86a6cfcdc03e644e0213168428633bc1cca7d1437"
+            }
+          ]
+        }
+      ]
+    }
   ]
 }

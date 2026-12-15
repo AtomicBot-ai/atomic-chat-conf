@@ -6,12 +6,12 @@
     "path": ".github/fixtures/fastflowlm/legacy-model-catalog.ts",
     "sha256": "f8e2df32d4d36db6d33181b8f8b433a465b5ef026156a4becdd92b9242bd73bb"
   },
-  "catalog_without_strata_sha256": "181beaaf95fba023391acbd7802ca846bd8e5bf3d58264fd6389b527252ec882",
+  "catalog_without_strata_sha256": "b6037d3d6e559078b59a1360ab8e5c4a0449b3f5f28b4a834588c73aa34ec07a",
   "legacy_files": {
     "models/recommended.json": "c548a1f6afae62037232d01f66e14fac2a12db597fd9967329c2b9d5eeec5b5b",
     "models/audio.json": "c848d21045caa4d520f6ae4a6a5abeea703b8dcc2403790fa818a50ae89ada00",
     "models/atomic-prism-models.json": "6fac16e2446450228e121d4382830d8989b959147dc5c718e805c9c19b17c034",
-    "models/staff-picks.json": "6621d58d8c6542423b4fe0b642d7b5570d69f1e1b6344f2bbf86042a2bfdad9f",
+    "models/staff-picks.json": "7b40780781decf807084da2b9d36c3d7e723ecb9febbce3ba92914325a4da6b0",
     "models/diffusion.json": "483572f6f9cc0cb36f92d3be8bc7a15142098bc361df8436363a2ceaaeef62db",
     "models/embedding.json": "f2850a39fc203380ab83edc0a5bb3b0e9129cabd03ca3429c41da162d657098c",
     "models/decision.json": "b4ee0d93db9da9174b1b0bb5ef6df8741437a3d1aae786262a98050ea98ee4b1",
@@ -35,6 +35,7 @@
     "Use AtomicChat Uncensored Qwen4 and Inkling builds in desktop recommendations and Staff Picks",
     "Restore standard Qwen4 35B A3B as the second Hub staff pick",
     "Refresh Qwen4 llama.cpp downloads independently of installed Atomic Engine releases",
-    "Record the qualified Qwen4 MTP-v2 files and revision date for Atomic Engine r4"
+    "Record the qualified Qwen4 MTP-v2 files and revision date for Atomic Engine r4",
+    "List both DeepSeek V4.1 Flash 1214 cards after Qwen4 in Windows and Linux Staff Picks"
   ]
 }

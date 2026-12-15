@@ -14,7 +14,7 @@ function companion(card, path) {
   return [{ name: path, size: file.size, sha256: file.sha256 }]
 }
 
-function catalogQuants(catalog) {
+export function catalogQuants(catalog) {
   const quants = []
   for (const { model, variant } of catalog.collections['atomic-engine-models'].entries) {
     const card = catalog.models[model]
@@ -148,14 +148,19 @@ export function prepareAtomicEngine(index, revision, catalog, previous) {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const [file, revision] = process.argv.slice(2)
-  if (!file || !revision)
-    throw new Error('Usage: prepare-atomic-engine.mjs <upstream-manifest.json> <tag-commit>')
-  const candidate = prepareAtomicEngine(
-    read(file),
-    revision,
-    config('models/catalog.json'),
-    config('backends/atomic-engine-manifest.json')
-  )
-  console.log(JSON.stringify(candidate, null, 2))
+  const [file, ...args] = process.argv.slice(2)
+  const catalog = config('models/catalog.json')
+  if (file === '--extra-quants') {
+    const pins = catalogQuants(catalog)
+    const quants = args.map((id) => pins.find((q) => q.model_id === id))
+    if (!args.length || new Set(args).size !== args.length || quants.includes(undefined))
+      throw new Error('Expected distinct model IDs from the Atomic Engine catalog')
+    console.log(JSON.stringify(quants, null, 2))
+  } else {
+    const [revision] = args
+    if (!file || !revision)
+      throw new Error('Usage: prepare-atomic-engine.mjs <upstream-manifest.json> <tag-commit> | --extra-quants <model-id>...')
+    const candidate = prepareAtomicEngine(read(file), revision, catalog, config('backends/atomic-engine-manifest.json'))
+    console.log(JSON.stringify(candidate, null, 2))
+  }
 }

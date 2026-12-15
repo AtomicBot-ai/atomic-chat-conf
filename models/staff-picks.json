@@ -1,7 +1,7 @@
 {
   "$schema": "./schema.staff-picks.json",
   "schema_version": 1,
-  "updated_at": "2026-12-08T11:49:23Z",
+  "updated_at": "2026-12-15T09:27:33Z",
   "picks": [
     {
       "model_name": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
@@ -13,7 +13,7 @@
         "general",
         "vision"
       ],
-      "order": -20
+      "order": -22
     },
     {
       "model_name": "AtomicChat/Qwen4-35B-A3B-GGUF",
@@ -25,6 +25,38 @@
       "categories": [
         "general",
         "vision"
+      ],
+      "order": -21
+    },
+    {
+      "model_name": "AtomicChat/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF",
+      "title": "DeepSeek V4.1 Flash 1214 GSQ-RCO",
+      "summary": "DeepSeek V4.1 Flash 1214 GSQ-RCO with tool use, reasoning, optional DSpark and image input on NVIDIA CUDA 13.",
+      "icon": "deepseek",
+      "format": "gguf",
+      "categories": [
+        "general",
+        "vision"
+      ],
+      "platforms": [
+        "windows",
+        "linux"
+      ],
+      "order": -20
+    },
+    {
+      "model_name": "AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF",
+      "title": "DeepSeek V4.1 Flash 1214 Uncensored GSQ-RCO",
+      "summary": "DeepSeek V4.1 Flash 1214 Uncensored GSQ-RCO with tool use, reasoning, optional DSpark and image input on NVIDIA CUDA 13.",
+      "icon": "deepseek",
+      "format": "gguf",
+      "categories": [
+        "general",
+        "vision"
+      ],
+      "platforms": [
+        "windows",
+        "linux"
       ],
       "order": -19
     },

@@ -116,6 +116,19 @@ test('standalone and split GGUFs with the same Hub ID keep the pinned layout, de
   }
 })
 
+test('Maya staff picks keep their qualified shards, DSpark and projector during automatic sync', async () => {
+  const input = structuredClone(catalog)
+  input.collections.recommended = { recommendations: [] }
+  input.collections['staff-picks'].entries = [{ model: 'R', variant: 'atomic-engine' }]
+  input.models.R.variants['atomic-engine'] = {
+    runtime: 'maya-ds4', files: ['q4.gguf'], dspark: 'DSpark.gguf', projector: 'mmproj.gguf'
+  }
+  input.models.R.files.push(...['DSpark.gguf', 'mmproj.gguf'].map(path => ({ path, ...file(path).lfs })))
+  const result = await syncQuants(input, assert.fail, assert.fail)
+  assert.deepEqual(result.catalog, input)
+  assert.equal(result.refreshed, 0)
+})
+
 test('a replaced Atomic Engine weight retains the verified release pin while another model advances', async () => {
   const input = structuredClone(catalog)
   input.collections['atomic-engine-models'] = { entries: [{ model: 'R', variant: 'engine' }] }

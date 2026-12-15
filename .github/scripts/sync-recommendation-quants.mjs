@@ -150,6 +150,9 @@ export async function syncQuants(catalog, getMetadata, warn = console.warn, tier
   for (const id of ids) {
     const model = updated.models[id]
     if (model.kind !== 'chat' || model.format !== 'gguf') continue
+    // Maya staff picks share their qualified file plan. Generic discovery drops DSpark
+    // and would add unqualified Engram variants to the same card.
+    if (model.variants['atomic-engine']?.runtime === 'maya-ds4') continue
     const repo = model.definition.model_name
     try {
       const metadata = await getMetadata(repo)

@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import { prepareAtomicEngine } from './prepare-atomic-engine.mjs'
+import { catalogQuants, prepareAtomicEngine } from './prepare-atomic-engine.mjs'
 
 const json = (path) => JSON.parse(readFileSync(new URL('../../' + path, import.meta.url), 'utf8'))
 const repo = 'AtomicChat/Qwen4-35B-A3B-GGUF'
@@ -11,7 +11,10 @@ const deepseek = [
   'AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF',
 ]
 const catalog = json('models/catalog.json')
-const { releases } = json('backends/atomic-engine-manifest.json')
+// The author replaced shards 4–7 in place. Replay immutable r7 against its original card.
+const r7Catalog = structuredClone(catalog)
+r7Catalog.models['chat:' + deepseek[1]] = json('.github/fixtures/atomic-engine-r7-uncensored.json')
+const { releases, extra_quants = [] } = json('backends/atomic-engine-manifest.json')
 const allowed = new Map(
   catalog.collections['atomic-engine-models'].entries.map(({ model, variant }) => [
     model,
@@ -37,6 +40,7 @@ test('Atomic Engine references the existing Qwen4 chat card and every released q
   }
   assert.equal(new Set(releases.map((r) => r.tag)).size, releases.length)
   for (const release of releases) {
+    const source = release.tag === 'atomic-v0.1.66-r7' ? r7Catalog : catalog
     assert.equal(new Set(release.variants.map((v) => v.target)).size, release.variants.length)
     for (const variant of release.variants) {
       if (!/\.(zip|tar\.gz)$/.test(variant.engine.name)) assert.equal(variant.engine.name, variant.executable)
@@ -46,12 +50,12 @@ test('Atomic Engine references the existing Qwen4 chat card and every released q
       for (const quant of variant.quants) {
         const id = 'chat:' + quant.model_repo
         assert.ok(allowed.has(id), id)
-        const weights = catalog.models[id].files
+        const weights = source.models[id].files
           .filter((f) => f.model_id === quant.model_id)
           .sort((a, b) => a.path.localeCompare(b.path))
         assert.ok(weights.length, quant.model_id)
         assert.ok(
-          weights.every((f) => allowed.get(id).includes(f.path)),
+          weights.every((f) => source.models[id].variants['atomic-engine'].files.includes(f.path)),
           quant.model_id
         )
         assert.deepEqual(quant.weights, weights.map(pin), quant.model_id)
@@ -210,10 +214,9 @@ test('r7 retains the Qwen4 matrix and selects both DeepSeek cards only on CUDA 1
     assert.equal(maya_executable, v.target.startsWith('windows-') ? 'maya-ds4.exe' : 'maya-ds4')
     assert.equal(maya.length, 4)
     for (const model of deepseek) {
-      const card = catalog.models['chat:' + model]
+      const card = r7Catalog.models['chat:' + model]
       assert.match(card.definition.revision, /^[a-f0-9]{40}$/)
       const selection = card.variants['atomic-engine']
-      assert.equal(selection.files.length, 14)
       for (const quant of ['IQ2_XS', 'Q2_K-Fast']) {
         const id = model.slice(0, -'-GGUF'.length) + '-' + quant
         const q = maya.find((item) => item.model_id === id)
@@ -225,6 +228,7 @@ test('r7 retains the Qwen4 matrix and selects both DeepSeek cards only on CUDA 1
           prefix + 'DeepSeek-V4.1-Flash-1214-GSQ-RCO-' + quant + '-0000' + (i + 1) + '-of-00007.gguf'
         )
         assert.deepEqual(card.files.filter((f) => f.model_id === id).map((f) => f.path), names)
+        assert.ok(names.every((path) => selection.files.includes(path)))
         for (const [field, path] of [['dspark', selection.dspark], ['projectors', selection.projector]]) {
           const file = card.files.find((f) => f.path === path)
           assert.ok(!file.model_id && !selection.files.includes(path))
@@ -233,6 +237,52 @@ test('r7 retains the Qwen4 matrix and selects both DeepSeek cards only on CUDA 1
       }
     }
     for (const i of [0, 1]) assert.notDeepEqual(maya[i].weights, maya[i + 2].weights)
+  }
+})
+
+test('extra quants match the catalog and extend existing targets without overriding model IDs', () => {
+  const pins = catalogQuants(catalog)
+  const ids = new Map()
+  for (const { tag, targets, quants } of extra_quants) {
+    const release = releases.find((r) => r.tag === tag)
+    assert.ok(release, tag)
+    for (const target of targets) {
+      const variant = release.variants.find((v) => v.target === target)
+      assert.ok(variant, target)
+      const key = tag + '/' + target
+      const used = ids.get(key) ?? new Set(variant.quants.map((q) => q.model_id))
+      for (const q of quants) {
+        assert.ok(!used.has(q.model_id), key + ' ' + q.model_id)
+        used.add(q.model_id)
+        if (q.runtime === 'maya-ds4')
+          assert.ok(release.adapter_version === 3 && target.endsWith('-cuda13') && variant.maya_executable)
+        assert.deepEqual(q, pins.find((p) => p.model_id === q.model_id), q.model_id)
+      }
+      ids.set(key, used)
+    }
+  }
+  for (const os of ['windows', 'linux']) {
+    const used = ids.get('atomic-v0.1.66-r7/' + os + '-x86_64-cuda13')
+    for (const model of deepseek) {
+      const card = catalog.models['chat:' + model]
+      for (const quant of ['IQ1_M', 'IQ2_XXS', 'IQ2_XS', 'Q2_K-Fast']) {
+        const updated = model === deepseek[1] && ['IQ2_XS', 'Q2_K-Fast'].includes(quant)
+        const id = model.slice(0, -5) + (updated ? '-v2-' : '-') + quant
+        assert.ok(used?.has(id), id)
+        const files = card.files.filter((f) => f.model_id === id)
+        const prefix = model === deepseek[0] ? quant + '/' : ''
+        assert.deepEqual(files.map((f) => f.path), Array.from({ length: 7 }, (_, i) =>
+          prefix + 'DeepSeek-V4.1-Flash-1214-GSQ-RCO-' + quant + '-0000' + (i + 1) + '-of-00007.gguf'
+        ))
+        if (updated) {
+          const previousId = model.slice(0, -5) + '-' + quant
+          assert.ok(used.has(previousId))
+          const original = r7Catalog.models['chat:' + model].files.filter((f) => f.model_id === previousId)
+          assert.deepEqual(files.slice(0, 3).map(pin), original.slice(0, 3).map(pin))
+          for (let i = 3; i < 7; i++) assert.notEqual(files[i].sha256, original[i].sha256)
+        }
+      }
+    }
   }
 })
 
@@ -252,7 +302,13 @@ test('prepares adapter 3 from r5 and refuses missing CUDA workers or companion p
       ...pin(v.engine),
     })),
   }
-  assert.deepEqual(prepareAtomicEngine(index, revision, catalog, previous), r7)
+  // The generator includes later Hub additions. Replay only the original r7 selection.
+  const replay = prepareAtomicEngine(index, revision, r7Catalog, previous)
+  for (const variant of replay.variants) {
+    const original = r7.variants.find((v) => v.target === variant.target)
+    variant.quants = variant.quants.filter((q) => original.quants.some((pin) => pin.model_id === q.model_id))
+  }
+  assert.deepEqual(replay, r7)
   const broken = structuredClone(catalog)
   broken.models['chat:' + deepseek[0]].variants['atomic-engine'].projector = 'missing.gguf'
   assert.throws(() => prepareAtomicEngine(index, revision, broken, previous), /Invalid Maya companion/)

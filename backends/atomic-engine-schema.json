@@ -19,6 +19,34 @@
       "items": {
         "$ref": "#/definitions/release"
       }
+    },
+    "extra_quants": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "tag",
+          "targets",
+          "quants"
+        ],
+        "properties": {
+          "tag": {
+            "$ref": "#/definitions/release/properties/tag"
+          },
+          "targets": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "$ref": "#/definitions/variant/properties/target"
+            }
+          },
+          "quants": {
+            "$ref": "#/definitions/variant/properties/quants"
+          }
+        }
+      }
     }
   },
   "definitions": {
