@@ -7,16 +7,44 @@ import { COLLECTION_FIELDS, projectCollection, validateCatalog } from './model-c
 const directoryFlag = process.argv.indexOf('--directory')
 const directory = directoryFlag < 0 ? new URL('../../models/', import.meta.url) : pathToFileURL(resolve(process.argv[directoryFlag + 1]) + '/')
 const catalog = validateCatalog(JSON.parse(readFileSync(new URL('catalog.json', directory), 'utf8')))
+// An older release may qualify different files. Carry only the audited mirror
+// metadata, preserving the release's original model and variant selection.
+const releaseFlag = process.argv.indexOf('--mirror-baseline-from')
+let baseline = catalog
+if (releaseFlag >= 0) {
+  baseline = validateCatalog(JSON.parse(readFileSync(resolve(process.argv[releaseFlag + 1]), 'utf8')))
+  for (const [id, model] of Object.entries(baseline.models)) {
+    const current = catalog.models[id]
+    if (!current?.files || model.definition.gated || model.definition.private ||
+        (current.definition.model_name ?? current.definition.repo) !== (model.definition.model_name ?? model.definition.repo))
+      continue
+    if (!model.files && model.kind === 'auxiliary' && model.definition.revision === current.definition.revision &&
+        current.files.every(f => f.modelscope_revision) &&
+        isDeepStrictEqual(model.definition.required, current.definition.required) &&
+        isDeepStrictEqual(model.definition.optional, current.definition.optional))
+      model.files = structuredClone(current.files)
+    for (const file of model.files ?? []) {
+      const match = current.files.find(candidate => candidate.path === file.path && candidate.size === file.size)
+      if (!match?.sha256 || !match.modelscope_revision) continue
+      if (!file.sha256 && current.definition.revision === model.definition.revision) file.sha256 = match.sha256
+      if (file.sha256 === match.sha256) file.modelscope_revision = match.modelscope_revision
+    }
+  }
+  validateCatalog(baseline)
+}
 let failed = false
 for (let i = 0; i < process.argv.length; i++) if (process.argv[i] === '--baseline') {
   const target = resolve(process.argv[++i])
   if (process.argv.includes('--check')) {
-    if (!isDeepStrictEqual(JSON.parse(readFileSync(target, 'utf8')), catalog)) {
+    if (!isDeepStrictEqual(JSON.parse(readFileSync(target, 'utf8')), baseline)) {
       console.error(`${target} differs from the canonical model catalog`)
       failed = true
     }
-  } else writeFileSync(target, JSON.stringify(catalog, null, 2) + '\n')
+  } else writeFileSync(target, JSON.stringify(baseline, null, 2) + '\n')
 }
+
+// A release-only refresh never rewrites historical exports.
+if (releaseFlag >= 0) process.exit(failed ? 1 : 0)
 
 // New collections have no released legacy URL. Never create a second FLM catalog.
 const exports = ['recommended', ...Object.keys(COLLECTION_FIELDS)]
