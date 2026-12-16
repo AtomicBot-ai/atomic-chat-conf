@@ -65,6 +65,36 @@
           "variants"
         ]
       }
+    },
+    "extensions": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/properties/models/propertyNames"
+      },
+      "additionalProperties": {
+        "allOf": [
+          {
+            "$ref": "#/properties/models/additionalProperties"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "positions": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "ios": {
+                    "$ref": "#/definitions/positions"
+                  },
+                  "android": {
+                    "$ref": "#/definitions/positions"
+                  }
+                }
+              }
+            }
+          }
+        ]
+      }
     }
   },
   "required": [
@@ -355,6 +385,24 @@
     "sha256": {
       "type": "string",
       "pattern": "^[a-f0-9]{64}$"
+    },
+    "positions": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "popular": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "uncensored": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "onboarding": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
     }
   }
 }
