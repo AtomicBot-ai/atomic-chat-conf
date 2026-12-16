@@ -1,7 +1,7 @@
 {
   "$schema": "./schema.catalog.json",
   "schema_version": 1,
-  "updated_at": "2026-12-15T13:45:06.258Z",
+  "updated_at": "2026-12-16T10:01:30.800Z",
   "models": {
     "strata-qwen4-35b-a3b-ud-q4-k-xl": {
       "kind": "strata-qwen4-v2",
@@ -123,7 +123,7 @@
           "vision"
         ],
         "order": -21,
-        "revision": "8f85a88842a4298437b869364cece85eb4fd71cf"
+        "revision": "5f12303f04a298564d8dedf7c5061d608f7fe924"
       },
       "omit_revisions": [
         "revision"
@@ -472,6 +472,46 @@
           "path": "Qwen4-35B-A3B-AD-IQ3-Quality-00002-of-00002.gguf",
           "size": 11520258240,
           "sha256": "87f93c3fa7af32de696c7d4442e76a193217ffc8ea75f7839930dc4180dc4a13"
+        },
+        {
+          "path": "Qwen4-35B-A3B-AD-25.49GB-NoMTP.gguf",
+          "size": 25493345600,
+          "sha256": "dfede0beeddc541fb589d7d87ca0763508f37e3d16de4a330c0cb3236697ceb5"
+        },
+        {
+          "path": "Qwen4-35B-A3B-AD-27.64GB-NoMTP.gguf",
+          "size": 27638732096,
+          "sha256": "d72bc377c0b453382af4c4a81a684492a5cd36d53ebbc0f3363cf4d903abbad6"
+        },
+        {
+          "path": "Qwen4-35B-A3B-AD-IQ1-NoMTP.gguf",
+          "size": 20354870592,
+          "sha256": "02a33baec8337c56a5fc98c167471a98d80fab08dbcde9a01e27045029294d8e"
+        },
+        {
+          "path": "Qwen4-35B-A3B-AD-IQ2-NoMTP.gguf",
+          "size": 23306966336,
+          "sha256": "5b9db4bd7900677a0e62bf96cb5a9f7960dd90c89cb62becf4231a3e9b481ab5"
+        },
+        {
+          "path": "Qwen4-35B-A3B-AD-IQ3-NoMTP.gguf",
+          "size": 30831725888,
+          "sha256": "db26bf7bcb0a7ef81706cbcba0ac3a9f7ff37824e43f2a849d8db68feae7a097"
+        },
+        {
+          "path": "Qwen4-35B-A3B-AD-Q4-NoMTP.gguf",
+          "size": 35147885888,
+          "sha256": "70b6f3d6819121147019ac9888ee390cc22464700cf4f1f5bbe159f7fffa8bc9"
+        },
+        {
+          "path": "Qwen4-35B-A3B-AD-Q5-NoMTP.gguf",
+          "size": 42364910912,
+          "sha256": "a89bd9b7f10519fd938874bee88c0a25dfbf8fe300dec6d1732849fcfe61303e"
+        },
+        {
+          "path": "Qwen4-35B-A3B-AD-Q6-NoMTP.gguf",
+          "size": 48948591936,
+          "sha256": "760d1e953f887c3d7afc150fd99f9bd818190f92aff87c2b5cbec52ab126d02e"
         }
       ],
       "metadata": {

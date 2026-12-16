@@ -6,7 +6,7 @@
     "path": ".github/fixtures/fastflowlm/legacy-model-catalog.ts",
     "sha256": "f8e2df32d4d36db6d33181b8f8b433a465b5ef026156a4becdd92b9242bd73bb"
   },
-  "catalog_without_strata_sha256": "ba2b8e77064595120ac9342241246aa93a4a343391e44785c72d5b1ce0b5a5b0",
+  "catalog_without_strata_sha256": "ab35b831e36fdc176ea781bf5863947e7e882f9b6211475f31a9ca27fc11916a",
   "legacy_files": {
     "models/recommended.json": "c548a1f6afae62037232d01f66e14fac2a12db597fd9967329c2b9d5eeec5b5b",
     "models/audio.json": "c848d21045caa4d520f6ae4a6a5abeea703b8dcc2403790fa818a50ae89ada00",
