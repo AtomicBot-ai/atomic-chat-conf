@@ -47,6 +47,33 @@
           }
         }
       }
+    },
+    "extra_weight_layouts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "tag",
+          "targets",
+          "model_id",
+          "weights"
+        ],
+        "properties": {
+          "tag": {
+            "$ref": "#/definitions/release/properties/tag"
+          },
+          "targets": {
+            "$ref": "#/properties/extra_quants/items/properties/targets"
+          },
+          "model_id": {
+            "$ref": "#/definitions/quant/properties/model_id"
+          },
+          "weights": {
+            "$ref": "#/definitions/quant/properties/weights"
+          }
+        }
+      }
     }
   },
   "definitions": {

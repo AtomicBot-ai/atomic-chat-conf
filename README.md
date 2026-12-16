@@ -3513,6 +3513,21 @@ After a catalog refresh, Core uses the cached additions for matching installs.
 Core 0.26.0 and earlier ignore this field. Remove an addition to withdraw it on
 the next refresh. New engine revisions still require their own qualification.
 
+#### Additional GGUF layouts for an installed Qwen4 quant
+
+Use `extra_weight_layouts` for another complete set of files under an existing
+release model ID. Each entry names the exact tag, targets and model ID and lists
+every shard in filename order with its size and SHA-256. Keep the release and
+its original file pins unchanged. The alternatives inherit the original worker
+options, capabilities and resident memory estimate. Qualify each complete set
+on each listed target before publication.
+
+The r7 Metal entries for Qwen4 Uncensored AD-IQ2_XS use the split files from
+catalog commits `c9e9ff3` and `18e5117`. Their first shards have identical sizes
+and different hashes. The fixture records both source revisions so a later
+catalog update cannot change the pins silently. Core through 0.26.2 ignores
+this field. A supporting core picks up additions and withdrawals on refresh.
+
 #### Releasing an Atomic Engine revision
 
 1. **Allocate a fresh tag.** Use the next unused `atomic-vMAJOR.MINOR.PATCH-rN`

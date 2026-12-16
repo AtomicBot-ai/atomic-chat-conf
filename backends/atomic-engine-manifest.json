@@ -2199,5 +2199,41 @@
         }
       ]
     }
+  ],
+  "extra_weight_layouts": [
+    {
+      "tag": "atomic-v0.1.66-r7",
+      "targets": [
+        "macos-arm64-metal"
+      ],
+      "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-AD-IQ2_XS",
+      "weights": [
+        {
+          "size": 12709689632,
+          "sha256": "c64444d6549f81d9674738cbde2f65433dc4fa8e84e9c8f7f8ac1e0a5698eee8"
+        },
+        {
+          "size": 11520258240,
+          "sha256": "49b857ad091ade192fedea77effbb613853803ec78cfef2a021d0502106ad089"
+        }
+      ]
+    },
+    {
+      "tag": "atomic-v0.1.66-r7",
+      "targets": [
+        "macos-arm64-metal"
+      ],
+      "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-AD-IQ2_XS",
+      "weights": [
+        {
+          "size": 12709689632,
+          "sha256": "ea8aebb0039f5473b6c36191a45b71465df6c14935201aea24a77a38cac508ba"
+        },
+        {
+          "size": 11520258240,
+          "sha256": "49b857ad091ade192fedea77effbb613853803ec78cfef2a021d0502106ad089"
+        }
+      ]
+    }
   ]
 }

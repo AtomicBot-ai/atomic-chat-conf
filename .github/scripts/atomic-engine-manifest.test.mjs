@@ -14,7 +14,7 @@ const catalog = json('models/catalog.json')
 // The author replaced shards 4–7 in place. Replay immutable r7 against its original card.
 const r7Catalog = structuredClone(catalog)
 r7Catalog.models['chat:' + deepseek[1]] = json('.github/fixtures/atomic-engine-r7-uncensored.json')
-const { releases, extra_quants = [] } = json('backends/atomic-engine-manifest.json')
+const { releases, extra_quants = [], extra_weight_layouts = [] } = json('backends/atomic-engine-manifest.json')
 const allowed = new Map(
   catalog.collections['atomic-engine-models'].entries.map(({ model, variant }) => [
     model,
@@ -22,6 +22,30 @@ const allowed = new Map(
   ])
 )
 const pin = ({ size, sha256 }) => ({ size, sha256 })
+
+test('r7 Metal accepts both complete Qwen4 Uncensored IQ2_XS splits alongside the original GGUF', () => {
+  const tag = 'atomic-v0.1.66-r7'
+  const model_id = 'AtomicChat/Qwen4-35B-A3B-Uncensored-AD-IQ2_XS'
+  const snapshots = json('.github/fixtures/atomic-engine-r7-qwen4-iq2-xs.json')
+  const layouts = extra_weight_layouts.filter((l) => l.tag === tag && l.model_id === model_id)
+  assert.deepEqual(layouts, snapshots.map(({ files }) => ({
+    tag, targets: ['macos-arm64-metal'], model_id, weights: files.map(pin),
+  })))
+  const seen = new Set()
+  for (const layout of extra_weight_layouts) {
+    const release = releases.find((r) => r.tag === layout.tag)
+    for (const target of layout.targets) {
+      const variant = release?.variants.find((v) => v.target === target)
+      const quant = variant?.quants.find((q) => q.model_id === layout.model_id)
+      assert.ok(quant && !quant.runtime, layout.model_id)
+      assert.notDeepEqual(layout.weights, quant.weights)
+      assert.ok(layout.weights.reduce((sum, p) => sum + p.size, 0) >= (quant.resident_weight_bytes ?? 0))
+      const key = [layout.tag, target, layout.model_id, ...layout.weights.map((p) => p.sha256)].join('/')
+      assert.ok(!seen.has(key), key)
+      seen.add(key)
+    }
+  }
+})
 
 test('Atomic Engine references the existing Qwen4 chat card and every released quant matches its files', () => {
   assert.ok(allowed.has('chat:' + repo))
