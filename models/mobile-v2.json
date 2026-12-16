@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-15T10:19:45Z",
+  "updated_at": "2026-12-16T19:12:00Z",
   "collections": {
     "popular": {
       "ios": [
@@ -50,7 +50,7 @@
   "models": {
     "qwen4-35b-a3b": {
       "name": "Qwen4 35B-A3B",
-      "description": "On-device text chat with Atomic Engine.",
+      "description": "Best for short conversations, explaining ideas and drafting text.",
       "iconUrl": "https://avatars.githubusercontent.com/u/141221163?s=256&v=4",
       "badges": [],
       "variants": [
@@ -2748,6 +2748,52 @@
                 "name": "mmproj-LFM3-Omni-2B-Q8_0.gguf",
                 "size": 506842528,
                 "sha256": "8a25f9d1931244429de404fccacfb7fb933970a36aa5688d2f5069f29c6b27b1"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "extensions": {
+    "qwen4-35b-a3b-uncensored": {
+      "positions": {
+        "ios": {
+          "uncensored": 3
+        }
+      },
+      "name": "Qwen4 35B-A3B Uncensored",
+      "description": "A Qwen4 variant tuned for fewer refusals in conversation and creative writing.",
+      "iconUrl": "https://avatars.githubusercontent.com/u/141221163?s=256&v=4",
+      "badges": [],
+      "variants": [
+        {
+          "id": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF/Qwen4-35B-A3B-Uncensored-AD-IQ2_XS.gguf",
+          "engine": "inkling",
+          "platforms": [
+            "ios"
+          ],
+          "categories": [
+            "general"
+          ],
+          "features": {
+            "vision": false,
+            "webSearch": true,
+            "thinking": true
+          },
+          "source": {
+            "repository": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+            "revision": "4facfd43a2c7e86ceca5197a7a20f86cee0939b5",
+            "files": [
+              {
+                "name": "Qwen4-35B-A3B-Uncensored-AD-IQ2_XS-00001-of-00002.gguf",
+                "size": 12709689632,
+                "sha256": "ea8aebb0039f5473b6c36191a45b71465df6c14935201aea24a77a38cac508ba"
+              },
+              {
+                "name": "Qwen4-35B-A3B-Uncensored-AD-IQ2_XS-00002-of-00002.gguf",
+                "size": 11520258240,
+                "sha256": "49b857ad091ade192fedea77effbb613853803ec78cfef2a021d0502106ad089"
               }
             ]
           }
