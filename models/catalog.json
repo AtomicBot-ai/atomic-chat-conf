@@ -1,7 +1,7 @@
 {
   "$schema": "./schema.catalog.json",
   "schema_version": 1,
-  "updated_at": "2026-12-16T12:27:19.687Z",
+  "updated_at": "2026-12-17T20:22:53.044Z",
   "models": {
     "strata-qwen4-35b-a3b-ud-q4-k-xl": {
       "kind": "strata-qwen4-v2",
@@ -480,42 +480,50 @@
         {
           "path": "Qwen4-35B-A3B-AD-25.49GB-NoMTP.gguf",
           "size": 25493345600,
-          "sha256": "dfede0beeddc541fb589d7d87ca0763508f37e3d16de4a330c0cb3236697ceb5"
+          "sha256": "dfede0beeddc541fb589d7d87ca0763508f37e3d16de4a330c0cb3236697ceb5",
+          "modelscope_revision": "b1b9885ae70f70bec663df0f20f0dc1e569f1aee"
         },
         {
           "path": "Qwen4-35B-A3B-AD-27.64GB-NoMTP.gguf",
           "size": 27638732096,
-          "sha256": "d72bc377c0b453382af4c4a81a684492a5cd36d53ebbc0f3363cf4d903abbad6"
+          "sha256": "d72bc377c0b453382af4c4a81a684492a5cd36d53ebbc0f3363cf4d903abbad6",
+          "modelscope_revision": "62f66ae4bb3208b610a681295bfa351bae10b096"
         },
         {
           "path": "Qwen4-35B-A3B-AD-IQ1-NoMTP.gguf",
           "size": 20354870592,
-          "sha256": "02a33baec8337c56a5fc98c167471a98d80fab08dbcde9a01e27045029294d8e"
+          "sha256": "02a33baec8337c56a5fc98c167471a98d80fab08dbcde9a01e27045029294d8e",
+          "modelscope_revision": "f2e0d55fbb49cbf3e62a200937aeafe4f8dbe821"
         },
         {
           "path": "Qwen4-35B-A3B-AD-IQ2-NoMTP.gguf",
           "size": 23306966336,
-          "sha256": "5b9db4bd7900677a0e62bf96cb5a9f7960dd90c89cb62becf4231a3e9b481ab5"
+          "sha256": "5b9db4bd7900677a0e62bf96cb5a9f7960dd90c89cb62becf4231a3e9b481ab5",
+          "modelscope_revision": "54af9a42082208b5eb6f0372c61580124d214af9"
         },
         {
           "path": "Qwen4-35B-A3B-AD-IQ3-NoMTP.gguf",
           "size": 30831725888,
-          "sha256": "db26bf7bcb0a7ef81706cbcba0ac3a9f7ff37824e43f2a849d8db68feae7a097"
+          "sha256": "db26bf7bcb0a7ef81706cbcba0ac3a9f7ff37824e43f2a849d8db68feae7a097",
+          "modelscope_revision": "d828b98937671308b3ef714c0daff4e71f90eedf"
         },
         {
           "path": "Qwen4-35B-A3B-AD-Q4-NoMTP.gguf",
           "size": 35147885888,
-          "sha256": "70b6f3d6819121147019ac9888ee390cc22464700cf4f1f5bbe159f7fffa8bc9"
+          "sha256": "70b6f3d6819121147019ac9888ee390cc22464700cf4f1f5bbe159f7fffa8bc9",
+          "modelscope_revision": "c40a8260f72a4c97eb61dec8e0474e205d06847a"
         },
         {
           "path": "Qwen4-35B-A3B-AD-Q5-NoMTP.gguf",
           "size": 42364910912,
-          "sha256": "a89bd9b7f10519fd938874bee88c0a25dfbf8fe300dec6d1732849fcfe61303e"
+          "sha256": "a89bd9b7f10519fd938874bee88c0a25dfbf8fe300dec6d1732849fcfe61303e",
+          "modelscope_revision": "88da0a02188a6bc1b131ef8f189b039e6044ffed"
         },
         {
           "path": "Qwen4-35B-A3B-AD-Q6-NoMTP.gguf",
           "size": 48948591936,
-          "sha256": "760d1e953f887c3d7afc150fd99f9bd818190f92aff87c2b5cbec52ab126d02e"
+          "sha256": "760d1e953f887c3d7afc150fd99f9bd818190f92aff87c2b5cbec52ab126d02e",
+          "modelscope_revision": "d618ac15d9c72aa292db62180e05a42f8a267b68"
         }
       ],
       "metadata": {
