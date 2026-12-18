@@ -14,6 +14,26 @@ function companion(card, path) {
   return [{ name: path, size: file.size, sha256: file.sha256 }]
 }
 
+function qwenDraft(catalog) {
+  const repo = 'AtomicChat/Qwen4-35B-A3B-Uncensored-GSQ-RCO-GGUF'
+  const card = catalog.models['chat:' + repo]
+  const revision = card?.definition.revision
+  const files = card?.variants['atomic-engine']?.dflash2
+  const pin = (name) => {
+    const file = files?.[name]
+    if (!/^[a-f0-9]{40}$/.test(revision) || !file ||
+        !Number.isSafeInteger(file.size) || file.size <= 0 || !/^[a-f0-9]{64}$/.test(file.sha256))
+      throw new Error('Missing Qwen4 DFlash2 pin for ' + name)
+    return { size: file.size, sha256: file.sha256 }
+  }
+  return {
+    repo, revision,
+    'config.json': pin('config.json'),
+    'model.safetensors': pin('model.safetensors'),
+    LICENSE: pin('LICENSE'),
+  }
+}
+
 export function catalogQuants(catalog) {
   const quants = []
   for (const { model, variant } of catalog.collections['atomic-engine-models'].entries) {
@@ -116,6 +136,7 @@ export function prepareAtomicEngine(index, revision, catalog, previous) {
     )
       throw new Error('Incomplete or mismatched release asset for ' + base.target)
     const metal = base.target === 'macos-arm64-metal'
+    const auto3 = index.tag === 'atomic-v0.1.66-r8' || base.mtp_args.includes('--spec-auto')
     // Keep each qualified Qwen context limit, including the smaller MTP-v2 windows.
     const qwen = base.quants.filter((q) => !q.runtime)
     const qwenPins = pins.filter((pin) => !pin.runtime)
@@ -128,13 +149,24 @@ export function prepareAtomicEngine(index, revision, catalog, previous) {
       const prior = qwen.find((q) => q.model_id === pin.model_id)
       return { ...(prior ?? qwen[0]), ...pin, context_length: maya && prior ? prior.context_length : 131072 }
     })
-    if (worker) quants.push(...pins.filter((pin) => pin.runtime === 'maya-ds4'))
+    if (worker) {
+      quants.push(...pins.filter((pin) => pin.runtime === 'maya-ds4'))
+      // Keep r7 installations of the two superseded DeepSeek Uncensored downloads usable.
+      for (const q of base.quants) {
+        if (q.runtime === 'maya-ds4' && !quants.some((pin) => pin.model_id === q.model_id) &&
+            quants.some((pin) => pin.model_repo === q.model_repo &&
+              pin.model_id === q.model_id.replace('-GSQ-RCO-', '-GSQ-RCO-v2-')))
+          quants.push(q)
+      }
+    }
     return {
       ...base,
       ...(worker ? { maya_executable: worker } : {}),
+      ...(auto3 && base.target.endsWith('-cuda13') ? { dflash2: qwenDraft(catalog) } : {}),
       engine: { name: filename, size: asset.size, sha256: asset.sha256 },
       args: ['--model', '{weights}', '--max-context', '{context}', ...(metal ? ['--qwen4-metal-fast'] : [])],
-      mtp_args: metal ? ['--qwen4-mtp', '--window', '2', '--lookup', '0'] : [],
+      // Core uses a separate command for Maya and substitutes --no-draft when MTP is off.
+      mtp_args: metal ? ['--qwen4-mtp', '--window', '2', '--lookup', '0'] : auto3 ? ['--spec-auto'] : [],
       mtp_off_args: ['--no-draft'],
       quants,
     }

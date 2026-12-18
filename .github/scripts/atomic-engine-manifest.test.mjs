@@ -6,6 +6,7 @@ import { catalogQuants, prepareAtomicEngine } from './prepare-atomic-engine.mjs'
 const json = (path) => JSON.parse(readFileSync(new URL('../../' + path, import.meta.url), 'utf8'))
 const repo = 'AtomicChat/Qwen4-35B-A3B-GGUF'
 const uncensored = 'AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF'
+const rco = 'AtomicChat/Qwen4-35B-A3B-Uncensored-GSQ-RCO-GGUF'
 const deepseek = [
   'AtomicChat/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF',
   'AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF',
@@ -64,7 +65,6 @@ test('Atomic Engine references the existing Qwen4 chat card and every released q
   }
   assert.equal(new Set(releases.map((r) => r.tag)).size, releases.length)
   for (const release of releases) {
-    const source = release.tag === 'atomic-v0.1.66-r7' ? r7Catalog : catalog
     assert.equal(new Set(release.variants.map((v) => v.target)).size, release.variants.length)
     for (const variant of release.variants) {
       if (!/\.(zip|tar\.gz)$/.test(variant.engine.name)) assert.equal(variant.engine.name, variant.executable)
@@ -74,6 +74,10 @@ test('Atomic Engine references the existing Qwen4 chat card and every released q
       for (const quant of variant.quants) {
         const id = 'chat:' + quant.model_repo
         assert.ok(allowed.has(id), id)
+        // The two pre-v2 Uncensored downloads remain valid for existing installations.
+        const historical = quant.model_repo === deepseek[1] &&
+          r7Catalog.models[id].files.some((f) => f.model_id === quant.model_id)
+        const source = historical ? r7Catalog : catalog
         const weights = source.models[id].files
           .filter((f) => f.model_id === quant.model_id)
           .sort((a, b) => a.path.localeCompare(b.path))
@@ -109,7 +113,10 @@ test('prepares r2-compatible launch options and complete quant pins from matchin
       sha256: 'b'.repeat(64),
     })),
   }
-  const prepare = (index) => prepareAtomicEngine(index, revision, catalog, { releases: [r1] })
+  const beforeRco = structuredClone(catalog)
+  const collection = beforeRco.collections['atomic-engine-models']
+  collection.entries = collection.entries.filter((ref) => ref.model !== 'chat:' + rco)
+  const prepare = (index) => prepareAtomicEngine(index, revision, beforeRco, { releases: [r1] })
   const candidate = prepare(index)
   const common = ['--model', '{weights}', '--max-context', '{context}']
   for (const v of candidate.variants) {
@@ -176,7 +183,7 @@ test('prepares r2-compatible launch options and complete quant pins from matchin
 })
 
 test('discovery weights have immutable downloads and grant no release eligibility', () => {
-  assert.deepEqual([...allowed.keys()], [repo, uncensored, ...deepseek].map((id) => 'chat:' + id))
+  assert.deepEqual([...allowed.keys()], [rco, repo, uncensored, ...deepseek].map((id) => 'chat:' + id))
   const entries = catalog.collections['atomic-engine-discovery'].entries
   for (const { model, variant } of entries) {
     const card = catalog.models[model]
@@ -338,4 +345,59 @@ test('prepares adapter 3 from r5 and refuses missing CUDA workers or companion p
   assert.throws(() => prepareAtomicEngine(index, revision, broken, previous), /Invalid Maya companion/)
   index.artifacts.find((a) => a.target.startsWith('windows-')).executable_paths.pop()
   assert.throws(() => prepareAtomicEngine(index, revision, catalog, previous), /mismatched release asset/)
+})
+
+test('r8 selects Auto 3 only for CUDA drafting and adds the twelve standalone RCO weights', () => {
+  const tag = 'atomic-v0.1.66-r8'
+  const r7 = releases.find((r) => r.tag === 'atomic-v0.1.66-r7')
+  const revision = 'a'.repeat(40)
+  const candidate = prepareAtomicEngine({
+    schema_version: 1, tag,
+    artifacts: r7.variants.map((v) => ({
+      target: v.target, engine_version: '0.1.66', source_revision: revision,
+      filename: v.engine.name, executable_paths: [v.executable, v.maya_executable].filter(Boolean),
+      size: 12, sha256: 'b'.repeat(64),
+    })),
+  }, revision, catalog, { releases: [r7] })
+  const card = catalog.models['chat:' + rco]
+  const names = ['IQ1_S', 'IQ2_XXS', 'IQ2_S', 'Q2_K_XL', 'IQ2_XS', 'IQ3_XXS',
+    'IQ3_S', 'IQ4_XS', 'Q4_K_M', 'Q5_K_M', 'Q6_K', 'Q8_0']
+  const files = names.map((q) => 'Qwen4-35B-A3B-Uncensored-v6-' + q + '-RCO.gguf')
+  assert.equal(card.definition.revision, '9c018838153a5b5ab77fc301b913c11acef6533e')
+  const selection = card.variants['atomic-engine'].files
+  assert.equal(selection[0], 'Qwen4-35B-A3B-Uncensored-v6-IQ2_XS-RCO.gguf')
+  assert.deepEqual([...selection].sort(), [...files].sort())
+  assert.deepEqual(card.files.map((f) => f.path), files)
+  const draft = card.variants['atomic-engine'].dflash2
+  assert.equal(draft.LICENSE.sha256, '233865af62bb52d7674c43c1478f1744c9022aee9561085296fdfbc7d1b384ea')
+  assert.equal(draft['model.safetensors'].sha256, '50dd263ecee4e8e8ec26c1a7c3d3b9630450305483c35cad2f4b60cb7ad3dc9d')
+  assert.equal(draft['config.json'].sha256, '62812584d0cb5a1824a8141d7996cd546a97df952fe785a8e6e0c07e96a0801f')
+  for (const release of [candidate, ...releases.filter((r) => r.tag === tag)]) {
+    assert.equal(release.adapter_version, 3)
+    assert.equal(release.variants.length, 3)
+    for (const v of release.variants) {
+      const previous = r7.variants.find((p) => p.target === v.target)
+      const cuda = v.target.endsWith('-cuda13')
+      assert.deepEqual(v.args, previous.args)
+      assert.deepEqual(v.mtp_args, cuda ? ['--spec-auto'] : previous.mtp_args)
+      assert.deepEqual(v.mtp_off_args, ['--no-draft'])
+      const weights = v.quants.filter((q) => q.model_repo === rco)
+      assert.equal(weights.length, files.length)
+      assert.deepEqual(v.dflash2, cuda
+        ? { repo: rco, revision: card.definition.revision, ...draft }
+        : undefined)
+      for (const [i, f] of card.files.entries()) {
+        const id = 'AtomicChat/Qwen4-35B-A3B-Uncensored-v6-RCO-' + names[i]
+        assert.equal(f.model_id, id)
+        const q = weights.find((item) => item.model_id === id)
+        assert.deepEqual(q.weights, [pin(f)])
+        assert.equal(q.resident_weight_bytes, f.size - 11520258048)
+        assert.equal(q.mtp, true)
+      }
+      const extras = extra_quants.filter((g) => g.tag === r7.tag && g.targets.includes(v.target))
+      for (const old of [...previous.quants, ...extras.flatMap((g) => g.quants)])
+        assert.deepEqual(v.quants.find((q) => q.model_id === old.model_id), old)
+      assert.equal(v.quants.some((q) => q.runtime === 'maya-ds4'), cuda)
+    }
+  }
 })
