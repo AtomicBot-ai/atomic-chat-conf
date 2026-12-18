@@ -72,8 +72,13 @@ function discoverFiles(model, upstream) {
     if (file.model_id) ids.set(key, file.model_id)
   }
   const publishedGroups = new Set(groups.keys())
+  // b13171 cannot load the Glimmer 1.5 projector (llama.cpp #35153).
+  // Resume projector discovery once a compatible build ships and vision is listed.
+  const textOnlyGlimmer = model.definition.model_name === 'AtomicChat/Muse-Glimmer-1.5-30B-GGUF'
+    && !model.definition.categories?.includes('vision')
   for (const path of [...upstream.keys()].sort()) {
     if (!isWeightOrProjector(path)) continue
+    if (textOnlyGlimmer && /mmproj/i.test(path)) continue
     const key = groupKey(path)
     if (!groups.has(key)) groups.set(key, [])
     groups.get(key).push(path)

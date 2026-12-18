@@ -204,12 +204,14 @@ test('all legacy payload bytes match the pre-FLM git baseline', () => {
       assert.ok(Date.parse(current.updated_at) > Date.parse(baseline.updated_at))
       if (name === 'recommended') assert.deepEqual(Object.keys(current.tiers), Object.keys(baseline.tiers))
       else {
-        const [uncensored, qwen, deepseek, edited, inkling] = current.picks
+        const [uncensored, qwen, glimmer, deepseek, edited, inkling] = current.picks
         assert.equal(uncensored.model_name, 'AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF')
         assert.equal(qwen.model_name, 'AtomicChat/Qwen4-35B-A3B-GGUF')
+        assert.equal(glimmer.model_name, 'AtomicChat/Muse-Glimmer-1.5-30B-GGUF')
         assert.equal(inkling.model_name, 'AtomicChat/Inkling-2-Mini-Uncensored-GGUF')
         assert.equal(uncensored.platforms, undefined)
         assert.equal(qwen.platforms, undefined)
+        assert.equal(glimmer.platforms, undefined)
         assert.equal(inkling.platforms, undefined)
         assert.equal(deepseek.model_name, 'AtomicChat/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF')
         assert.equal(edited.model_name, 'AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF')
@@ -218,7 +220,7 @@ test('all legacy payload bytes match the pre-FLM git baseline', () => {
           const picks = current.picks
             .filter(p => p.format === 'gguf' && p.active !== false && (!p.platforms || p.platforms.includes(os)))
             .sort((a, b) => a.order - b.order)
-          const expected = os === 'macos' ? [uncensored, qwen, inkling] : [uncensored, qwen, deepseek, edited, inkling]
+          const expected = os === 'macos' ? [uncensored, qwen, glimmer, inkling] : [uncensored, qwen, glimmer, deepseek, edited, inkling]
           assert.deepEqual(picks.slice(0, expected.length), expected)
         }
         const retained = baseline.picks.filter((p) => p.model_name !== 'AtomicChat/Laguna-S-2.1-MLX-4bit')

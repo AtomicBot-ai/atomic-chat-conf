@@ -6,12 +6,12 @@
     "path": ".github/fixtures/fastflowlm/legacy-model-catalog.ts",
     "sha256": "f8e2df32d4d36db6d33181b8f8b433a465b5ef026156a4becdd92b9242bd73bb"
   },
-  "catalog_without_strata_sha256": "a3cfad8241f26a5554639ba3abb0ae9c7c9dd68474a5ae8c7d0349ff4241e00f",
+  "catalog_without_strata_sha256": "b1375bd5069f3c0f82bb4633643a70417cbb8e4c3b0cd526b76654470e8d6ea3",
   "legacy_files": {
     "models/recommended.json": "c548a1f6afae62037232d01f66e14fac2a12db597fd9967329c2b9d5eeec5b5b",
     "models/audio.json": "c848d21045caa4d520f6ae4a6a5abeea703b8dcc2403790fa818a50ae89ada00",
     "models/atomic-prism-models.json": "6fac16e2446450228e121d4382830d8989b959147dc5c718e805c9c19b17c034",
-    "models/staff-picks.json": "7b40780781decf807084da2b9d36c3d7e723ecb9febbce3ba92914325a4da6b0",
+    "models/staff-picks.json": "b25ce300417f5643936c16b7ea78eeab7554ab2f443e7c6fe4e06296dc0897fc",
     "models/diffusion.json": "483572f6f9cc0cb36f92d3be8bc7a15142098bc361df8436363a2ceaaeef62db",
     "models/embedding.json": "f2850a39fc203380ab83edc0a5bb3b0e9129cabd03ca3429c41da162d657098c",
     "models/decision.json": "b4ee0d93db9da9174b1b0bb5ef6df8741437a3d1aae786262a98050ea98ee4b1",

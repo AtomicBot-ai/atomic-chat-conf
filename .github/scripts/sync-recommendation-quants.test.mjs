@@ -58,6 +58,18 @@ test('syncs only selected GGUF models once, preserving choices and pinned file e
   assert.deepEqual(again.catalog, result.catalog)
 })
 
+test('Glimmer 1.5 sync adds weights but waits for vision support before adding projectors', async () => {
+  const input = structuredClone(catalog)
+  input.models.R.definition.model_name = 'AtomicChat/Muse-Glimmer-1.5-30B-GGUF'
+  input.models.R.definition.categories = ['general', 'reasoning']
+  const get = async () => ({ sha: head, siblings: [file('q4.gguf'), file('q8.gguf'), file('mmproj-BF16.gguf')] })
+  const text = await syncQuants(input, get, assert.fail)
+  assert.deepEqual(text.catalog.models.R.files.map(f => f.path), ['q4.gguf', 'q8.gguf'])
+  text.catalog.models.R.definition.categories.push('vision')
+  const vision = await syncQuants(text.catalog, get, assert.fail)
+  assert.deepEqual(vision.catalog.models.R.files.map(f => f.path), ['q4.gguf', 'q8.gguf', 'mmproj-BF16.gguf'])
+})
+
 test('ignores unrelated commits and partial new uploads, rejects unsafe metadata', async () => {
   const pinned = file('q4.gguf')
   for (const [siblings, expectedWarnings] of [

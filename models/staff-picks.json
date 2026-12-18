@@ -1,7 +1,7 @@
 {
   "$schema": "./schema.staff-picks.json",
   "schema_version": 1,
-  "updated_at": "2026-12-15T09:27:33Z",
+  "updated_at": "2026-12-18T23:22:26.500Z",
   "picks": [
     {
       "model_name": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
@@ -13,7 +13,7 @@
         "general",
         "vision"
       ],
-      "order": -22
+      "order": -23
     },
     {
       "model_name": "AtomicChat/Qwen4-35B-A3B-GGUF",
@@ -25,6 +25,20 @@
       "categories": [
         "general",
         "vision"
+      ],
+      "order": -22
+    },
+    {
+      "model_name": "AtomicChat/Muse-Glimmer-1.5-30B-GGUF",
+      "title": "Muse Glimmer 1.5 30B",
+      "summary": "Meta’s 30B model for text chat, coding and tool use with adjustable reasoning depth.",
+      "icon": "meta",
+      "format": "gguf",
+      "categories": [
+        "general",
+        "reasoning",
+        "coding",
+        "tools"
       ],
       "order": -21
     },

@@ -1,7 +1,7 @@
 {
   "$schema": "./schema.catalog.json",
   "schema_version": 1,
-  "updated_at": "2026-12-18T11:43:19.216Z",
+  "updated_at": "2026-12-18T23:22:26.500Z",
   "models": {
     "strata-qwen4-35b-a3b-ud-q4-k-xl": {
       "kind": "strata-qwen4-v2",
@@ -122,7 +122,7 @@
           "general",
           "vision"
         ],
-        "order": -21,
+        "order": -22,
         "revision": "5f12303f04a298564d8dedf7c5061d608f7fe924"
       },
       "omit_revisions": [
@@ -693,7 +693,7 @@
           "general",
           "vision"
         ],
-        "order": -22,
+        "order": -23,
         "revision": "f1b1e0298dcd581a42a7c82878a447ac0750cea4"
       },
       "omit_revisions": [
@@ -1420,6 +1420,89 @@
         "lastModified": "2026-10-28T08:51:50.000Z",
         "library_name": "gguf"
       }
+    },
+    "chat:AtomicChat/Muse-Glimmer-1.5-30B-GGUF": {
+      "kind": "chat",
+      "definition": {
+        "model_name": "AtomicChat/Muse-Glimmer-1.5-30B-GGUF",
+        "title": "Muse Glimmer 1.5 30B",
+        "summary": "Meta’s 30B model for text chat, coding and tool use with adjustable reasoning depth.",
+        "icon": "meta",
+        "format": "gguf",
+        "categories": [
+          "general",
+          "reasoning",
+          "coding",
+          "tools"
+        ],
+        "order": -21,
+        "revision": "ee8899711223fbf7ae121b13e70c5d10d8554a5f"
+      },
+      "omit_revisions": [
+        "revision"
+      ],
+      "format": "gguf",
+      "variants": {
+        "default": {
+          "selection": "all-required-files"
+        }
+      },
+      "metadata": {
+        "author": "AtomicChat",
+        "downloads": 0,
+        "likes": 2,
+        "tags": [
+          "gguf",
+          "llama.cpp",
+          "muse",
+          "muse-glimmer",
+          "meta-models",
+          "quantized",
+          "conversational",
+          "atomic-chat",
+          "image-text-to-text",
+          "base_model:meta-models/Muse-Glimmer-1.5-30B",
+          "base_model:quantized:meta-models/Muse-Glimmer-1.5-30B",
+          "license:apache-2.0",
+          "endpoints_compatible",
+          "region:us"
+        ],
+        "pipeline_tag": "image-text-to-text",
+        "createdAt": "2026-12-18T22:33:28.000Z",
+        "lastModified": "2026-12-18T22:58:04.000Z"
+      },
+      "files": [
+        {
+          "path": "Muse-Glimmer-1.5-30B-Q3_K_M.gguf",
+          "size": 13680541760,
+          "sha256": "6c9fca0e7d1432c14a726cc0752ec0e15681d2397f6a993717c8f55ac8c9a6cf",
+          "model_id": "AtomicChat/Muse-Glimmer-1.5-30B-Q3_K_M"
+        },
+        {
+          "path": "Muse-Glimmer-1.5-30B-Q4_K_M.gguf",
+          "size": 16935315776,
+          "sha256": "0e9c64737b4d660a0e7399714792e7a2f55d75fef205e7354e6deec5136feb5e",
+          "model_id": "AtomicChat/Muse-Glimmer-1.5-30B-Q4_K_M"
+        },
+        {
+          "path": "Muse-Glimmer-1.5-30B-Q5_K_M.gguf",
+          "size": 19811400000,
+          "sha256": "b54f5871df1e2894250e2576a8f308789cec289d474d639b058d5cc7b2b29f2b",
+          "model_id": "AtomicChat/Muse-Glimmer-1.5-30B-Q5_K_M"
+        },
+        {
+          "path": "Muse-Glimmer-1.5-30B-Q6_K.gguf",
+          "size": 22867239488,
+          "sha256": "2bf45953aa3956a3e25569f299122a70c3c17818f5352797f474caebc6b3df67",
+          "model_id": "AtomicChat/Muse-Glimmer-1.5-30B-Q6_K"
+        },
+        {
+          "path": "Muse-Glimmer-1.5-30B-Q8_0.gguf",
+          "size": 29612982336,
+          "sha256": "96a42f913739867535d7d8ee2037ac74f7d2d8d858f08da9afb511af79459af5",
+          "model_id": "AtomicChat/Muse-Glimmer-1.5-30B-Q8_0"
+        }
+      ]
     },
     "chat:AtomicChat/Muse-Glimmer-30B-GGUF": {
       "kind": "chat",
@@ -49126,7 +49209,7 @@
       "header": {
         "$schema": "./schema.staff-picks.json",
         "schema_version": 1,
-        "updated_at": "2026-12-15T09:27:33Z"
+        "updated_at": "2026-12-18T23:22:26.500Z"
       },
       "entries": [
         {
@@ -49135,6 +49218,10 @@
         },
         {
           "model": "chat:AtomicChat/Qwen4-35B-A3B-GGUF:llamacpp",
+          "variant": "default"
+        },
+        {
+          "model": "chat:AtomicChat/Muse-Glimmer-1.5-30B-GGUF",
           "variant": "default"
         },
         {
