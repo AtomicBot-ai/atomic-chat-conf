@@ -3584,8 +3584,15 @@ Keep the Uncensored `AD-Q4_K_M` file from the Atomic Engine Hub card in each
 successor's quant list. Verify its weight pins and native load on the target
 during release qualification. Qualify Windows and Linux GPU lists independently.
 
-CUDA applies its native defaults, Metal uses
-its fast path and explicit MTP flags. Verify each target and quant before
+The r8 candidate requests Auto 3 with `--spec-auto` on CUDA when MTP is enabled.
+Core passes `--no-draft` instead when MTP is off. Metal keeps its fast path and
+two-token MTP window. Maya has its own command. The Qwen4 Uncensored v6 card
+selects only the twelve RCO files with embedded MTP. Each file has an IQ4_NL
+PLE table of 11,520,258,048 bytes. The separate Repair LoRA is not applied.
+Put the quant last in each model ID so the Hub shows the precision. Keep the
+original filename ending in `-RCO.gguf` for downloads.
+
+Verify each target and quant before
 adding the candidate to the public manifest. For each tested Qwen4 quant, set
 its catalog repository in `model_repo` and copy the size and
 SHA-256 of every GGUF shard in filename order from the canonical card.
