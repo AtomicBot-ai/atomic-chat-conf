@@ -183,7 +183,7 @@ test('prepares r2-compatible launch options and complete quant pins from matchin
 })
 
 test('discovery weights have immutable downloads and grant no release eligibility', () => {
-  assert.deepEqual([...allowed.keys()], [repo, uncensored, rco, ...deepseek].map((id) => 'chat:' + id))
+  assert.deepEqual([...allowed.keys()], [rco, repo, uncensored, ...deepseek].map((id) => 'chat:' + id))
   const entries = catalog.collections['atomic-engine-discovery'].entries
   for (const { model, variant } of entries) {
     const card = catalog.models[model]
@@ -363,11 +363,15 @@ test('r8 selects Auto 3 only for CUDA drafting and adds the twelve standalone RC
   const names = ['IQ1_S', 'IQ2_XXS', 'IQ2_S', 'Q2_K_XL', 'IQ2_XS', 'IQ3_XXS',
     'IQ3_S', 'IQ4_XS', 'Q4_K_M', 'Q5_K_M', 'Q6_K', 'Q8_0']
   const files = names.map((q) => 'Qwen4-35B-A3B-Uncensored-v6-' + q + '-RCO.gguf')
-  assert.equal(card.definition.revision, 'ad33e3264f3a3bd70a8ad5243eca9d1011b83aa9')
+  assert.equal(card.definition.revision, '9c018838153a5b5ab77fc301b913c11acef6533e')
   const selection = card.variants['atomic-engine'].files
   assert.equal(selection[0], 'Qwen4-35B-A3B-Uncensored-v6-IQ2_XS-RCO.gguf')
   assert.deepEqual([...selection].sort(), [...files].sort())
   assert.deepEqual(card.files.map((f) => f.path), files)
+  const draft = card.variants['atomic-engine'].dflash2
+  assert.equal(draft.LICENSE.sha256, '233865af62bb52d7674c43c1478f1744c9022aee9561085296fdfbc7d1b384ea')
+  assert.equal(draft['model.safetensors'].sha256, '50dd263ecee4e8e8ec26c1a7c3d3b9630450305483c35cad2f4b60cb7ad3dc9d')
+  assert.equal(draft['config.json'].sha256, '62812584d0cb5a1824a8141d7996cd546a97df952fe785a8e6e0c07e96a0801f')
   for (const release of [candidate, ...releases.filter((r) => r.tag === tag)]) {
     assert.equal(release.adapter_version, 3)
     assert.equal(release.variants.length, 3)
@@ -379,6 +383,9 @@ test('r8 selects Auto 3 only for CUDA drafting and adds the twelve standalone RC
       assert.deepEqual(v.mtp_off_args, ['--no-draft'])
       const weights = v.quants.filter((q) => q.model_repo === rco)
       assert.equal(weights.length, files.length)
+      assert.deepEqual(v.dflash2, cuda
+        ? { repo: rco, revision: card.definition.revision, ...draft }
+        : undefined)
       for (const [i, f] of card.files.entries()) {
         const id = 'AtomicChat/Qwen4-35B-A3B-Uncensored-v6-RCO-' + names[i]
         assert.equal(f.model_id, id)

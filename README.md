@@ -3585,8 +3585,13 @@ successor's quant list. Verify its weight pins and native load on the target
 during release qualification. Qualify Windows and Linux GPU lists independently.
 
 The r8 candidate requests Auto 3 with `--spec-auto` on CUDA when MTP is enabled.
-Core passes `--no-draft` instead when MTP is off. Metal keeps its fast path and
-two-token MTP window. Maya has its own command. The Qwen4 Uncensored v6 card
+Core builds with DFlash2 support install the pinned [RadixArk DFlash2](https://huggingface.co/RadixArk/Qwen4-35B-A3B-Dflash2/tree/162f0a55c9d0649a91eaf7d4514df15f6c5c95c8)
+`config.json`, `model.safetensors` and Apache 2.0 `LICENSE` from the Uncensored
+RCO repository once per CUDA build (790,339,963 bytes). Pass the `dflash2` directory to `--qwen4-dflash2`.
+The r8 loader treats a GGUF draft as an MTP block. With the directory
+available, Auto 3 can choose DFlash2, MTP or native decoding. Older
+Core builds use the latter two. Core passes `--no-draft` when MTP is off.
+Metal keeps its fast path and two-token MTP window. Maya has its own command. The Qwen4 Uncensored v6 card
 selects only the twelve RCO files with embedded MTP. Each file has an IQ4_NL
 PLE table of 11,520,258,048 bytes. The separate Repair LoRA is not applied.
 Put the quant last in each model ID so the Hub shows the precision. Keep the

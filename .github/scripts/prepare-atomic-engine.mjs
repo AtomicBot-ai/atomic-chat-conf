@@ -14,6 +14,26 @@ function companion(card, path) {
   return [{ name: path, size: file.size, sha256: file.sha256 }]
 }
 
+function qwenDraft(catalog) {
+  const repo = 'AtomicChat/Qwen4-35B-A3B-Uncensored-GSQ-RCO-GGUF'
+  const card = catalog.models['chat:' + repo]
+  const revision = card?.definition.revision
+  const files = card?.variants['atomic-engine']?.dflash2
+  const pin = (name) => {
+    const file = files?.[name]
+    if (!/^[a-f0-9]{40}$/.test(revision) || !file ||
+        !Number.isSafeInteger(file.size) || file.size <= 0 || !/^[a-f0-9]{64}$/.test(file.sha256))
+      throw new Error('Missing Qwen4 DFlash2 pin for ' + name)
+    return { size: file.size, sha256: file.sha256 }
+  }
+  return {
+    repo, revision,
+    'config.json': pin('config.json'),
+    'model.safetensors': pin('model.safetensors'),
+    LICENSE: pin('LICENSE'),
+  }
+}
+
 export function catalogQuants(catalog) {
   const quants = []
   for (const { model, variant } of catalog.collections['atomic-engine-models'].entries) {
@@ -142,6 +162,7 @@ export function prepareAtomicEngine(index, revision, catalog, previous) {
     return {
       ...base,
       ...(worker ? { maya_executable: worker } : {}),
+      ...(auto3 && base.target.endsWith('-cuda13') ? { dflash2: qwenDraft(catalog) } : {}),
       engine: { name: filename, size: asset.size, sha256: asset.sha256 },
       args: ['--model', '{weights}', '--max-context', '{context}', ...(metal ? ['--qwen4-metal-fast'] : [])],
       // Core uses a separate command for Maya and substitutes --no-draft when MTP is off.

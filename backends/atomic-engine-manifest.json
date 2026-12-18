@@ -3,6 +3,2175 @@
   "schema_version": 1,
   "releases": [
     {
+      "tag": "atomic-v0.1.66-r8",
+      "minimum_core_version": "0.26.0",
+      "adapter_version": 3,
+      "variants": [
+        {
+          "target": "macos-arm64-metal",
+          "engine": {
+            "name": "atomic-engine-0.1.66-macos-arm64-metal.tar.gz",
+            "size": 3862870,
+            "sha256": "f8e0cfc8c7b593ab6292fdac22badeb82084486b5de9a7380415b74d9cea1d04"
+          },
+          "executable": "strata-poly",
+          "gpu_architectures": [
+            "apple-gpu"
+          ],
+          "quants": [
+            {
+              "model_repo": "AtomicChat/Qwen4-35B-A3B-GGUF",
+              "model_id": "AtomicChat/Qwen4-35B-A3B-AD-IQ2_XS",
+              "weights": [
+                {
+                  "size": 24229947680,
+                  "sha256": "25aeccd8ed49780348d9f926efc6c87090d09f29e73f61d256cbf6a2be580f52"
+                }
+              ],
+              "context_length": 131072,
+              "tools": true,
+              "reasoning": true,
+              "mtp": true,
+              "resident_weight_bytes": 12709689632
+            },
+            {
+              "model_repo": "AtomicChat/Qwen4-35B-A3B-GGUF",
+              "model_id": "AtomicChat/Qwen4-35B-A3B-AD-IQ3_S",
+              "weights": [
+                {
+                  "size": 31088349472,
+                  "sha256": "662ef4b8404f8c6246d0bc491f6810bfdc85e517ffa1f7da06a454a3cbed93fc"
+                }
+              ],
+              "context_length": 131072,
+              "tools": true,
+              "reasoning": true,
+              "mtp": true,
+              "resident_weight_bytes": 19568091424
+            },
+            {
+              "model_repo": "AtomicChat/Qwen4-35B-A3B-GGUF",
+              "model_id": "AtomicChat/Qwen4-35B-A3B-AD-Q4_K_M-Compact",
+              "weights": [
+                {
+                  "size": 36016656672,
+                  "sha256": "26caec88e4c5435f0ba5c9faac93670b16fd5e7428f4372f8c597a1f4551a2e1"
+                }
+              ],
+              "context_length": 131072,
+              "tools": true,
+              "reasoning": true,
+              "mtp": true,
+              "resident_weight_bytes": 24496398624
+            },
+            {
+              "model_repo": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+              "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-AD-IQ2_XS",
+              "weights": [
+                {
+                  "size": 24229947680,
+                  "sha256": "ba60e8649bc513ef28d8da0b2bd9ed647cfc1dc841cf50ccd442f483f8ea6e54"
+                }
+              ],
+              "context_length": 131072,
+              "tools": true,
+              "reasoning": true,
+              "mtp": true,
+              "resident_weight_bytes": 12709689632
+            },
+            {
+              "model_repo": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+              "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-AD-IQ3_S",
+              "weights": [
+                {
+                  "size": 31088349472,
+                  "sha256": "1c18a64d3ed618692cd98a254294b570e67575808a6ccba82ec774bde3cb96b5"
+                }
+              ],
+              "context_length": 131072,
+              "tools": true,
+              "reasoning": true,
+              "mtp": true,
+              "resident_weight_bytes": 19568091424
+            },
+            {
+              "model_repo": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+              "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-AD-Q4_K_M",
+              "weights": [
+                {
+                  "size": 38576714016,
+                  "sha256": "3081f7e216cc65e1d07073a7df90917a175cc1d36a00b6f2aac5676d2d3ec683"
+                }
+              ],
+              "context_length": 131072,
+              "tools": true,
+              "reasoning": true,
+              "mtp": true,
+              "resident_weight_bytes": 24496398624
+            },
+            {
+              "model_repo": "AtomicChat/Qwen4-35B-A3B-GGUF",
+              "model_id": "AtomicChat/Qwen4-35B-A3B-AD-IQ2_XS-MTP-v2",
+              "weights": [
+                {
+                  "size": 12578576672,
+                  "sha256": "0067808d48a47a8db6550121f6ea49660fdcbb9fdae0a856ea177a2e713eb64d"
+                },
+                {
+                  "size": 11520258240,
+                  "sha256": "864fccf96080ea16aad8d15b85bab4fdae8a193b28ff44f6907bf6b3f1f1fae2"
+                }
+              ],
+              "context_length": 32768,
+              "tools": true,
+              "reasoning": true,
+              "mtp": true,
+              "resident_weight_bytes": 12578576864
+            },
+            {
+              "model_repo": "AtomicChat/Qwen4-35B-A3B-GGUF",
+              "model_id": "AtomicChat/Qwen4-35B-A3B-AD-IQ3_S-MTP-v2",
+              "weights": [
+                {
+                  "size": 18885435680,
+                  "sha256": "0e6769215df5d7eef2e769553dc6c1157c1187fda8a51c30a92976082d8fefbf"
+                },
+                {
+                  "size": 11520258240,
+                  "sha256": "49b857ad091ade192fedea77effbb613853803ec78cfef2a021d0502106ad089"
+                }
+              ],
+              "context_length": 32768,
+              "tools": true,
+              "reasoning": true,
+              "mtp": true,
+              "resident_weight_bytes": 18885435872
+            },
+            {
+              "model_repo": "AtomicChat/Qwen4-35B-A3B-GGUF",
+              "model_id": "AtomicChat/Qwen4-35B-A3B-AD-Q4_K_M-Compact-MTP-v2",
+              "weights": [
+                {
+                  "size": 23812432160,
+                  "sha256": "acaa978492630c959ce19bfea8c786347045570edbd2144498eb18895efb904c"
+                },
+                {
+                  "size": 11520258240,
+                  "sha256": "441b0f16f28a12350a7038d08d7b6466cd805edddbab8fbbcf12d6e65671ca7a"
+                }
+              ],
+              "context_length": 32768,
+              "tools": true,
+              "reasoning": true,
+              "mtp": true,
+              "resident_weight_bytes": 23812432352
+            },
+            {
+              "model_repo": "AtomicChat/Qwen4-35B-A3B-Uncensored-GSQ-RCO-GGUF",
+              "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-v6-RCO-IQ2_XS",
+              "weights": [
+                {
+                  "size": 26091582016,
+                  "sha256": "3c3144558b47606d722264152375886a17b6d4e534a05a1de4418b3e4a13600c"
+                }
+              ],
+              "context_length": 131072,
+              "tools": true,
+              "reasoning": true,
+              "mtp": true,
+              "resident_weight_bytes": 14571323968
+            },
+            {
+              "model_repo": "AtomicChat/Qwen4-35B-A3B-Uncensored-GSQ-RCO-GGUF",
+              "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-v6-RCO-IQ1_S",
+              "weights": [
+                {
+                  "size": 21482041888,
+                  "sha256": "9e2966ed458bb04d1a50ca10f4a6f8ad47dbba9bc8b0fcef5ad81e9cc3f15a39"
+                }
+              ],
+              "context_length": 131072,
+              "tools": true,
+              "reasoning": true,
+              "mtp": true,
+              "resident_weight_bytes": 9961783840
+            },
+            {
+              "model_repo": "AtomicChat/Qwen4-35B-A3B-Uncensored-GSQ-RCO-GGUF",
+              "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-v6-RCO-IQ2_XXS",
+              "weights": [
+                {
+                  "size": 24124453440,
+                  "sha256": "25de4106d7fb0fbaf5b7a3adf0614c3a09e1330b8f90435f8641bc6467451a2d"
+                }
+              ],
+              "context_length": 131072,
+              "tools": true,
+              "reasoning": true,
+              "mtp": true,
+              "resident_weight_bytes": 12604195392
+            },
+            {
+              "model_repo": "AtomicChat/Qwen4-35B-A3B-Uncensored-GSQ-RCO-GGUF",
+              "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-v6-RCO-IQ2_S",
+              "weights": [
+                {
+                  "size": 24906650144,
+                  "sha256": "a439cfddee777d9cb9011fba92e56ac99401883299e55a97a41c057e1b8b7922"
+                }
+              ],
+              "context_length": 131072,
+              "tools": true,
+              "reasoning": true,
+              "mtp": true,
+              "resident_weight_bytes": 13386392096
+            },
+            {
+              "model_repo": "AtomicChat/Qwen4-35B-A3B-Uncensored-GSQ-RCO-GGUF",
+              "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-v6-RCO-Q2_K_XL",
+              "weights": [
+                {
+                  "size": 25983185440,
+                  "sha256": "a0cd92e311e402a0d256a33fd355a1e09365d178213de6486df482555399c4e2"
+                }
+              ],
+              "context_length": 131072,
+              "tools": true,
+              "reasoning": true,
+              "mtp": true,
+              "resident_weight_bytes": 14462927392
+            },
+            {
+              "model_repo": "AtomicChat/Qwen4-35B-A3B-Uncensored-GSQ-RCO-GGUF",
+              "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-v6-RCO-IQ3_XXS",
+              "weights": [
+                {
+                  "size": 27058172448,
+                  "sha256": "6cd6d37f3e4f1dcf3bf8b34165de78cef8124ebdc3e7dcdf0294a93345e52b78"
+                }
+              ],
+              "context_length": 131072,
+              "tools": true,
+              "reasoning": true,
+              "mtp": true,
+              "resident_weight_bytes": 15537914400
+            },
+            {
+              "model_repo": "AtomicChat/Qwen4-35B-A3B-Uncensored-GSQ-RCO-GGUF",
+              "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-v6-RCO-IQ3_S",
+              "weights": [
+                {
+                  "size": 28134208064,
+                  "sha256": "938e3a113e448cd29cf42c8843108d86b47e3e10ba9c6efcecf268b101ffd89a"
+                }
+              ],
+              "context_length": 131072,
+              "tools": true,
+              "reasoning": true,
+              "mtp": true,
+              "resident_weight_bytes": 16613950016
+            },
+            {
+              "model_repo": "AtomicChat/Qwen4-35B-A3B-Uncensored-GSQ-RCO-GGUF",
+              "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-v6-RCO-IQ4_XS",
+              "weights": [
+                {
+                  "size": 34006233664,
+                  "sha256": "bb3c5d73dbf80e75cc670716207b539f1489824424d473b9fbf14f3e755d5e55"
+                }
+              ],
+              "context_length": 131072,
+              "tools": true,
+              "reasoning": true,
+              "mtp": true,
+              "resident_weight_bytes": 22485975616
+            },
+            {
+              "model_repo": "AtomicChat/Qwen4-35B-A3B-Uncensored-GSQ-RCO-GGUF",
+              "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-v6-RCO-Q4_K_M",
+              "weights": [
+                {
+                  "size": 36241797696,
+                  "sha256": "e2c8816475446062462e96c98b98a73d9017f7eb60ec838089340ef58f43016e"
+                }
+              ],
+              "context_length": 131072,
+              "tools": true,
+              "reasoning": true,
+              "mtp": true,
+              "resident_weight_bytes": 24721539648
+            },
+            {
+              "model_repo": "AtomicChat/Qwen4-35B-A3B-Uncensored-GSQ-RCO-GGUF",
+              "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-v6-RCO-Q5_K_M",
+              "weights": [
+                {
+                  "size": 40083780160,
+                  "sha256": "5663413bb4f20b8f9962732432cbc05ec2ceea77da150ab5edc328684fded3fb"
+                }
+              ],
+              "context_length": 131072,
+              "tools": true,
+              "reasoning": true,
+              "mtp": true,
+              "resident_weight_bytes": 28563522112
+            },
+            {
+              "model_repo": "AtomicChat/Qwen4-35B-A3B-Uncensored-GSQ-RCO-GGUF",
+              "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-v6-RCO-Q6_K",
+              "weights": [
+                {
+                  "size": 44559102528,
+                  "sha256": "cb63c9e2c1521d823680bb96049a2187c8d784b945e47603ea59b77e6cd51661"
+                }
+              ],
+              "context_length": 131072,
+              "tools": true,
+              "reasoning": true,
+              "mtp": true,
+              "resident_weight_bytes": 33038844480
+            },
+            {
+              "model_repo": "AtomicChat/Qwen4-35B-A3B-Uncensored-GSQ-RCO-GGUF",
+              "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-v6-RCO-Q8_0",
+              "weights": [
+                {
+                  "size": 49239945792,
+                  "sha256": "d3d59a35630737d000b6a11fb5434b04698f3e1867998a9ac82df7104f9d61e5"
+                }
+              ],
+              "context_length": 131072,
+              "tools": true,
+              "reasoning": true,
+              "mtp": true,
+              "resident_weight_bytes": 37719687744
+            }
+          ],
+          "args": [
+            "--model",
+            "{weights}",
+            "--max-context",
+            "{context}",
+            "--qwen4-metal-fast"
+          ],
+          "mtp_args": [
+            "--qwen4-mtp",
+            "--window",
+            "2",
+            "--lookup",
+            "0"
+          ],
+          "mtp_off_args": [
+            "--no-draft"
+          ]
+        },
+        {
+          "target": "windows-x86_64-cuda13",
+          "engine": {
+            "name": "atomic-engine-0.1.66-windows-x86_64-cuda13.zip",
+            "size": 647998059,
+            "sha256": "17d33e9bcfd6b1abc0deefd6bb34d1225f616c3c68131c58dad5097a86374f8b"
+          },
+          "executable": "strata-poly.exe",
+          "gpu_architectures": [
+            "sm_86",
+            "sm_89",
+            "sm_120"
+          ],
+          "quants": [
+            {
+              "model_repo": "AtomicChat/Qwen4-35B-A3B-GGUF",
+              "model_id": "AtomicChat/Qwen4-35B-A3B-AD-IQ2_XS",
+              "weights": [
+                {
+                  "size": 24229947680,
+                  "sha256": "25aeccd8ed49780348d9f926efc6c87090d09f29e73f61d256cbf6a2be580f52"
+                }
+              ],
+              "context_length": 131072,
+              "tools": true,
+              "reasoning": true,
+              "mtp": true,
+              "resident_weight_bytes": 12709689632
+            },
+            {
+              "model_repo": "AtomicChat/Qwen4-35B-A3B-GGUF",
+              "model_id": "AtomicChat/Qwen4-35B-A3B-AD-IQ3_S",
+              "weights": [
+                {
+                  "size": 31088349472,
+                  "sha256": "662ef4b8404f8c6246d0bc491f6810bfdc85e517ffa1f7da06a454a3cbed93fc"
+                }
+              ],
+              "context_length": 131072,
+              "tools": true,
+              "reasoning": true,
+              "mtp": true,
+              "resident_weight_bytes": 19568091424
+            },
+            {
+              "model_repo": "AtomicChat/Qwen4-35B-A3B-GGUF",
+              "model_id": "AtomicChat/Qwen4-35B-A3B-AD-Q4_K_M-Compact",
+              "weights": [
+                {
+                  "size": 36016656672,
+                  "sha256": "26caec88e4c5435f0ba5c9faac93670b16fd5e7428f4372f8c597a1f4551a2e1"
+                }
+              ],
+              "context_length": 131072,
+              "tools": true,
+              "reasoning": true,
+              "mtp": true,
+              "resident_weight_bytes": 24496398624
+            },
+            {
+              "model_repo": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+              "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-AD-IQ2_XS",
+              "weights": [
+                {
+                  "size": 24229947680,
+                  "sha256": "ba60e8649bc513ef28d8da0b2bd9ed647cfc1dc841cf50ccd442f483f8ea6e54"
+                }
+              ],
+              "context_length": 131072,
+              "tools": true,
+              "reasoning": true,
+              "mtp": true,
+              "resident_weight_bytes": 12709689632
+            },
+            {
+              "model_repo": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+              "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-AD-IQ3_S",
+              "weights": [
+                {
+                  "size": 31088349472,
+                  "sha256": "1c18a64d3ed618692cd98a254294b570e67575808a6ccba82ec774bde3cb96b5"
+                }
+              ],
+              "context_length": 131072,
+              "tools": true,
+              "reasoning": true,
+              "mtp": true,
+              "resident_weight_bytes": 19568091424
+            },
+            {
+              "model_repo": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+              "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-AD-Q4_K_M",
+              "weights": [
+                {
+                  "size": 38576714016,
+                  "sha256": "3081f7e216cc65e1d07073a7df90917a175cc1d36a00b6f2aac5676d2d3ec683"
+                }
+              ],
+              "context_length": 131072,
+              "tools": true,
+              "reasoning": true,
+              "mtp": true,
+              "resident_weight_bytes": 24496398624
+            },
+            {
+              "model_repo": "AtomicChat/Qwen4-35B-A3B-GGUF",
+              "model_id": "AtomicChat/Qwen4-35B-A3B-AD-IQ2_XS-MTP-v2",
+              "weights": [
+                {
+                  "size": 12578576672,
+                  "sha256": "0067808d48a47a8db6550121f6ea49660fdcbb9fdae0a856ea177a2e713eb64d"
+                },
+                {
+                  "size": 11520258240,
+                  "sha256": "864fccf96080ea16aad8d15b85bab4fdae8a193b28ff44f6907bf6b3f1f1fae2"
+                }
+              ],
+              "context_length": 32768,
+              "tools": true,
+              "reasoning": true,
+              "mtp": true,
+              "resident_weight_bytes": 12578576864
+            },
+            {
+              "model_repo": "AtomicChat/Qwen4-35B-A3B-GGUF",
+              "model_id": "AtomicChat/Qwen4-35B-A3B-AD-IQ3_S-MTP-v2",
+              "weights": [
+                {
+                  "size": 18885435680,
+                  "sha256": "0e6769215df5d7eef2e769553dc6c1157c1187fda8a51c30a92976082d8fefbf"
+                },
+                {
+                  "size": 11520258240,
+                  "sha256": "49b857ad091ade192fedea77effbb613853803ec78cfef2a021d0502106ad089"
+                }
+              ],
+              "context_length": 32768,
+              "tools": true,
+              "reasoning": true,
+              "mtp": true,
+              "resident_weight_bytes": 18885435872
+            },
+            {
+              "model_repo": "AtomicChat/Qwen4-35B-A3B-GGUF",
+              "model_id": "AtomicChat/Qwen4-35B-A3B-AD-Q4_K_M-Compact-MTP-v2",
+              "weights": [
+                {
+                  "size": 23812432160,
+                  "sha256": "acaa978492630c959ce19bfea8c786347045570edbd2144498eb18895efb904c"
+                },
+                {
+                  "size": 11520258240,
+                  "sha256": "441b0f16f28a12350a7038d08d7b6466cd805edddbab8fbbcf12d6e65671ca7a"
+                }
+              ],
+              "context_length": 32768,
+              "tools": true,
+              "reasoning": true,
+              "mtp": true,
+              "resident_weight_bytes": 23812432352
+            },
+            {
+              "model_repo": "AtomicChat/Qwen4-35B-A3B-Uncensored-GSQ-RCO-GGUF",
+              "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-v6-RCO-IQ2_XS",
+              "weights": [
+                {
+                  "size": 26091582016,
+                  "sha256": "3c3144558b47606d722264152375886a17b6d4e534a05a1de4418b3e4a13600c"
+                }
+              ],
+              "context_length": 131072,
+              "tools": true,
+              "reasoning": true,
+              "mtp": true,
+              "resident_weight_bytes": 14571323968
+            },
+            {
+              "model_repo": "AtomicChat/Qwen4-35B-A3B-Uncensored-GSQ-RCO-GGUF",
+              "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-v6-RCO-IQ1_S",
+              "weights": [
+                {
+                  "size": 21482041888,
+                  "sha256": "9e2966ed458bb04d1a50ca10f4a6f8ad47dbba9bc8b0fcef5ad81e9cc3f15a39"
+                }
+              ],
+              "context_length": 131072,
+              "tools": true,
+              "reasoning": true,
+              "mtp": true,
+              "resident_weight_bytes": 9961783840
+            },
+            {
+              "model_repo": "AtomicChat/Qwen4-35B-A3B-Uncensored-GSQ-RCO-GGUF",
+              "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-v6-RCO-IQ2_XXS",
+              "weights": [
+                {
+                  "size": 24124453440,
+                  "sha256": "25de4106d7fb0fbaf5b7a3adf0614c3a09e1330b8f90435f8641bc6467451a2d"
+                }
+              ],
+              "context_length": 131072,
+              "tools": true,
+              "reasoning": true,
+              "mtp": true,
+              "resident_weight_bytes": 12604195392
+            },
+            {
+              "model_repo": "AtomicChat/Qwen4-35B-A3B-Uncensored-GSQ-RCO-GGUF",
+              "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-v6-RCO-IQ2_S",
+              "weights": [
+                {
+                  "size": 24906650144,
+                  "sha256": "a439cfddee777d9cb9011fba92e56ac99401883299e55a97a41c057e1b8b7922"
+                }
+              ],
+              "context_length": 131072,
+              "tools": true,
+              "reasoning": true,
+              "mtp": true,
+              "resident_weight_bytes": 13386392096
+            },
+            {
+              "model_repo": "AtomicChat/Qwen4-35B-A3B-Uncensored-GSQ-RCO-GGUF",
+              "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-v6-RCO-Q2_K_XL",
+              "weights": [
+                {
+                  "size": 25983185440,
+                  "sha256": "a0cd92e311e402a0d256a33fd355a1e09365d178213de6486df482555399c4e2"
+                }
+              ],
+              "context_length": 131072,
+              "tools": true,
+              "reasoning": true,
+              "mtp": true,
+              "resident_weight_bytes": 14462927392
+            },
+            {
+              "model_repo": "AtomicChat/Qwen4-35B-A3B-Uncensored-GSQ-RCO-GGUF",
+              "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-v6-RCO-IQ3_XXS",
+              "weights": [
+                {
+                  "size": 27058172448,
+                  "sha256": "6cd6d37f3e4f1dcf3bf8b34165de78cef8124ebdc3e7dcdf0294a93345e52b78"
+                }
+              ],
+              "context_length": 131072,
+              "tools": true,
+              "reasoning": true,
+              "mtp": true,
+              "resident_weight_bytes": 15537914400
+            },
+            {
+              "model_repo": "AtomicChat/Qwen4-35B-A3B-Uncensored-GSQ-RCO-GGUF",
+              "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-v6-RCO-IQ3_S",
+              "weights": [
+                {
+                  "size": 28134208064,
+                  "sha256": "938e3a113e448cd29cf42c8843108d86b47e3e10ba9c6efcecf268b101ffd89a"
+                }
+              ],
+              "context_length": 131072,
+              "tools": true,
+              "reasoning": true,
+              "mtp": true,
+              "resident_weight_bytes": 16613950016
+            },
+            {
+              "model_repo": "AtomicChat/Qwen4-35B-A3B-Uncensored-GSQ-RCO-GGUF",
+              "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-v6-RCO-IQ4_XS",
+              "weights": [
+                {
+                  "size": 34006233664,
+                  "sha256": "bb3c5d73dbf80e75cc670716207b539f1489824424d473b9fbf14f3e755d5e55"
+                }
+              ],
+              "context_length": 131072,
+              "tools": true,
+              "reasoning": true,
+              "mtp": true,
+              "resident_weight_bytes": 22485975616
+            },
+            {
+              "model_repo": "AtomicChat/Qwen4-35B-A3B-Uncensored-GSQ-RCO-GGUF",
+              "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-v6-RCO-Q4_K_M",
+              "weights": [
+                {
+                  "size": 36241797696,
+                  "sha256": "e2c8816475446062462e96c98b98a73d9017f7eb60ec838089340ef58f43016e"
+                }
+              ],
+              "context_length": 131072,
+              "tools": true,
+              "reasoning": true,
+              "mtp": true,
+              "resident_weight_bytes": 24721539648
+            },
+            {
+              "model_repo": "AtomicChat/Qwen4-35B-A3B-Uncensored-GSQ-RCO-GGUF",
+              "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-v6-RCO-Q5_K_M",
+              "weights": [
+                {
+                  "size": 40083780160,
+                  "sha256": "5663413bb4f20b8f9962732432cbc05ec2ceea77da150ab5edc328684fded3fb"
+                }
+              ],
+              "context_length": 131072,
+              "tools": true,
+              "reasoning": true,
+              "mtp": true,
+              "resident_weight_bytes": 28563522112
+            },
+            {
+              "model_repo": "AtomicChat/Qwen4-35B-A3B-Uncensored-GSQ-RCO-GGUF",
+              "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-v6-RCO-Q6_K",
+              "weights": [
+                {
+                  "size": 44559102528,
+                  "sha256": "cb63c9e2c1521d823680bb96049a2187c8d784b945e47603ea59b77e6cd51661"
+                }
+              ],
+              "context_length": 131072,
+              "tools": true,
+              "reasoning": true,
+              "mtp": true,
+              "resident_weight_bytes": 33038844480
+            },
+            {
+              "model_repo": "AtomicChat/Qwen4-35B-A3B-Uncensored-GSQ-RCO-GGUF",
+              "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-v6-RCO-Q8_0",
+              "weights": [
+                {
+                  "size": 49239945792,
+                  "sha256": "d3d59a35630737d000b6a11fb5434b04698f3e1867998a9ac82df7104f9d61e5"
+                }
+              ],
+              "context_length": 131072,
+              "tools": true,
+              "reasoning": true,
+              "mtp": true,
+              "resident_weight_bytes": 37719687744
+            },
+            {
+              "model_repo": "AtomicChat/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF",
+              "model_id": "AtomicChat/DeepSeek-V4.1-Flash-1214-GSQ-RCO-IQ2_XS",
+              "weights": [
+                {
+                  "size": 5779232,
+                  "sha256": "5ef51ba8a14107cb4d9f331f2cc2aa6135c35804747b59e8c71d39bf2e4182fa"
+                },
+                {
+                  "size": 455086304,
+                  "sha256": "88b0e2a33ccf45dc836aeeba101f00b66af255c675dcece7e72c59fad96d0c84"
+                },
+                {
+                  "size": 110595290592,
+                  "sha256": "b3540b5769fe93263ecaad4d231cfc66cc68bc777b9f333193ba228578530b93"
+                },
+                {
+                  "size": 48206071360,
+                  "sha256": "0748bdc91ad7b6f1682f310576c588240c64092481d30266bfb9477ae97bc336"
+                },
+                {
+                  "size": 48308041888,
+                  "sha256": "adf70c61c3e41cbb74faab159f796ba5b3d4d86adca45f4c75db8427cd59b7a4"
+                },
+                {
+                  "size": 47699866560,
+                  "sha256": "827e3f0aeb9d9bfeaad5920a711c233ca7e1cf5771900fc5bfd91b2df8277e9d"
+                },
+                {
+                  "size": 36896523616,
+                  "sha256": "2e6b88991ec7d2a73e2b91520ecf08cc64d1d62ed2b3d599b43a80c132bb5b7d"
+                }
+              ],
+              "runtime": "maya-ds4",
+              "context_length": 1048576,
+              "tools": true,
+              "reasoning": true,
+              "mtp": false,
+              "dspark": [
+                {
+                  "name": "DeepSeek-V4.1-Flash-1214-DSpark.gguf",
+                  "size": 8506279680,
+                  "sha256": "d469e2c3f121d89beeb6967e9c4e487372a7d96654bcb6c5c3e7304d2322cb6c"
+                }
+              ],
+              "projectors": [
+                {
+                  "name": "mmproj-DeepSeek-V4.1-Flash-1214-BF16.gguf",
+                  "size": 972208064,
+                  "sha256": "f64f55130b490ef480df81e86a6cfcdc03e644e0213168428633bc1cca7d1437"
+                }
+              ]
+            },
+            {
+              "model_repo": "AtomicChat/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF",
+              "model_id": "AtomicChat/DeepSeek-V4.1-Flash-1214-GSQ-RCO-Q2_K-Fast",
+              "weights": [
+                {
+                  "size": 5779232,
+                  "sha256": "ae90552d2c00f310c0488c5fb4dc6819c1773b27c51b0fe40c9bf9ccec58b41c"
+                },
+                {
+                  "size": 455086304,
+                  "sha256": "88b0e2a33ccf45dc836aeeba101f00b66af255c675dcece7e72c59fad96d0c84"
+                },
+                {
+                  "size": 110595290592,
+                  "sha256": "b3540b5769fe93263ecaad4d231cfc66cc68bc777b9f333193ba228578530b93"
+                },
+                {
+                  "size": 48968643904,
+                  "sha256": "6516c79565c8fe215890e872975281201458207124fb4ea69d700867d1e0ea53"
+                },
+                {
+                  "size": 48874817440,
+                  "sha256": "5221c75c3660224dc50ed5f585fba58c7407b885c9ab4faa050b14b0ddc1adb2"
+                },
+                {
+                  "size": 48209663168,
+                  "sha256": "6a6647d06d6c829b08c46d67513c93fa64372d4c729a2249dffd3508f19d990b"
+                },
+                {
+                  "size": 46594336416,
+                  "sha256": "d7cfdb1dafd22b659466d27a4d3b67873d76bab1590d5dbb13fda52a254df845"
+                }
+              ],
+              "runtime": "maya-ds4",
+              "context_length": 1048576,
+              "tools": true,
+              "reasoning": true,
+              "mtp": false,
+              "dspark": [
+                {
+                  "name": "DeepSeek-V4.1-Flash-1214-DSpark.gguf",
+                  "size": 8506279680,
+                  "sha256": "d469e2c3f121d89beeb6967e9c4e487372a7d96654bcb6c5c3e7304d2322cb6c"
+                }
+              ],
+              "projectors": [
+                {
+                  "name": "mmproj-DeepSeek-V4.1-Flash-1214-BF16.gguf",
+                  "size": 972208064,
+                  "sha256": "f64f55130b490ef480df81e86a6cfcdc03e644e0213168428633bc1cca7d1437"
+                }
+              ]
+            },
+            {
+              "model_repo": "AtomicChat/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF",
+              "model_id": "AtomicChat/DeepSeek-V4.1-Flash-1214-GSQ-RCO-IQ1_M",
+              "weights": [
+                {
+                  "size": 5779232,
+                  "sha256": "30c77997638e5dcff515f7653ea112e469901ee284594a60ca10a05bc6335e5c"
+                },
+                {
+                  "size": 455086304,
+                  "sha256": "88b0e2a33ccf45dc836aeeba101f00b66af255c675dcece7e72c59fad96d0c84"
+                },
+                {
+                  "size": 110595290592,
+                  "sha256": "b3540b5769fe93263ecaad4d231cfc66cc68bc777b9f333193ba228578530b93"
+                },
+                {
+                  "size": 32985007296,
+                  "sha256": "f1f75f1902bc38b4b529a8bf5aa201cbfeff0b65f863252fdc9a69de7b6a25d8"
+                },
+                {
+                  "size": 32221841856,
+                  "sha256": "c2c9d58b1f379e9d792c69a4e39e55b3c43341e6d6faf258f168e46f7a8a0cd8"
+                },
+                {
+                  "size": 32085238592,
+                  "sha256": "6a424176f0221f9249a250d351b3fe886e5429bbfddcd35da64b883959ea3085"
+                },
+                {
+                  "size": 23125526112,
+                  "sha256": "d2dd519f7adf69251ef02a8a5c789f2e71000a09fb4259940b6b075cb22a84d6"
+                }
+              ],
+              "runtime": "maya-ds4",
+              "context_length": 1048576,
+              "tools": true,
+              "reasoning": true,
+              "mtp": false,
+              "dspark": [
+                {
+                  "name": "DeepSeek-V4.1-Flash-1214-DSpark.gguf",
+                  "size": 8506279680,
+                  "sha256": "d469e2c3f121d89beeb6967e9c4e487372a7d96654bcb6c5c3e7304d2322cb6c"
+                }
+              ],
+              "projectors": [
+                {
+                  "name": "mmproj-DeepSeek-V4.1-Flash-1214-BF16.gguf",
+                  "size": 972208064,
+                  "sha256": "f64f55130b490ef480df81e86a6cfcdc03e644e0213168428633bc1cca7d1437"
+                }
+              ]
+            },
+            {
+              "model_repo": "AtomicChat/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF",
+              "model_id": "AtomicChat/DeepSeek-V4.1-Flash-1214-GSQ-RCO-IQ2_XXS",
+              "weights": [
+                {
+                  "size": 5779232,
+                  "sha256": "6dc8ea53ac8d2a3db43aee954b80b13f6e43c3cc2ed6f33d0bdf8fad1c7f8fff"
+                },
+                {
+                  "size": 455086304,
+                  "sha256": "88b0e2a33ccf45dc836aeeba101f00b66af255c675dcece7e72c59fad96d0c84"
+                },
+                {
+                  "size": 110595290592,
+                  "sha256": "b3540b5769fe93263ecaad4d231cfc66cc68bc777b9f333193ba228578530b93"
+                },
+                {
+                  "size": 37857465952,
+                  "sha256": "fe767d9528510fe33c1b41b0580cfbb66cfdbb8c1cae5c203542ca7bcc02fc09"
+                },
+                {
+                  "size": 37282531776,
+                  "sha256": "fedaafc99b59a9366ea97a25bc9bc00e5c8e117fa1f6ce939f4921e0781f9417"
+                },
+                {
+                  "size": 36755743168,
+                  "sha256": "94fe94bf30a2060355cec24645aa635e69752cea93a301b1b2160b635233a0e3"
+                },
+                {
+                  "size": 26039645760,
+                  "sha256": "5b00bbff550918c9e641b0260678b601293c1c344ab7e3bb3cc1fe261d45f50e"
+                }
+              ],
+              "runtime": "maya-ds4",
+              "context_length": 1048576,
+              "tools": true,
+              "reasoning": true,
+              "mtp": false,
+              "dspark": [
+                {
+                  "name": "DeepSeek-V4.1-Flash-1214-DSpark.gguf",
+                  "size": 8506279680,
+                  "sha256": "d469e2c3f121d89beeb6967e9c4e487372a7d96654bcb6c5c3e7304d2322cb6c"
+                }
+              ],
+              "projectors": [
+                {
+                  "name": "mmproj-DeepSeek-V4.1-Flash-1214-BF16.gguf",
+                  "size": 972208064,
+                  "sha256": "f64f55130b490ef480df81e86a6cfcdc03e644e0213168428633bc1cca7d1437"
+                }
+              ]
+            },
+            {
+              "model_repo": "AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF",
+              "model_id": "AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-v2-IQ2_XS",
+              "weights": [
+                {
+                  "size": 5779232,
+                  "sha256": "5ef51ba8a14107cb4d9f331f2cc2aa6135c35804747b59e8c71d39bf2e4182fa"
+                },
+                {
+                  "size": 455086304,
+                  "sha256": "88b0e2a33ccf45dc836aeeba101f00b66af255c675dcece7e72c59fad96d0c84"
+                },
+                {
+                  "size": 110595290592,
+                  "sha256": "b3540b5769fe93263ecaad4d231cfc66cc68bc777b9f333193ba228578530b93"
+                },
+                {
+                  "size": 48206071360,
+                  "sha256": "5ed8039e0d981727731e417130c085fda9417e2a9b532cf5196f514b101af30d"
+                },
+                {
+                  "size": 48308041888,
+                  "sha256": "9bad3325918997991598b67483e225a7f2d2fedf3dde526aaad1505c7372b805"
+                },
+                {
+                  "size": 47699866560,
+                  "sha256": "2f6c5fcc35608e2f1589746d87f60aa27820a12433beeb08e46ad3f70ea709cc"
+                },
+                {
+                  "size": 36896523616,
+                  "sha256": "0ed2ca84572b5dfa27ae46d089b3c70d6ec94ac556963da5f58fd04ccc3df8d8"
+                }
+              ],
+              "runtime": "maya-ds4",
+              "context_length": 1048576,
+              "tools": true,
+              "reasoning": true,
+              "mtp": false,
+              "dspark": [
+                {
+                  "name": "DeepSeek-V4.1-Flash-1214-DSpark.gguf",
+                  "size": 8506279680,
+                  "sha256": "d469e2c3f121d89beeb6967e9c4e487372a7d96654bcb6c5c3e7304d2322cb6c"
+                }
+              ],
+              "projectors": [
+                {
+                  "name": "mmproj-DeepSeek-V4.1-Flash-1214-BF16.gguf",
+                  "size": 972208064,
+                  "sha256": "f64f55130b490ef480df81e86a6cfcdc03e644e0213168428633bc1cca7d1437"
+                }
+              ]
+            },
+            {
+              "model_repo": "AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF",
+              "model_id": "AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-v2-Q2_K-Fast",
+              "weights": [
+                {
+                  "size": 5779232,
+                  "sha256": "ae90552d2c00f310c0488c5fb4dc6819c1773b27c51b0fe40c9bf9ccec58b41c"
+                },
+                {
+                  "size": 455086304,
+                  "sha256": "88b0e2a33ccf45dc836aeeba101f00b66af255c675dcece7e72c59fad96d0c84"
+                },
+                {
+                  "size": 110595290592,
+                  "sha256": "b3540b5769fe93263ecaad4d231cfc66cc68bc777b9f333193ba228578530b93"
+                },
+                {
+                  "size": 48968643904,
+                  "sha256": "215d0a7dae6c7b23c65f34e57a9a931a40621eb466936c13bf5ad5df1a6b4c6f"
+                },
+                {
+                  "size": 48874817440,
+                  "sha256": "27741c24e91591ed201affdede433ed9183a9cd0f62c0afd8e7c99acce370f8f"
+                },
+                {
+                  "size": 48209663168,
+                  "sha256": "700221b44746a0ab7c95b4d3f8c8f7b0e5a1b40fe4bdfa434a40bbe39d25feb0"
+                },
+                {
+                  "size": 46594336416,
+                  "sha256": "fc1c5a98e17d045da8035c3be72424f8dce8d22fc9d205f1ace8f23170e67654"
+                }
+              ],
+              "runtime": "maya-ds4",
+              "context_length": 1048576,
+              "tools": true,
+              "reasoning": true,
+              "mtp": false,
+              "dspark": [
+                {
+                  "name": "DeepSeek-V4.1-Flash-1214-DSpark.gguf",
+                  "size": 8506279680,
+                  "sha256": "d469e2c3f121d89beeb6967e9c4e487372a7d96654bcb6c5c3e7304d2322cb6c"
+                }
+              ],
+              "projectors": [
+                {
+                  "name": "mmproj-DeepSeek-V4.1-Flash-1214-BF16.gguf",
+                  "size": 972208064,
+                  "sha256": "f64f55130b490ef480df81e86a6cfcdc03e644e0213168428633bc1cca7d1437"
+                }
+              ]
+            },
+            {
+              "model_repo": "AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF",
+              "model_id": "AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-IQ1_M",
+              "weights": [
+                {
+                  "size": 5779232,
+                  "sha256": "30c77997638e5dcff515f7653ea112e469901ee284594a60ca10a05bc6335e5c"
+                },
+                {
+                  "size": 455086304,
+                  "sha256": "88b0e2a33ccf45dc836aeeba101f00b66af255c675dcece7e72c59fad96d0c84"
+                },
+                {
+                  "size": 110595290592,
+                  "sha256": "b3540b5769fe93263ecaad4d231cfc66cc68bc777b9f333193ba228578530b93"
+                },
+                {
+                  "size": 32985007296,
+                  "sha256": "faf348fcb2dda1b101a780c2278fb1297585b3439a881180a0870598a3204b06"
+                },
+                {
+                  "size": 32221841856,
+                  "sha256": "eb027d6e37d6fd3a5b3e519f4dc8e2de710e69e04b1017f5503a963df105f953"
+                },
+                {
+                  "size": 32085238592,
+                  "sha256": "0843c487f980fb6c8a5e8ddb983c652ad231a5ea4791d198a847292b065eaef1"
+                },
+                {
+                  "size": 23125526112,
+                  "sha256": "0f7983dccf0135fa46d888d04777cd3a1b4739da66f5de981eafa60370eecf5e"
+                }
+              ],
+              "runtime": "maya-ds4",
+              "context_length": 1048576,
+              "tools": true,
+              "reasoning": true,
+              "mtp": false,
+              "dspark": [
+                {
+                  "name": "DeepSeek-V4.1-Flash-1214-DSpark.gguf",
+                  "size": 8506279680,
+                  "sha256": "d469e2c3f121d89beeb6967e9c4e487372a7d96654bcb6c5c3e7304d2322cb6c"
+                }
+              ],
+              "projectors": [
+                {
+                  "name": "mmproj-DeepSeek-V4.1-Flash-1214-BF16.gguf",
+                  "size": 972208064,
+                  "sha256": "f64f55130b490ef480df81e86a6cfcdc03e644e0213168428633bc1cca7d1437"
+                }
+              ]
+            },
+            {
+              "model_repo": "AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF",
+              "model_id": "AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-IQ2_XXS",
+              "weights": [
+                {
+                  "size": 5779232,
+                  "sha256": "6dc8ea53ac8d2a3db43aee954b80b13f6e43c3cc2ed6f33d0bdf8fad1c7f8fff"
+                },
+                {
+                  "size": 455086304,
+                  "sha256": "88b0e2a33ccf45dc836aeeba101f00b66af255c675dcece7e72c59fad96d0c84"
+                },
+                {
+                  "size": 110595290592,
+                  "sha256": "b3540b5769fe93263ecaad4d231cfc66cc68bc777b9f333193ba228578530b93"
+                },
+                {
+                  "size": 37857465952,
+                  "sha256": "39ce17dfcb4b96aa4d7cc4d46fd5f8d42545f154943b234008bb1589006746c2"
+                },
+                {
+                  "size": 37282531776,
+                  "sha256": "4ea768091908ab3cd2109fb72da2a551401ad1560dd4bfce8b5ed41beaef1346"
+                },
+                {
+                  "size": 36755743168,
+                  "sha256": "c1d54cb8c09d764cd831525adc0e3511c79c3cc2f0e181a1ad2cb1849cfcd6fa"
+                },
+                {
+                  "size": 26039645760,
+                  "sha256": "36fc2ac30d44eee1025c250cd19218ffeaf12418dd17d5704fe05ff27bf70acd"
+                }
+              ],
+              "runtime": "maya-ds4",
+              "context_length": 1048576,
+              "tools": true,
+              "reasoning": true,
+              "mtp": false,
+              "dspark": [
+                {
+                  "name": "DeepSeek-V4.1-Flash-1214-DSpark.gguf",
+                  "size": 8506279680,
+                  "sha256": "d469e2c3f121d89beeb6967e9c4e487372a7d96654bcb6c5c3e7304d2322cb6c"
+                }
+              ],
+              "projectors": [
+                {
+                  "name": "mmproj-DeepSeek-V4.1-Flash-1214-BF16.gguf",
+                  "size": 972208064,
+                  "sha256": "f64f55130b490ef480df81e86a6cfcdc03e644e0213168428633bc1cca7d1437"
+                }
+              ]
+            },
+            {
+              "model_repo": "AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF",
+              "model_id": "AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-IQ2_XS",
+              "weights": [
+                {
+                  "size": 5779232,
+                  "sha256": "5ef51ba8a14107cb4d9f331f2cc2aa6135c35804747b59e8c71d39bf2e4182fa"
+                },
+                {
+                  "size": 455086304,
+                  "sha256": "88b0e2a33ccf45dc836aeeba101f00b66af255c675dcece7e72c59fad96d0c84"
+                },
+                {
+                  "size": 110595290592,
+                  "sha256": "b3540b5769fe93263ecaad4d231cfc66cc68bc777b9f333193ba228578530b93"
+                },
+                {
+                  "size": 48206071360,
+                  "sha256": "bc8ba5963a4babbd66ab495aff53e86917e3951c3d7abf181fb420974004940e"
+                },
+                {
+                  "size": 48308041888,
+                  "sha256": "4b2462cb647f451df03ef0e323170a8580da8ed4cf4cb780f2c9635eceb65c97"
+                },
+                {
+                  "size": 47699866560,
+                  "sha256": "9c5be3f7cd1e8468bdd0f4835e3c38c03654340442bd1f3d63963942b1f3a7a2"
+                },
+                {
+                  "size": 36896523616,
+                  "sha256": "2e6b88991ec7d2a73e2b91520ecf08cc64d1d62ed2b3d599b43a80c132bb5b7d"
+                }
+              ],
+              "runtime": "maya-ds4",
+              "context_length": 1048576,
+              "tools": true,
+              "reasoning": true,
+              "mtp": false,
+              "dspark": [
+                {
+                  "name": "DeepSeek-V4.1-Flash-1214-DSpark.gguf",
+                  "size": 8506279680,
+                  "sha256": "d469e2c3f121d89beeb6967e9c4e487372a7d96654bcb6c5c3e7304d2322cb6c"
+                }
+              ],
+              "projectors": [
+                {
+                  "name": "mmproj-DeepSeek-V4.1-Flash-1214-BF16.gguf",
+                  "size": 972208064,
+                  "sha256": "f64f55130b490ef480df81e86a6cfcdc03e644e0213168428633bc1cca7d1437"
+                }
+              ]
+            },
+            {
+              "model_repo": "AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF",
+              "model_id": "AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-Q2_K-Fast",
+              "weights": [
+                {
+                  "size": 5779232,
+                  "sha256": "ae90552d2c00f310c0488c5fb4dc6819c1773b27c51b0fe40c9bf9ccec58b41c"
+                },
+                {
+                  "size": 455086304,
+                  "sha256": "88b0e2a33ccf45dc836aeeba101f00b66af255c675dcece7e72c59fad96d0c84"
+                },
+                {
+                  "size": 110595290592,
+                  "sha256": "b3540b5769fe93263ecaad4d231cfc66cc68bc777b9f333193ba228578530b93"
+                },
+                {
+                  "size": 48968643904,
+                  "sha256": "a1febc283aeb1b3648a784b8bdbe71e67b6eedf2501a033c90302d1478c9499d"
+                },
+                {
+                  "size": 48874817440,
+                  "sha256": "db156f4fe178c0f14c4679aa1ba5626a42f86f7deebf1c413513b00cb1ae3eab"
+                },
+                {
+                  "size": 48209663168,
+                  "sha256": "777bce2b5dfdf8c2304810de3de113cf9488f6533a9c37a3f017b9869c421ab4"
+                },
+                {
+                  "size": 46594336416,
+                  "sha256": "d7cfdb1dafd22b659466d27a4d3b67873d76bab1590d5dbb13fda52a254df845"
+                }
+              ],
+              "runtime": "maya-ds4",
+              "context_length": 1048576,
+              "tools": true,
+              "reasoning": true,
+              "mtp": false,
+              "dspark": [
+                {
+                  "name": "DeepSeek-V4.1-Flash-1214-DSpark.gguf",
+                  "size": 8506279680,
+                  "sha256": "d469e2c3f121d89beeb6967e9c4e487372a7d96654bcb6c5c3e7304d2322cb6c"
+                }
+              ],
+              "projectors": [
+                {
+                  "name": "mmproj-DeepSeek-V4.1-Flash-1214-BF16.gguf",
+                  "size": 972208064,
+                  "sha256": "f64f55130b490ef480df81e86a6cfcdc03e644e0213168428633bc1cca7d1437"
+                }
+              ]
+            }
+          ],
+          "args": [
+            "--model",
+            "{weights}",
+            "--max-context",
+            "{context}"
+          ],
+          "mtp_args": [
+            "--spec-auto"
+          ],
+          "minimum_driver": "580.65",
+          "mtp_off_args": [
+            "--no-draft"
+          ],
+          "maya_executable": "maya-ds4.exe",
+          "dflash2": {
+            "repo": "AtomicChat/Qwen4-35B-A3B-Uncensored-GSQ-RCO-GGUF",
+            "revision": "9c018838153a5b5ab77fc301b913c11acef6533e",
+            "config.json": {
+              "size": 2072,
+              "sha256": "62812584d0cb5a1824a8141d7996cd546a97df952fe785a8e6e0c07e96a0801f"
+            },
+            "model.safetensors": {
+              "size": 790326352,
+              "sha256": "50dd263ecee4e8e8ec26c1a7c3d3b9630450305483c35cad2f4b60cb7ad3dc9d"
+            },
+            "LICENSE": {
+              "size": 11539,
+              "sha256": "233865af62bb52d7674c43c1478f1744c9022aee9561085296fdfbc7d1b384ea"
+            }
+          }
+        },
+        {
+          "target": "linux-x86_64-cuda13",
+          "engine": {
+            "name": "atomic-engine-0.1.66-linux-x86_64-cuda13.tar.gz",
+            "size": 678151538,
+            "sha256": "f9a4bc65f00c9de4f29a1b9647828fbe52227b34c65edf3e9ecfb6fa11665c4a"
+          },
+          "executable": "strata-poly",
+          "gpu_architectures": [
+            "sm_120"
+          ],
+          "quants": [
+            {
+              "model_repo": "AtomicChat/Qwen4-35B-A3B-GGUF",
+              "model_id": "AtomicChat/Qwen4-35B-A3B-AD-IQ2_XS",
+              "weights": [
+                {
+                  "size": 24229947680,
+                  "sha256": "25aeccd8ed49780348d9f926efc6c87090d09f29e73f61d256cbf6a2be580f52"
+                }
+              ],
+              "context_length": 131072,
+              "tools": true,
+              "reasoning": true,
+              "mtp": true,
+              "resident_weight_bytes": 12709689632
+            },
+            {
+              "model_repo": "AtomicChat/Qwen4-35B-A3B-GGUF",
+              "model_id": "AtomicChat/Qwen4-35B-A3B-AD-IQ3_S",
+              "weights": [
+                {
+                  "size": 31088349472,
+                  "sha256": "662ef4b8404f8c6246d0bc491f6810bfdc85e517ffa1f7da06a454a3cbed93fc"
+                }
+              ],
+              "context_length": 131072,
+              "tools": true,
+              "reasoning": true,
+              "mtp": true,
+              "resident_weight_bytes": 19568091424
+            },
+            {
+              "model_repo": "AtomicChat/Qwen4-35B-A3B-GGUF",
+              "model_id": "AtomicChat/Qwen4-35B-A3B-AD-Q4_K_M-Compact",
+              "weights": [
+                {
+                  "size": 36016656672,
+                  "sha256": "26caec88e4c5435f0ba5c9faac93670b16fd5e7428f4372f8c597a1f4551a2e1"
+                }
+              ],
+              "context_length": 131072,
+              "tools": true,
+              "reasoning": true,
+              "mtp": true,
+              "resident_weight_bytes": 24496398624
+            },
+            {
+              "model_repo": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+              "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-AD-IQ2_XS",
+              "weights": [
+                {
+                  "size": 24229947680,
+                  "sha256": "ba60e8649bc513ef28d8da0b2bd9ed647cfc1dc841cf50ccd442f483f8ea6e54"
+                }
+              ],
+              "context_length": 131072,
+              "tools": true,
+              "reasoning": true,
+              "mtp": true,
+              "resident_weight_bytes": 12709689632
+            },
+            {
+              "model_repo": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+              "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-AD-IQ3_S",
+              "weights": [
+                {
+                  "size": 31088349472,
+                  "sha256": "1c18a64d3ed618692cd98a254294b570e67575808a6ccba82ec774bde3cb96b5"
+                }
+              ],
+              "context_length": 131072,
+              "tools": true,
+              "reasoning": true,
+              "mtp": true,
+              "resident_weight_bytes": 19568091424
+            },
+            {
+              "model_repo": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
+              "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-AD-Q4_K_M",
+              "weights": [
+                {
+                  "size": 38576714016,
+                  "sha256": "3081f7e216cc65e1d07073a7df90917a175cc1d36a00b6f2aac5676d2d3ec683"
+                }
+              ],
+              "context_length": 131072,
+              "tools": true,
+              "reasoning": true,
+              "mtp": true,
+              "resident_weight_bytes": 24496398624
+            },
+            {
+              "model_repo": "AtomicChat/Qwen4-35B-A3B-GGUF",
+              "model_id": "AtomicChat/Qwen4-35B-A3B-AD-IQ2_XS-MTP-v2",
+              "weights": [
+                {
+                  "size": 12578576672,
+                  "sha256": "0067808d48a47a8db6550121f6ea49660fdcbb9fdae0a856ea177a2e713eb64d"
+                },
+                {
+                  "size": 11520258240,
+                  "sha256": "864fccf96080ea16aad8d15b85bab4fdae8a193b28ff44f6907bf6b3f1f1fae2"
+                }
+              ],
+              "context_length": 32768,
+              "tools": true,
+              "reasoning": true,
+              "mtp": true,
+              "resident_weight_bytes": 12578576864
+            },
+            {
+              "model_repo": "AtomicChat/Qwen4-35B-A3B-GGUF",
+              "model_id": "AtomicChat/Qwen4-35B-A3B-AD-IQ3_S-MTP-v2",
+              "weights": [
+                {
+                  "size": 18885435680,
+                  "sha256": "0e6769215df5d7eef2e769553dc6c1157c1187fda8a51c30a92976082d8fefbf"
+                },
+                {
+                  "size": 11520258240,
+                  "sha256": "49b857ad091ade192fedea77effbb613853803ec78cfef2a021d0502106ad089"
+                }
+              ],
+              "context_length": 32768,
+              "tools": true,
+              "reasoning": true,
+              "mtp": true,
+              "resident_weight_bytes": 18885435872
+            },
+            {
+              "model_repo": "AtomicChat/Qwen4-35B-A3B-GGUF",
+              "model_id": "AtomicChat/Qwen4-35B-A3B-AD-Q4_K_M-Compact-MTP-v2",
+              "weights": [
+                {
+                  "size": 23812432160,
+                  "sha256": "acaa978492630c959ce19bfea8c786347045570edbd2144498eb18895efb904c"
+                },
+                {
+                  "size": 11520258240,
+                  "sha256": "441b0f16f28a12350a7038d08d7b6466cd805edddbab8fbbcf12d6e65671ca7a"
+                }
+              ],
+              "context_length": 32768,
+              "tools": true,
+              "reasoning": true,
+              "mtp": true,
+              "resident_weight_bytes": 23812432352
+            },
+            {
+              "model_repo": "AtomicChat/Qwen4-35B-A3B-Uncensored-GSQ-RCO-GGUF",
+              "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-v6-RCO-IQ2_XS",
+              "weights": [
+                {
+                  "size": 26091582016,
+                  "sha256": "3c3144558b47606d722264152375886a17b6d4e534a05a1de4418b3e4a13600c"
+                }
+              ],
+              "context_length": 131072,
+              "tools": true,
+              "reasoning": true,
+              "mtp": true,
+              "resident_weight_bytes": 14571323968
+            },
+            {
+              "model_repo": "AtomicChat/Qwen4-35B-A3B-Uncensored-GSQ-RCO-GGUF",
+              "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-v6-RCO-IQ1_S",
+              "weights": [
+                {
+                  "size": 21482041888,
+                  "sha256": "9e2966ed458bb04d1a50ca10f4a6f8ad47dbba9bc8b0fcef5ad81e9cc3f15a39"
+                }
+              ],
+              "context_length": 131072,
+              "tools": true,
+              "reasoning": true,
+              "mtp": true,
+              "resident_weight_bytes": 9961783840
+            },
+            {
+              "model_repo": "AtomicChat/Qwen4-35B-A3B-Uncensored-GSQ-RCO-GGUF",
+              "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-v6-RCO-IQ2_XXS",
+              "weights": [
+                {
+                  "size": 24124453440,
+                  "sha256": "25de4106d7fb0fbaf5b7a3adf0614c3a09e1330b8f90435f8641bc6467451a2d"
+                }
+              ],
+              "context_length": 131072,
+              "tools": true,
+              "reasoning": true,
+              "mtp": true,
+              "resident_weight_bytes": 12604195392
+            },
+            {
+              "model_repo": "AtomicChat/Qwen4-35B-A3B-Uncensored-GSQ-RCO-GGUF",
+              "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-v6-RCO-IQ2_S",
+              "weights": [
+                {
+                  "size": 24906650144,
+                  "sha256": "a439cfddee777d9cb9011fba92e56ac99401883299e55a97a41c057e1b8b7922"
+                }
+              ],
+              "context_length": 131072,
+              "tools": true,
+              "reasoning": true,
+              "mtp": true,
+              "resident_weight_bytes": 13386392096
+            },
+            {
+              "model_repo": "AtomicChat/Qwen4-35B-A3B-Uncensored-GSQ-RCO-GGUF",
+              "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-v6-RCO-Q2_K_XL",
+              "weights": [
+                {
+                  "size": 25983185440,
+                  "sha256": "a0cd92e311e402a0d256a33fd355a1e09365d178213de6486df482555399c4e2"
+                }
+              ],
+              "context_length": 131072,
+              "tools": true,
+              "reasoning": true,
+              "mtp": true,
+              "resident_weight_bytes": 14462927392
+            },
+            {
+              "model_repo": "AtomicChat/Qwen4-35B-A3B-Uncensored-GSQ-RCO-GGUF",
+              "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-v6-RCO-IQ3_XXS",
+              "weights": [
+                {
+                  "size": 27058172448,
+                  "sha256": "6cd6d37f3e4f1dcf3bf8b34165de78cef8124ebdc3e7dcdf0294a93345e52b78"
+                }
+              ],
+              "context_length": 131072,
+              "tools": true,
+              "reasoning": true,
+              "mtp": true,
+              "resident_weight_bytes": 15537914400
+            },
+            {
+              "model_repo": "AtomicChat/Qwen4-35B-A3B-Uncensored-GSQ-RCO-GGUF",
+              "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-v6-RCO-IQ3_S",
+              "weights": [
+                {
+                  "size": 28134208064,
+                  "sha256": "938e3a113e448cd29cf42c8843108d86b47e3e10ba9c6efcecf268b101ffd89a"
+                }
+              ],
+              "context_length": 131072,
+              "tools": true,
+              "reasoning": true,
+              "mtp": true,
+              "resident_weight_bytes": 16613950016
+            },
+            {
+              "model_repo": "AtomicChat/Qwen4-35B-A3B-Uncensored-GSQ-RCO-GGUF",
+              "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-v6-RCO-IQ4_XS",
+              "weights": [
+                {
+                  "size": 34006233664,
+                  "sha256": "bb3c5d73dbf80e75cc670716207b539f1489824424d473b9fbf14f3e755d5e55"
+                }
+              ],
+              "context_length": 131072,
+              "tools": true,
+              "reasoning": true,
+              "mtp": true,
+              "resident_weight_bytes": 22485975616
+            },
+            {
+              "model_repo": "AtomicChat/Qwen4-35B-A3B-Uncensored-GSQ-RCO-GGUF",
+              "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-v6-RCO-Q4_K_M",
+              "weights": [
+                {
+                  "size": 36241797696,
+                  "sha256": "e2c8816475446062462e96c98b98a73d9017f7eb60ec838089340ef58f43016e"
+                }
+              ],
+              "context_length": 131072,
+              "tools": true,
+              "reasoning": true,
+              "mtp": true,
+              "resident_weight_bytes": 24721539648
+            },
+            {
+              "model_repo": "AtomicChat/Qwen4-35B-A3B-Uncensored-GSQ-RCO-GGUF",
+              "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-v6-RCO-Q5_K_M",
+              "weights": [
+                {
+                  "size": 40083780160,
+                  "sha256": "5663413bb4f20b8f9962732432cbc05ec2ceea77da150ab5edc328684fded3fb"
+                }
+              ],
+              "context_length": 131072,
+              "tools": true,
+              "reasoning": true,
+              "mtp": true,
+              "resident_weight_bytes": 28563522112
+            },
+            {
+              "model_repo": "AtomicChat/Qwen4-35B-A3B-Uncensored-GSQ-RCO-GGUF",
+              "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-v6-RCO-Q6_K",
+              "weights": [
+                {
+                  "size": 44559102528,
+                  "sha256": "cb63c9e2c1521d823680bb96049a2187c8d784b945e47603ea59b77e6cd51661"
+                }
+              ],
+              "context_length": 131072,
+              "tools": true,
+              "reasoning": true,
+              "mtp": true,
+              "resident_weight_bytes": 33038844480
+            },
+            {
+              "model_repo": "AtomicChat/Qwen4-35B-A3B-Uncensored-GSQ-RCO-GGUF",
+              "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-v6-RCO-Q8_0",
+              "weights": [
+                {
+                  "size": 49239945792,
+                  "sha256": "d3d59a35630737d000b6a11fb5434b04698f3e1867998a9ac82df7104f9d61e5"
+                }
+              ],
+              "context_length": 131072,
+              "tools": true,
+              "reasoning": true,
+              "mtp": true,
+              "resident_weight_bytes": 37719687744
+            },
+            {
+              "model_repo": "AtomicChat/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF",
+              "model_id": "AtomicChat/DeepSeek-V4.1-Flash-1214-GSQ-RCO-IQ2_XS",
+              "weights": [
+                {
+                  "size": 5779232,
+                  "sha256": "5ef51ba8a14107cb4d9f331f2cc2aa6135c35804747b59e8c71d39bf2e4182fa"
+                },
+                {
+                  "size": 455086304,
+                  "sha256": "88b0e2a33ccf45dc836aeeba101f00b66af255c675dcece7e72c59fad96d0c84"
+                },
+                {
+                  "size": 110595290592,
+                  "sha256": "b3540b5769fe93263ecaad4d231cfc66cc68bc777b9f333193ba228578530b93"
+                },
+                {
+                  "size": 48206071360,
+                  "sha256": "0748bdc91ad7b6f1682f310576c588240c64092481d30266bfb9477ae97bc336"
+                },
+                {
+                  "size": 48308041888,
+                  "sha256": "adf70c61c3e41cbb74faab159f796ba5b3d4d86adca45f4c75db8427cd59b7a4"
+                },
+                {
+                  "size": 47699866560,
+                  "sha256": "827e3f0aeb9d9bfeaad5920a711c233ca7e1cf5771900fc5bfd91b2df8277e9d"
+                },
+                {
+                  "size": 36896523616,
+                  "sha256": "2e6b88991ec7d2a73e2b91520ecf08cc64d1d62ed2b3d599b43a80c132bb5b7d"
+                }
+              ],
+              "runtime": "maya-ds4",
+              "context_length": 1048576,
+              "tools": true,
+              "reasoning": true,
+              "mtp": false,
+              "dspark": [
+                {
+                  "name": "DeepSeek-V4.1-Flash-1214-DSpark.gguf",
+                  "size": 8506279680,
+                  "sha256": "d469e2c3f121d89beeb6967e9c4e487372a7d96654bcb6c5c3e7304d2322cb6c"
+                }
+              ],
+              "projectors": [
+                {
+                  "name": "mmproj-DeepSeek-V4.1-Flash-1214-BF16.gguf",
+                  "size": 972208064,
+                  "sha256": "f64f55130b490ef480df81e86a6cfcdc03e644e0213168428633bc1cca7d1437"
+                }
+              ]
+            },
+            {
+              "model_repo": "AtomicChat/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF",
+              "model_id": "AtomicChat/DeepSeek-V4.1-Flash-1214-GSQ-RCO-Q2_K-Fast",
+              "weights": [
+                {
+                  "size": 5779232,
+                  "sha256": "ae90552d2c00f310c0488c5fb4dc6819c1773b27c51b0fe40c9bf9ccec58b41c"
+                },
+                {
+                  "size": 455086304,
+                  "sha256": "88b0e2a33ccf45dc836aeeba101f00b66af255c675dcece7e72c59fad96d0c84"
+                },
+                {
+                  "size": 110595290592,
+                  "sha256": "b3540b5769fe93263ecaad4d231cfc66cc68bc777b9f333193ba228578530b93"
+                },
+                {
+                  "size": 48968643904,
+                  "sha256": "6516c79565c8fe215890e872975281201458207124fb4ea69d700867d1e0ea53"
+                },
+                {
+                  "size": 48874817440,
+                  "sha256": "5221c75c3660224dc50ed5f585fba58c7407b885c9ab4faa050b14b0ddc1adb2"
+                },
+                {
+                  "size": 48209663168,
+                  "sha256": "6a6647d06d6c829b08c46d67513c93fa64372d4c729a2249dffd3508f19d990b"
+                },
+                {
+                  "size": 46594336416,
+                  "sha256": "d7cfdb1dafd22b659466d27a4d3b67873d76bab1590d5dbb13fda52a254df845"
+                }
+              ],
+              "runtime": "maya-ds4",
+              "context_length": 1048576,
+              "tools": true,
+              "reasoning": true,
+              "mtp": false,
+              "dspark": [
+                {
+                  "name": "DeepSeek-V4.1-Flash-1214-DSpark.gguf",
+                  "size": 8506279680,
+                  "sha256": "d469e2c3f121d89beeb6967e9c4e487372a7d96654bcb6c5c3e7304d2322cb6c"
+                }
+              ],
+              "projectors": [
+                {
+                  "name": "mmproj-DeepSeek-V4.1-Flash-1214-BF16.gguf",
+                  "size": 972208064,
+                  "sha256": "f64f55130b490ef480df81e86a6cfcdc03e644e0213168428633bc1cca7d1437"
+                }
+              ]
+            },
+            {
+              "model_repo": "AtomicChat/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF",
+              "model_id": "AtomicChat/DeepSeek-V4.1-Flash-1214-GSQ-RCO-IQ1_M",
+              "weights": [
+                {
+                  "size": 5779232,
+                  "sha256": "30c77997638e5dcff515f7653ea112e469901ee284594a60ca10a05bc6335e5c"
+                },
+                {
+                  "size": 455086304,
+                  "sha256": "88b0e2a33ccf45dc836aeeba101f00b66af255c675dcece7e72c59fad96d0c84"
+                },
+                {
+                  "size": 110595290592,
+                  "sha256": "b3540b5769fe93263ecaad4d231cfc66cc68bc777b9f333193ba228578530b93"
+                },
+                {
+                  "size": 32985007296,
+                  "sha256": "f1f75f1902bc38b4b529a8bf5aa201cbfeff0b65f863252fdc9a69de7b6a25d8"
+                },
+                {
+                  "size": 32221841856,
+                  "sha256": "c2c9d58b1f379e9d792c69a4e39e55b3c43341e6d6faf258f168e46f7a8a0cd8"
+                },
+                {
+                  "size": 32085238592,
+                  "sha256": "6a424176f0221f9249a250d351b3fe886e5429bbfddcd35da64b883959ea3085"
+                },
+                {
+                  "size": 23125526112,
+                  "sha256": "d2dd519f7adf69251ef02a8a5c789f2e71000a09fb4259940b6b075cb22a84d6"
+                }
+              ],
+              "runtime": "maya-ds4",
+              "context_length": 1048576,
+              "tools": true,
+              "reasoning": true,
+              "mtp": false,
+              "dspark": [
+                {
+                  "name": "DeepSeek-V4.1-Flash-1214-DSpark.gguf",
+                  "size": 8506279680,
+                  "sha256": "d469e2c3f121d89beeb6967e9c4e487372a7d96654bcb6c5c3e7304d2322cb6c"
+                }
+              ],
+              "projectors": [
+                {
+                  "name": "mmproj-DeepSeek-V4.1-Flash-1214-BF16.gguf",
+                  "size": 972208064,
+                  "sha256": "f64f55130b490ef480df81e86a6cfcdc03e644e0213168428633bc1cca7d1437"
+                }
+              ]
+            },
+            {
+              "model_repo": "AtomicChat/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF",
+              "model_id": "AtomicChat/DeepSeek-V4.1-Flash-1214-GSQ-RCO-IQ2_XXS",
+              "weights": [
+                {
+                  "size": 5779232,
+                  "sha256": "6dc8ea53ac8d2a3db43aee954b80b13f6e43c3cc2ed6f33d0bdf8fad1c7f8fff"
+                },
+                {
+                  "size": 455086304,
+                  "sha256": "88b0e2a33ccf45dc836aeeba101f00b66af255c675dcece7e72c59fad96d0c84"
+                },
+                {
+                  "size": 110595290592,
+                  "sha256": "b3540b5769fe93263ecaad4d231cfc66cc68bc777b9f333193ba228578530b93"
+                },
+                {
+                  "size": 37857465952,
+                  "sha256": "fe767d9528510fe33c1b41b0580cfbb66cfdbb8c1cae5c203542ca7bcc02fc09"
+                },
+                {
+                  "size": 37282531776,
+                  "sha256": "fedaafc99b59a9366ea97a25bc9bc00e5c8e117fa1f6ce939f4921e0781f9417"
+                },
+                {
+                  "size": 36755743168,
+                  "sha256": "94fe94bf30a2060355cec24645aa635e69752cea93a301b1b2160b635233a0e3"
+                },
+                {
+                  "size": 26039645760,
+                  "sha256": "5b00bbff550918c9e641b0260678b601293c1c344ab7e3bb3cc1fe261d45f50e"
+                }
+              ],
+              "runtime": "maya-ds4",
+              "context_length": 1048576,
+              "tools": true,
+              "reasoning": true,
+              "mtp": false,
+              "dspark": [
+                {
+                  "name": "DeepSeek-V4.1-Flash-1214-DSpark.gguf",
+                  "size": 8506279680,
+                  "sha256": "d469e2c3f121d89beeb6967e9c4e487372a7d96654bcb6c5c3e7304d2322cb6c"
+                }
+              ],
+              "projectors": [
+                {
+                  "name": "mmproj-DeepSeek-V4.1-Flash-1214-BF16.gguf",
+                  "size": 972208064,
+                  "sha256": "f64f55130b490ef480df81e86a6cfcdc03e644e0213168428633bc1cca7d1437"
+                }
+              ]
+            },
+            {
+              "model_repo": "AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF",
+              "model_id": "AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-v2-IQ2_XS",
+              "weights": [
+                {
+                  "size": 5779232,
+                  "sha256": "5ef51ba8a14107cb4d9f331f2cc2aa6135c35804747b59e8c71d39bf2e4182fa"
+                },
+                {
+                  "size": 455086304,
+                  "sha256": "88b0e2a33ccf45dc836aeeba101f00b66af255c675dcece7e72c59fad96d0c84"
+                },
+                {
+                  "size": 110595290592,
+                  "sha256": "b3540b5769fe93263ecaad4d231cfc66cc68bc777b9f333193ba228578530b93"
+                },
+                {
+                  "size": 48206071360,
+                  "sha256": "5ed8039e0d981727731e417130c085fda9417e2a9b532cf5196f514b101af30d"
+                },
+                {
+                  "size": 48308041888,
+                  "sha256": "9bad3325918997991598b67483e225a7f2d2fedf3dde526aaad1505c7372b805"
+                },
+                {
+                  "size": 47699866560,
+                  "sha256": "2f6c5fcc35608e2f1589746d87f60aa27820a12433beeb08e46ad3f70ea709cc"
+                },
+                {
+                  "size": 36896523616,
+                  "sha256": "0ed2ca84572b5dfa27ae46d089b3c70d6ec94ac556963da5f58fd04ccc3df8d8"
+                }
+              ],
+              "runtime": "maya-ds4",
+              "context_length": 1048576,
+              "tools": true,
+              "reasoning": true,
+              "mtp": false,
+              "dspark": [
+                {
+                  "name": "DeepSeek-V4.1-Flash-1214-DSpark.gguf",
+                  "size": 8506279680,
+                  "sha256": "d469e2c3f121d89beeb6967e9c4e487372a7d96654bcb6c5c3e7304d2322cb6c"
+                }
+              ],
+              "projectors": [
+                {
+                  "name": "mmproj-DeepSeek-V4.1-Flash-1214-BF16.gguf",
+                  "size": 972208064,
+                  "sha256": "f64f55130b490ef480df81e86a6cfcdc03e644e0213168428633bc1cca7d1437"
+                }
+              ]
+            },
+            {
+              "model_repo": "AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF",
+              "model_id": "AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-v2-Q2_K-Fast",
+              "weights": [
+                {
+                  "size": 5779232,
+                  "sha256": "ae90552d2c00f310c0488c5fb4dc6819c1773b27c51b0fe40c9bf9ccec58b41c"
+                },
+                {
+                  "size": 455086304,
+                  "sha256": "88b0e2a33ccf45dc836aeeba101f00b66af255c675dcece7e72c59fad96d0c84"
+                },
+                {
+                  "size": 110595290592,
+                  "sha256": "b3540b5769fe93263ecaad4d231cfc66cc68bc777b9f333193ba228578530b93"
+                },
+                {
+                  "size": 48968643904,
+                  "sha256": "215d0a7dae6c7b23c65f34e57a9a931a40621eb466936c13bf5ad5df1a6b4c6f"
+                },
+                {
+                  "size": 48874817440,
+                  "sha256": "27741c24e91591ed201affdede433ed9183a9cd0f62c0afd8e7c99acce370f8f"
+                },
+                {
+                  "size": 48209663168,
+                  "sha256": "700221b44746a0ab7c95b4d3f8c8f7b0e5a1b40fe4bdfa434a40bbe39d25feb0"
+                },
+                {
+                  "size": 46594336416,
+                  "sha256": "fc1c5a98e17d045da8035c3be72424f8dce8d22fc9d205f1ace8f23170e67654"
+                }
+              ],
+              "runtime": "maya-ds4",
+              "context_length": 1048576,
+              "tools": true,
+              "reasoning": true,
+              "mtp": false,
+              "dspark": [
+                {
+                  "name": "DeepSeek-V4.1-Flash-1214-DSpark.gguf",
+                  "size": 8506279680,
+                  "sha256": "d469e2c3f121d89beeb6967e9c4e487372a7d96654bcb6c5c3e7304d2322cb6c"
+                }
+              ],
+              "projectors": [
+                {
+                  "name": "mmproj-DeepSeek-V4.1-Flash-1214-BF16.gguf",
+                  "size": 972208064,
+                  "sha256": "f64f55130b490ef480df81e86a6cfcdc03e644e0213168428633bc1cca7d1437"
+                }
+              ]
+            },
+            {
+              "model_repo": "AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF",
+              "model_id": "AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-IQ1_M",
+              "weights": [
+                {
+                  "size": 5779232,
+                  "sha256": "30c77997638e5dcff515f7653ea112e469901ee284594a60ca10a05bc6335e5c"
+                },
+                {
+                  "size": 455086304,
+                  "sha256": "88b0e2a33ccf45dc836aeeba101f00b66af255c675dcece7e72c59fad96d0c84"
+                },
+                {
+                  "size": 110595290592,
+                  "sha256": "b3540b5769fe93263ecaad4d231cfc66cc68bc777b9f333193ba228578530b93"
+                },
+                {
+                  "size": 32985007296,
+                  "sha256": "faf348fcb2dda1b101a780c2278fb1297585b3439a881180a0870598a3204b06"
+                },
+                {
+                  "size": 32221841856,
+                  "sha256": "eb027d6e37d6fd3a5b3e519f4dc8e2de710e69e04b1017f5503a963df105f953"
+                },
+                {
+                  "size": 32085238592,
+                  "sha256": "0843c487f980fb6c8a5e8ddb983c652ad231a5ea4791d198a847292b065eaef1"
+                },
+                {
+                  "size": 23125526112,
+                  "sha256": "0f7983dccf0135fa46d888d04777cd3a1b4739da66f5de981eafa60370eecf5e"
+                }
+              ],
+              "runtime": "maya-ds4",
+              "context_length": 1048576,
+              "tools": true,
+              "reasoning": true,
+              "mtp": false,
+              "dspark": [
+                {
+                  "name": "DeepSeek-V4.1-Flash-1214-DSpark.gguf",
+                  "size": 8506279680,
+                  "sha256": "d469e2c3f121d89beeb6967e9c4e487372a7d96654bcb6c5c3e7304d2322cb6c"
+                }
+              ],
+              "projectors": [
+                {
+                  "name": "mmproj-DeepSeek-V4.1-Flash-1214-BF16.gguf",
+                  "size": 972208064,
+                  "sha256": "f64f55130b490ef480df81e86a6cfcdc03e644e0213168428633bc1cca7d1437"
+                }
+              ]
+            },
+            {
+              "model_repo": "AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF",
+              "model_id": "AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-IQ2_XXS",
+              "weights": [
+                {
+                  "size": 5779232,
+                  "sha256": "6dc8ea53ac8d2a3db43aee954b80b13f6e43c3cc2ed6f33d0bdf8fad1c7f8fff"
+                },
+                {
+                  "size": 455086304,
+                  "sha256": "88b0e2a33ccf45dc836aeeba101f00b66af255c675dcece7e72c59fad96d0c84"
+                },
+                {
+                  "size": 110595290592,
+                  "sha256": "b3540b5769fe93263ecaad4d231cfc66cc68bc777b9f333193ba228578530b93"
+                },
+                {
+                  "size": 37857465952,
+                  "sha256": "39ce17dfcb4b96aa4d7cc4d46fd5f8d42545f154943b234008bb1589006746c2"
+                },
+                {
+                  "size": 37282531776,
+                  "sha256": "4ea768091908ab3cd2109fb72da2a551401ad1560dd4bfce8b5ed41beaef1346"
+                },
+                {
+                  "size": 36755743168,
+                  "sha256": "c1d54cb8c09d764cd831525adc0e3511c79c3cc2f0e181a1ad2cb1849cfcd6fa"
+                },
+                {
+                  "size": 26039645760,
+                  "sha256": "36fc2ac30d44eee1025c250cd19218ffeaf12418dd17d5704fe05ff27bf70acd"
+                }
+              ],
+              "runtime": "maya-ds4",
+              "context_length": 1048576,
+              "tools": true,
+              "reasoning": true,
+              "mtp": false,
+              "dspark": [
+                {
+                  "name": "DeepSeek-V4.1-Flash-1214-DSpark.gguf",
+                  "size": 8506279680,
+                  "sha256": "d469e2c3f121d89beeb6967e9c4e487372a7d96654bcb6c5c3e7304d2322cb6c"
+                }
+              ],
+              "projectors": [
+                {
+                  "name": "mmproj-DeepSeek-V4.1-Flash-1214-BF16.gguf",
+                  "size": 972208064,
+                  "sha256": "f64f55130b490ef480df81e86a6cfcdc03e644e0213168428633bc1cca7d1437"
+                }
+              ]
+            },
+            {
+              "model_repo": "AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF",
+              "model_id": "AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-IQ2_XS",
+              "weights": [
+                {
+                  "size": 5779232,
+                  "sha256": "5ef51ba8a14107cb4d9f331f2cc2aa6135c35804747b59e8c71d39bf2e4182fa"
+                },
+                {
+                  "size": 455086304,
+                  "sha256": "88b0e2a33ccf45dc836aeeba101f00b66af255c675dcece7e72c59fad96d0c84"
+                },
+                {
+                  "size": 110595290592,
+                  "sha256": "b3540b5769fe93263ecaad4d231cfc66cc68bc777b9f333193ba228578530b93"
+                },
+                {
+                  "size": 48206071360,
+                  "sha256": "bc8ba5963a4babbd66ab495aff53e86917e3951c3d7abf181fb420974004940e"
+                },
+                {
+                  "size": 48308041888,
+                  "sha256": "4b2462cb647f451df03ef0e323170a8580da8ed4cf4cb780f2c9635eceb65c97"
+                },
+                {
+                  "size": 47699866560,
+                  "sha256": "9c5be3f7cd1e8468bdd0f4835e3c38c03654340442bd1f3d63963942b1f3a7a2"
+                },
+                {
+                  "size": 36896523616,
+                  "sha256": "2e6b88991ec7d2a73e2b91520ecf08cc64d1d62ed2b3d599b43a80c132bb5b7d"
+                }
+              ],
+              "runtime": "maya-ds4",
+              "context_length": 1048576,
+              "tools": true,
+              "reasoning": true,
+              "mtp": false,
+              "dspark": [
+                {
+                  "name": "DeepSeek-V4.1-Flash-1214-DSpark.gguf",
+                  "size": 8506279680,
+                  "sha256": "d469e2c3f121d89beeb6967e9c4e487372a7d96654bcb6c5c3e7304d2322cb6c"
+                }
+              ],
+              "projectors": [
+                {
+                  "name": "mmproj-DeepSeek-V4.1-Flash-1214-BF16.gguf",
+                  "size": 972208064,
+                  "sha256": "f64f55130b490ef480df81e86a6cfcdc03e644e0213168428633bc1cca7d1437"
+                }
+              ]
+            },
+            {
+              "model_repo": "AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF",
+              "model_id": "AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-Q2_K-Fast",
+              "weights": [
+                {
+                  "size": 5779232,
+                  "sha256": "ae90552d2c00f310c0488c5fb4dc6819c1773b27c51b0fe40c9bf9ccec58b41c"
+                },
+                {
+                  "size": 455086304,
+                  "sha256": "88b0e2a33ccf45dc836aeeba101f00b66af255c675dcece7e72c59fad96d0c84"
+                },
+                {
+                  "size": 110595290592,
+                  "sha256": "b3540b5769fe93263ecaad4d231cfc66cc68bc777b9f333193ba228578530b93"
+                },
+                {
+                  "size": 48968643904,
+                  "sha256": "a1febc283aeb1b3648a784b8bdbe71e67b6eedf2501a033c90302d1478c9499d"
+                },
+                {
+                  "size": 48874817440,
+                  "sha256": "db156f4fe178c0f14c4679aa1ba5626a42f86f7deebf1c413513b00cb1ae3eab"
+                },
+                {
+                  "size": 48209663168,
+                  "sha256": "777bce2b5dfdf8c2304810de3de113cf9488f6533a9c37a3f017b9869c421ab4"
+                },
+                {
+                  "size": 46594336416,
+                  "sha256": "d7cfdb1dafd22b659466d27a4d3b67873d76bab1590d5dbb13fda52a254df845"
+                }
+              ],
+              "runtime": "maya-ds4",
+              "context_length": 1048576,
+              "tools": true,
+              "reasoning": true,
+              "mtp": false,
+              "dspark": [
+                {
+                  "name": "DeepSeek-V4.1-Flash-1214-DSpark.gguf",
+                  "size": 8506279680,
+                  "sha256": "d469e2c3f121d89beeb6967e9c4e487372a7d96654bcb6c5c3e7304d2322cb6c"
+                }
+              ],
+              "projectors": [
+                {
+                  "name": "mmproj-DeepSeek-V4.1-Flash-1214-BF16.gguf",
+                  "size": 972208064,
+                  "sha256": "f64f55130b490ef480df81e86a6cfcdc03e644e0213168428633bc1cca7d1437"
+                }
+              ]
+            }
+          ],
+          "args": [
+            "--model",
+            "{weights}",
+            "--max-context",
+            "{context}"
+          ],
+          "mtp_args": [
+            "--spec-auto"
+          ],
+          "minimum_driver": "580.65",
+          "mtp_off_args": [
+            "--no-draft"
+          ],
+          "maya_executable": "maya-ds4",
+          "dflash2": {
+            "repo": "AtomicChat/Qwen4-35B-A3B-Uncensored-GSQ-RCO-GGUF",
+            "revision": "9c018838153a5b5ab77fc301b913c11acef6533e",
+            "config.json": {
+              "size": 2072,
+              "sha256": "62812584d0cb5a1824a8141d7996cd546a97df952fe785a8e6e0c07e96a0801f"
+            },
+            "model.safetensors": {
+              "size": 790326352,
+              "sha256": "50dd263ecee4e8e8ec26c1a7c3d3b9630450305483c35cad2f4b60cb7ad3dc9d"
+            },
+            "LICENSE": {
+              "size": 11539,
+              "sha256": "233865af62bb52d7674c43c1478f1744c9022aee9561085296fdfbc7d1b384ea"
+            }
+          }
+        }
+      ]
+    },
+    {
       "tag": "atomic-v0.1.66-r7",
       "minimum_core_version": "0.26.0",
       "adapter_version": 3,
@@ -2220,6 +4389,40 @@
     },
     {
       "tag": "atomic-v0.1.66-r7",
+      "targets": [
+        "macos-arm64-metal"
+      ],
+      "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-AD-IQ2_XS",
+      "weights": [
+        {
+          "size": 12709689632,
+          "sha256": "ea8aebb0039f5473b6c36191a45b71465df6c14935201aea24a77a38cac508ba"
+        },
+        {
+          "size": 11520258240,
+          "sha256": "49b857ad091ade192fedea77effbb613853803ec78cfef2a021d0502106ad089"
+        }
+      ]
+    },
+    {
+      "tag": "atomic-v0.1.66-r8",
+      "targets": [
+        "macos-arm64-metal"
+      ],
+      "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-AD-IQ2_XS",
+      "weights": [
+        {
+          "size": 12709689632,
+          "sha256": "c64444d6549f81d9674738cbde2f65433dc4fa8e84e9c8f7f8ac1e0a5698eee8"
+        },
+        {
+          "size": 11520258240,
+          "sha256": "49b857ad091ade192fedea77effbb613853803ec78cfef2a021d0502106ad089"
+        }
+      ]
+    },
+    {
+      "tag": "atomic-v0.1.66-r8",
       "targets": [
         "macos-arm64-metal"
       ],

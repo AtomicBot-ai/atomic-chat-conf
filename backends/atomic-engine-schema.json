@@ -262,6 +262,35 @@
             "maya-ds4",
             "maya-ds4.exe"
           ]
+        },
+        "dflash2": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "repo",
+            "revision",
+            "config.json",
+            "model.safetensors",
+            "LICENSE"
+          ],
+          "properties": {
+            "repo": {
+              "const": "AtomicChat/Qwen4-35B-A3B-Uncensored-GSQ-RCO-GGUF"
+            },
+            "revision": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{40}$"
+            },
+            "config.json": {
+              "$ref": "#/definitions/file"
+            },
+            "model.safetensors": {
+              "$ref": "#/definitions/file"
+            },
+            "LICENSE": {
+              "$ref": "#/definitions/file"
+            }
+          }
         }
       },
       "if": {
@@ -303,7 +332,31 @@
             }
           }
         }
-      }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "dflash2"
+            ]
+          },
+          "then": {
+            "properties": {
+              "target": {
+                "enum": [
+                  "windows-x86_64-cuda13",
+                  "linux-x86_64-cuda13"
+                ]
+              },
+              "mtp_args": {
+                "const": [
+                  "--spec-auto"
+                ]
+              }
+            }
+          }
+        }
+      ]
     },
     "release": {
       "type": "object",
