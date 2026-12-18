@@ -3,11 +3,14 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { isDeepStrictEqual } from 'node:util'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { COMMIT, validateCatalog } from './model-catalog.mjs'
+import { COMMIT, projectCollection, validateCatalog } from './model-catalog.mjs'
 import { canonicalJSON } from './runtime-descriptor-immutability.mjs'
 import { withoutStrata } from './strata-legacy-catalog.mjs'
 
 const catalogPath = new URL('../../models/catalog.json', import.meta.url)
+const staffPath = new URL('../../models/staff-picks.json', import.meta.url)
+const glimmer = 'AtomicChat/Muse-Glimmer-1.5-30B-GGUF'
+const uncensored = 'AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF'
 const evidencePath = new URL('../fixtures/high-tier-files.json', import.meta.url)
 const snapshotPath = new URL('../fixtures/strata/legacy-snapshot.json', import.meta.url)
 const read = (path) => JSON.parse(readFileSync(path, 'utf8'))
@@ -74,7 +77,7 @@ function discoverFiles(model, upstream) {
   const publishedGroups = new Set(groups.keys())
   // b13171 cannot load the Glimmer 1.5 projector (llama.cpp #35153).
   // Resume projector discovery once a compatible build ships and vision is listed.
-  const textOnlyGlimmer = model.definition.model_name === 'AtomicChat/Muse-Glimmer-1.5-30B-GGUF'
+  const textOnlyGlimmer = [glimmer, uncensored].includes(model.definition.model_name)
     && !model.definition.categories?.includes('vision')
   for (const path of [...upstream.keys()].sort()) {
     if (!isWeightOrProjector(path)) continue
@@ -145,6 +148,19 @@ function refreshedEvidence(proof, files, revision) {
   }
 }
 
+// The Uncensored repo initially contained only copies of the Standard weights.
+// Check both names and hashes, including on subsequent refreshes.
+function uncensoredFiles(upstream, standard) {
+  const copies = new Set(standard.files.map(file => file.sha256))
+  for (const [path, file] of upstream) {
+    if (/^standard\//i.test(path)) copies.add(file.lfs?.sha256)
+  }
+  return new Map([...upstream].filter(([path, file]) =>
+    !copies.has(file.lfs?.sha256) && !/(^|[\/._-])standard[\/._-]/i.test(path) &&
+    /(^|[\/._-])uncensored[\/._-]/i.test(path) && !/lora|adapter/i.test(path)
+  ))
+}
+
 export async function syncQuants(catalog, getMetadata, warn = console.warn, tierEvidence = { models: [] }) {
   const updated = structuredClone(catalog)
   const evidence = structuredClone(tierEvidence)
@@ -152,8 +168,22 @@ export async function syncQuants(catalog, getMetadata, warn = console.warn, tier
   let added = 0
   const refs = recommendationRefs(updated.collections)
   const ids = new Set([...refs, ...updated.collections['staff-picks'].entries].map((ref) => ref.model))
+  const staff = updated.collections['staff-picks']
+  const standard = updated.models['chat:' + glimmer]
+  const pending = 'chat:' + uncensored
+  if (staff.entries[2]?.model === 'chat:' + glimmer && !updated.models[pending]) ids.add(pending)
   for (const id of ids) {
-    const model = updated.models[id]
+    const firstRelease = id === pending && !updated.models[id]
+    const model = firstRelease ? {
+      kind: 'chat',
+      definition: {
+        model_name: uncensored, title: 'Muse Glimmer 1.5 30B Uncensored',
+        summary: 'Experimental Muse Glimmer 1.5 with edited weights to reduce refusals.',
+        icon: 'meta', format: 'gguf', categories: ['general', 'reasoning', 'coding', 'tools'], order: -20.5
+      },
+      omit_revisions: ['revision'], format: 'gguf',
+      variants: { default: { selection: 'all-required-files' } }, files: []
+    } : updated.models[id]
     if (model.kind !== 'chat' || model.format !== 'gguf') continue
     // Maya staff picks share their qualified file plan. Generic discovery drops DSpark
     // and would add unqualified Engram variants to the same card.
@@ -161,7 +191,12 @@ export async function syncQuants(catalog, getMetadata, warn = console.warn, tier
     const repo = model.definition.model_name
     try {
       const metadata = await getMetadata(repo)
-      const upstream = filesByPath(metadata)
+      let upstream = filesByPath(metadata)
+      if (repo === uncensored) {
+        upstream = uncensoredFiles(upstream, standard)
+        if (firstRelease && ![...upstream.keys()].some(path => isWeightOrProjector(path) && !/mmproj/i.test(path)))
+          continue
+      }
       const files = discoverFiles(model, upstream)
       if (isDeepStrictEqual(files, model.files)) continue
       // An explicitly qualified selection must remain byte-identical. The normal
@@ -200,6 +235,13 @@ export async function syncQuants(catalog, getMetadata, warn = console.warn, tier
       added += files.filter((file) => !oldFiles.has(file.path)).length
       model.files = files
       model.definition.revision = metadata.sha
+      if (firstRelease) {
+        const { author, downloads, likes, tags, pipeline_tag, createdAt, lastModified } = metadata
+        model.metadata = { author, downloads, likes, tags, pipeline_tag, createdAt, lastModified }
+        updated.models[id] = model
+        staff.entries.splice(3, 0, { model: id, variant: 'default' })
+        staff.header.updated_at = new Date().toISOString()
+      }
       refreshed++
       console.log(`${repo}: refreshed ${files.length} GGUF file(s) at ${metadata.sha}`)
     } catch (error) {
@@ -238,6 +280,10 @@ async function main() {
   if (refreshed) {
     validateCatalog(catalog)
     snapshot.catalog_without_strata_sha256 = digest(catalog)
+    if (!isDeepStrictEqual(before.collections['staff-picks'], catalog.collections['staff-picks'])) {
+      write(staffPath, projectCollection(catalog, 'staff-picks'))
+      snapshot.legacy_files['models/staff-picks.json'] = createHash('sha256').update(readFileSync(staffPath)).digest('hex')
+    }
     write(catalogPath, catalog)
     write(snapshotPath, snapshot)
     if (!isDeepStrictEqual(evidence, beforeEvidence)) write(evidencePath, evidence)

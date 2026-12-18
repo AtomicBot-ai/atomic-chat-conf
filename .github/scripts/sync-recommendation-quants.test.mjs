@@ -70,6 +70,33 @@ test('Glimmer 1.5 sync adds weights but waits for vision support before adding p
   assert.deepEqual(vision.catalog.models.R.files.map(f => f.path), ['q4.gguf', 'q8.gguf', 'mmproj-BF16.gguf'])
 })
 
+test('fourth staff pick waits for distinct Glimmer Uncensored weights and never syncs Standard copies', async () => {
+  const standard = 'AtomicChat/Muse-Glimmer-1.5-30B-GGUF'
+  const edited = 'AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF'
+  const input = structuredClone(catalog)
+  input.collections.recommended = { recommendations: [] }
+  input.models['chat:' + standard] = { ...input.models.R, definition: { model_name: standard, revision: old } }
+  input.collections['staff-picks'] = {
+    header: { updated_at: 'before' },
+    entries: ['mlx', 'mlx', 'chat:' + standard, 'mlx'].map(model => ({ model, variant: 'default' }))
+  }
+  const weight = 'Muse-Glimmer-1.5-30B-Uncensored-Q4_K_M.gguf'
+  const siblings = [
+    file('standard/Muse-Glimmer-1.5-30B-Standard-Q4_K_M.gguf'),
+    file('mmproj-Muse-Glimmer-1.5-30B-Uncensored-BF16.gguf'),
+    file(weight)
+  ]
+  const get = async repo => repo === edited ? { sha: head, siblings } : { sha: old, siblings: [file('q4.gguf')] }
+  assert.deepEqual((await syncQuants(input, get, assert.fail)).catalog, input)
+  siblings[2].lfs.sha256 = 'd'.repeat(64)
+  const { catalog: published } = await syncQuants(input, get, assert.fail)
+  assert.equal(published.collections['staff-picks'].entries[3].model, 'chat:' + edited)
+  const card = published.models['chat:' + edited]
+  assert.equal(card.definition.revision, head)
+  assert.deepEqual(card.files.map(f => f.path), [weight])
+  assert.deepEqual((await syncQuants(published, get, assert.fail)).catalog, published)
+})
+
 test('ignores unrelated commits and partial new uploads, rejects unsafe metadata', async () => {
   const pinned = file('q4.gguf')
   for (const [siblings, expectedWarnings] of [
