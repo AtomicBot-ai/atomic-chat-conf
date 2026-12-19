@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { syncQuants } from './sync-recommendation-quants.mjs'
+import { checkGlimmerHeader, syncQuants } from './sync-recommendation-quants.mjs'
 
 const old = 'a'.repeat(40)
 const head = 'b'.repeat(40)
@@ -63,38 +63,47 @@ test('Glimmer 1.5 sync adds weights but waits for vision support before adding p
   input.models.R.definition.model_name = 'AtomicChat/Muse-Glimmer-1.5-30B-GGUF'
   input.models.R.definition.categories = ['general', 'reasoning']
   const get = async () => ({ sha: head, siblings: [file('q4.gguf'), file('q8.gguf'), file('mmproj-BF16.gguf')] })
-  const text = await syncQuants(input, get, assert.fail)
+  const text = await syncQuants(input, get, assert.fail, undefined, async () => true)
   assert.deepEqual(text.catalog.models.R.files.map(f => f.path), ['q4.gguf', 'q8.gguf'])
   text.catalog.models.R.definition.categories.push('vision')
-  const vision = await syncQuants(text.catalog, get, assert.fail)
+  const vision = await syncQuants(text.catalog, get, assert.fail, undefined, async () => true)
   assert.deepEqual(vision.catalog.models.R.files.map(f => f.path), ['q4.gguf', 'q8.gguf', 'mmproj-BF16.gguf'])
 })
 
-test('fourth staff pick waits for distinct Glimmer Uncensored weights and never syncs Standard copies', async () => {
+test('Glimmer Uncensored skips incomplete uploads, standard copies and adapters, then accepts a repaired quant', async () => {
   const standard = 'AtomicChat/Muse-Glimmer-1.5-30B-GGUF'
   const edited = 'AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF'
   const input = structuredClone(catalog)
   input.collections.recommended = { recommendations: [] }
-  input.models['chat:' + standard] = { ...input.models.R, definition: { model_name: standard, revision: old } }
-  input.collections['staff-picks'] = {
-    header: { updated_at: 'before' },
-    entries: ['mlx', 'mlx', 'chat:' + standard, 'mlx'].map(model => ({ model, variant: 'default' }))
-  }
-  const weight = 'Muse-Glimmer-1.5-30B-Uncensored-Q4_K_M.gguf'
+  input.models['chat:' + standard] = input.models.other
+  const prefix = 'Muse-Glimmer-1.5-30B-Uncensored-'
+  const pinned = prefix + 'Q4_K_M.gguf'
+  const next = prefix + 'IQ4_XS.gguf'
+  input.models.R.definition.model_name = edited
+  input.models.R.files = [{ path: pinned, size: 100, sha256: 'a'.repeat(64) }]
   const siblings = [
+    { rfilename: pinned, lfs: { size: 100, sha256: 'a'.repeat(64) } },
     file('standard/Muse-Glimmer-1.5-30B-Standard-Q4_K_M.gguf'),
-    file('mmproj-Muse-Glimmer-1.5-30B-Uncensored-BF16.gguf'),
-    file(weight)
+    file(prefix + 'Q3_K_M.gguf'),
+    { rfilename: prefix + 'LoRA.gguf', lfs: { size: 100, sha256: 'b'.repeat(64) } },
+    { rfilename: next, lfs: { size: 100, sha256: 'd'.repeat(64) } }
   ]
-  const get = async repo => repo === edited ? { sha: head, siblings } : { sha: old, siblings: [file('q4.gguf')] }
-  assert.deepEqual((await syncQuants(input, get, assert.fail)).catalog, input)
-  siblings[2].lfs.sha256 = 'd'.repeat(64)
-  const { catalog: published } = await syncQuants(input, get, assert.fail)
-  assert.equal(published.collections['staff-picks'].entries[3].model, 'chat:' + edited)
-  const card = published.models['chat:' + edited]
-  assert.equal(card.definition.revision, head)
-  assert.deepEqual(card.files.map(f => f.path), [weight])
-  assert.deepEqual((await syncQuants(published, get, assert.fail)).catalog, published)
+  const header = Buffer.alloc(24)
+  const check = (repo, revision, pin) => checkGlimmerHeader(repo, revision, pin, async (url, opts) => {
+    assert.equal(url, `https://huggingface.co/${edited}/resolve/${head}/${next}`)
+    assert.equal(opts.headers.Range, 'bytes=0-23')
+    return new Response(header, { status: 206, headers: { 'Content-Range': 'bytes 0-23/100' } })
+  })
+  const sync = (source) => syncQuants(source, async () => ({ sha: head, siblings }), assert.fail, undefined, check)
+  assert.deepEqual((await sync(input)).catalog, input)
+  header.write('GGUF')
+  header.writeUInt32LE(3, 4)
+  header.writeBigUInt64LE(731n, 8)
+  header.writeBigUInt64LE(41n, 16)
+  siblings.at(-1).lfs.sha256 = 'e'.repeat(64)
+  const { catalog: published } = await sync(input)
+  assert.deepEqual(published.models.R.files.map(f => f.path), [pinned, next])
+  assert.deepEqual((await sync(published)).catalog, published)
 })
 
 test('ignores unrelated commits and partial new uploads, rejects unsafe metadata', async () => {

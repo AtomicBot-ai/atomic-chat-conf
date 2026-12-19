@@ -3,12 +3,11 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { isDeepStrictEqual } from 'node:util'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { COMMIT, projectCollection, validateCatalog } from './model-catalog.mjs'
+import { COMMIT, validateCatalog } from './model-catalog.mjs'
 import { canonicalJSON } from './runtime-descriptor-immutability.mjs'
 import { withoutStrata } from './strata-legacy-catalog.mjs'
 
 const catalogPath = new URL('../../models/catalog.json', import.meta.url)
-const staffPath = new URL('../../models/staff-picks.json', import.meta.url)
 const glimmer = 'AtomicChat/Muse-Glimmer-1.5-30B-GGUF'
 const uncensored = 'AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF'
 const evidencePath = new URL('../fixtures/high-tier-files.json', import.meta.url)
@@ -161,29 +160,30 @@ function uncensoredFiles(upstream, standard) {
   ))
 }
 
-export async function syncQuants(catalog, getMetadata, warn = console.warn, tierEvidence = { models: [] }) {
+// A file can be listed with a valid LFS hash while its GGUF header is still zero-filled.
+export async function checkGlimmerHeader(repo, revision, { path, size }, request = fetch) {
+  const name = path.split('/').map(encodeURIComponent).join('/')
+  const response = await request(`https://huggingface.co/${repo}/resolve/${revision}/${name}`, {
+    headers: { Range: 'bytes=0-23' }, signal: AbortSignal.timeout(30_000)
+  })
+  if (response.status !== 206 || response.headers.get('content-range') !== `bytes 0-23/${size}`) {
+    await response.body?.cancel()
+    throw new Error(`could not verify GGUF range for ${path} (HTTP ${response.status})`)
+  }
+  const header = Buffer.from(await response.arrayBuffer())
+  return header.length === 24 && header.toString('ascii', 0, 4) === 'GGUF' &&
+    header.readUInt32LE(4) === 3 && header.readBigUInt64LE(8) > 0n && header.readBigUInt64LE(16) > 0n
+}
+
+export async function syncQuants(catalog, getMetadata, warn = console.warn, tierEvidence = { models: [] }, checkHeader = checkGlimmerHeader) {
   const updated = structuredClone(catalog)
   const evidence = structuredClone(tierEvidence)
   let refreshed = 0
   let added = 0
   const refs = recommendationRefs(updated.collections)
   const ids = new Set([...refs, ...updated.collections['staff-picks'].entries].map((ref) => ref.model))
-  const staff = updated.collections['staff-picks']
-  const standard = updated.models['chat:' + glimmer]
-  const pending = 'chat:' + uncensored
-  if (staff.entries[2]?.model === 'chat:' + glimmer && !updated.models[pending]) ids.add(pending)
   for (const id of ids) {
-    const firstRelease = id === pending && !updated.models[id]
-    const model = firstRelease ? {
-      kind: 'chat',
-      definition: {
-        model_name: uncensored, title: 'Muse Glimmer 1.5 30B Uncensored',
-        summary: 'Experimental Muse Glimmer 1.5 with edited weights to reduce refusals.',
-        icon: 'meta', format: 'gguf', categories: ['general', 'reasoning', 'coding', 'tools'], order: -20.5
-      },
-      omit_revisions: ['revision'], format: 'gguf',
-      variants: { default: { selection: 'all-required-files' } }, files: []
-    } : updated.models[id]
+    const model = updated.models[id]
     if (model.kind !== 'chat' || model.format !== 'gguf') continue
     // Maya staff picks share their qualified file plan. Generic discovery drops DSpark
     // and would add unqualified Engram variants to the same card.
@@ -192,10 +192,17 @@ export async function syncQuants(catalog, getMetadata, warn = console.warn, tier
     try {
       const metadata = await getMetadata(repo)
       let upstream = filesByPath(metadata)
-      if (repo === uncensored) {
-        upstream = uncensoredFiles(upstream, standard)
-        if (firstRelease && ![...upstream.keys()].some(path => isWeightOrProjector(path) && !/mmproj/i.test(path)))
-          continue
+      if (repo === uncensored) upstream = uncensoredFiles(upstream, updated.models['chat:' + glimmer])
+      if (repo === glimmer || repo === uncensored) {
+        const previous = new Map(model.files.map(f => [f.path, f]))
+        for (const [path, file] of upstream) {
+          if (!isWeightOrProjector(path) || /mmproj/i.test(path) || samePin(previous.get(path), file.lfs)) continue
+          const pin = filePin(path, upstream)
+          if (await checkHeader(repo, metadata.sha, pin)) continue
+          if (previous.has(path)) throw new Error(`invalid GGUF replacement for ${path}`)
+          console.log(`${repo}: waiting for a valid GGUF header for ${path}`)
+          upstream.delete(path)
+        }
       }
       const files = discoverFiles(model, upstream)
       if (isDeepStrictEqual(files, model.files)) continue
@@ -235,13 +242,6 @@ export async function syncQuants(catalog, getMetadata, warn = console.warn, tier
       added += files.filter((file) => !oldFiles.has(file.path)).length
       model.files = files
       model.definition.revision = metadata.sha
-      if (firstRelease) {
-        const { author, downloads, likes, tags, pipeline_tag, createdAt, lastModified } = metadata
-        model.metadata = { author, downloads, likes, tags, pipeline_tag, createdAt, lastModified }
-        updated.models[id] = model
-        staff.entries.splice(3, 0, { model: id, variant: 'default' })
-        staff.header.updated_at = new Date().toISOString()
-      }
       refreshed++
       console.log(`${repo}: refreshed ${files.length} GGUF file(s) at ${metadata.sha}`)
     } catch (error) {
@@ -280,10 +280,6 @@ async function main() {
   if (refreshed) {
     validateCatalog(catalog)
     snapshot.catalog_without_strata_sha256 = digest(catalog)
-    if (!isDeepStrictEqual(before.collections['staff-picks'], catalog.collections['staff-picks'])) {
-      write(staffPath, projectCollection(catalog, 'staff-picks'))
-      snapshot.legacy_files['models/staff-picks.json'] = createHash('sha256').update(readFileSync(staffPath)).digest('hex')
-    }
     write(catalogPath, catalog)
     write(snapshotPath, snapshot)
     if (!isDeepStrictEqual(evidence, beforeEvidence)) write(evidencePath, evidence)

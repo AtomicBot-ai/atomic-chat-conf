@@ -204,10 +204,9 @@ test('all legacy payload bytes match the pre-FLM git baseline', () => {
       assert.ok(Date.parse(current.updated_at) > Date.parse(baseline.updated_at))
       if (name === 'recommended') assert.deepEqual(Object.keys(current.tiers), Object.keys(baseline.tiers))
       else {
-        const [uncensored, qwen, glimmer] = current.picks
-        const glimmerEdited = current.picks.find(p => p.model_name === 'AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF')
-        const [deepseek, edited, inkling] = current.picks.slice(glimmerEdited ? 4 : 3)
-        if (glimmerEdited) assert.equal(current.picks[3], glimmerEdited)
+        const [uncensored, qwen, glimmer, glimmerEdited, deepseek, edited, inkling] = current.picks
+        assert.equal(glimmerEdited.model_name, 'AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF')
+        assert.equal(glimmerEdited.platforms, undefined)
         assert.equal(uncensored.model_name, 'AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF')
         assert.equal(qwen.model_name, 'AtomicChat/Qwen4-35B-A3B-GGUF')
         assert.equal(glimmer.model_name, 'AtomicChat/Muse-Glimmer-1.5-30B-GGUF')
@@ -223,8 +222,7 @@ test('all legacy payload bytes match the pre-FLM git baseline', () => {
           const picks = current.picks
             .filter(p => p.format === 'gguf' && p.active !== false && (!p.platforms || p.platforms.includes(os)))
             .sort((a, b) => a.order - b.order)
-          const expected = [uncensored, qwen, glimmer]
-          if (glimmerEdited) expected.push(glimmerEdited)
+          const expected = [uncensored, qwen, glimmer, glimmerEdited]
           if (os !== 'macos') expected.push(deepseek, edited)
           expected.push(inkling)
           assert.deepEqual(picks.slice(0, expected.length), expected)

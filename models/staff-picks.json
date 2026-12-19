@@ -1,7 +1,7 @@
 {
   "$schema": "./schema.staff-picks.json",
   "schema_version": 1,
-  "updated_at": "2026-12-18T23:22:26.500Z",
+  "updated_at": "2026-12-19T00:24:08.075Z",
   "picks": [
     {
       "model_name": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
@@ -41,6 +41,20 @@
         "tools"
       ],
       "order": -21
+    },
+    {
+      "model_name": "AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF",
+      "title": "Muse Glimmer 1.5 30B Uncensored",
+      "summary": "Experimental Muse Glimmer 1.5 with edited weights to reduce refusals.",
+      "icon": "meta",
+      "format": "gguf",
+      "categories": [
+        "general",
+        "reasoning",
+        "coding",
+        "tools"
+      ],
+      "order": -20.5
     },
     {
       "model_name": "AtomicChat/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF",
