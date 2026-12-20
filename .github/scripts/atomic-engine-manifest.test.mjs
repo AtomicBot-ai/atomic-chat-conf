@@ -347,6 +347,32 @@ test('prepares adapter 3 from r5 and refuses missing CUDA workers or companion p
   assert.throws(() => prepareAtomicEngine(index, revision, catalog, previous), /mismatched release asset/)
 })
 
+test('r10 changes only the Windows archive and preserves all targets for the next full build', () => {
+  const r9 = releases.find((r) => r.tag === 'atomic-v0.1.66-r9')
+  const tag = 'atomic-v0.1.66-r10'
+  const r10 = releases.find((r) => r.tag === tag)
+  const windows = r9.variants.find((v) => v.target === 'windows-x86_64-cuda13')
+  const engine = r10.variants[0].engine
+  assert.equal(engine.name, windows.engine.name)
+  assert.notEqual(engine.sha256, windows.engine.sha256)
+  assert.deepEqual(r10, { ...r9, tag, variants: [{ ...windows, engine }] })
+
+  const revision = 'a'.repeat(40)
+  const next = prepareAtomicEngine({
+    schema_version: 1,
+    tag: 'atomic-v0.1.66-r11',
+    artifacts: r9.variants.map((v) => ({
+      target: v.target,
+      engine_version: '0.1.66',
+      source_revision: revision,
+      filename: v.engine.name,
+      executable_paths: [v.executable, v.maya_executable].filter(Boolean),
+      ...pin(v.engine),
+    })),
+  }, revision, catalog, { releases: [r10, r9] })
+  assert.deepEqual(next.variants.map((v) => v.target), r9.variants.map((v) => v.target))
+})
+
 test('r9 adds Linux SM 8.6 and 8.9 while retaining the r8 archives and model support', () => {
   const r8 = releases.find((r) => r.tag === 'atomic-v0.1.66-r8')
   const tag = 'atomic-v0.1.66-r9'

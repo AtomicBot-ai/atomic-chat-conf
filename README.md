@@ -3570,7 +3570,7 @@ argv with separate `{weights}` and `{context}` arguments. The core adds
 For a compatible CLI, prepare a candidate with
 `node .github/scripts/prepare-atomic-engine.mjs /path/to/manifest.json <tag-commit>`.
 Use the index from the engine release. The command prints a candidate for the
-targets of the newest published release. It copies `gpu_architectures` and
+targets of the newest full release. It copies `gpu_architectures` and
 `minimum_driver` for each target from that release. Compare each generated variant with the
 last production release and the qualification results for the new archive.
 
@@ -3579,6 +3579,12 @@ last production release and the qualification results for the new archive.
 | `macos-arm64-metal` | `apple-gpu` | — |
 | `windows-x86_64-cuda13` | `sm_86`, `sm_89`, `sm_120` | `580.65` |
 | `linux-x86_64-cuda13` | `sm_86`, `sm_89`, `sm_120` | `580.65` |
+
+Revision r10 updates Windows CUDA only. It rechecks available memory when
+KV cache growth is refused just after the expert cache shrinks. All Windows
+launch options, GPU requirements and model pins carry over from r9.
+Linux and macOS clients still select r9. The next full candidate uses r9
+as its template so it includes all three targets.
 
 Revision r9 reuses the r8 archives. It adds Linux support for SM 8.6 and 8.9.
 Core downloads by tag, so publish the same three archives under r9 before

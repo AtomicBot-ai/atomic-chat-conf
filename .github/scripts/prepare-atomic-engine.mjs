@@ -110,8 +110,8 @@ export function prepareAtomicEngine(index, revision, catalog, previous) {
   )
     throw new Error('Expected a new stable release index and its tag commit')
 
-  // Production publishes the newest qualified support matrix first.
-  const template = previous.releases[0]
+  // The Windows-only r10 hotfix keeps r9's support matrix. Seed the next full build from r9.
+  const template = previous.releases.find((r) => r.tag !== 'atomic-v0.1.66-r10')
   if (!template) throw new Error('Missing published Atomic Engine release template')
   const pins = catalogQuants(catalog)
   const maya = template.adapter_version === 3 ||
