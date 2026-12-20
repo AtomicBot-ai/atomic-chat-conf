@@ -3574,11 +3574,15 @@ targets of the newest published release. It copies `gpu_architectures` and
 `minimum_driver` for each target from that release. Compare each generated variant with the
 last production release and the qualification results for the new archive.
 
-| Target | Architectures in r7 | Minimum CUDA driver in r7 |
+| Target | Architectures in r9 | Minimum CUDA driver in r9 |
 | --- | --- | --- |
 | `macos-arm64-metal` | `apple-gpu` | — |
 | `windows-x86_64-cuda13` | `sm_86`, `sm_89`, `sm_120` | `580.65` |
-| `linux-x86_64-cuda13` | `sm_120` | `580.65` |
+| `linux-x86_64-cuda13` | `sm_86`, `sm_89`, `sm_120` | `580.65` |
+
+Revision r9 reuses the r8 archives. It adds Linux support for SM 8.6 and 8.9.
+Core downloads by tag, so publish the same three archives under r9 before
+rolling out the manifest. Keep the r8 record unchanged for cached clients.
 
 Keep the Uncensored `AD-Q4_K_M` file from the Atomic Engine Hub card in each
 successor's quant list. Verify its weight pins and native load on the target

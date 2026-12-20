@@ -347,6 +347,21 @@ test('prepares adapter 3 from r5 and refuses missing CUDA workers or companion p
   assert.throws(() => prepareAtomicEngine(index, revision, catalog, previous), /mismatched release asset/)
 })
 
+test('r9 adds Linux SM 8.6 and 8.9 while retaining the r8 archives and model support', () => {
+  const r8 = releases.find((r) => r.tag === 'atomic-v0.1.66-r8')
+  const tag = 'atomic-v0.1.66-r9'
+  const expected = structuredClone(r8)
+  expected.tag = tag
+  const linux = expected.variants.find((v) => v.target === 'linux-x86_64-cuda13')
+  assert.deepEqual(linux.gpu_architectures, ['sm_120'])
+  linux.gpu_architectures = ['sm_86', 'sm_89', 'sm_120']
+  assert.deepEqual(releases.find((r) => r.tag === tag), expected)
+  assert.deepEqual(
+    extra_weight_layouts.filter((l) => l.tag === tag),
+    extra_weight_layouts.filter((l) => l.tag === r8.tag).map((l) => ({ ...l, tag }))
+  )
+})
+
 test('r8 selects Auto 3 only for CUDA drafting and adds the twelve standalone RCO weights', () => {
   const tag = 'atomic-v0.1.66-r8'
   const r7 = releases.find((r) => r.tag === 'atomic-v0.1.66-r7')
