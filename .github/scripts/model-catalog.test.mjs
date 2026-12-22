@@ -85,12 +85,14 @@ test('the explicit updater obtains sizes and content hashes at the selected comm
   const model = original.models[id]
   const repo = model.definition.model_name
   const revision = 'b'.repeat(40)
+  const lastModified = '2026-10-29T13:56:50.000Z'
   model.files = [{ path: 'config.json', size: 3, sha256: 'f'.repeat(64) }]
   const request = async url => String(url).includes('/api/models/')
-    ? Response.json({ sha: revision, siblings: [{ rfilename: 'config.json', size: 2 }] })
+    ? Response.json({ sha: revision, lastModified, siblings: [{ rfilename: 'config.json', size: 2 }] })
     : new Response('{}')
   const updated = await refreshCatalogSource(original, id, repo, revision, { fetch: request, now: () => new Date('2026-11-01T00:00:00Z') })
   assert.equal(updated.models[id].definition.revision, revision)
+  assert.deepEqual(updated.models[id].metadata, { ...model.metadata, lastModified })
   assert.equal(updated.models[id].files[0].size, 2)
   assert.equal(updated.models[id].files[0].sha256, createHash('sha256').update('{}').digest('hex'))
   assert.equal(updated.collections['staff-picks'].header.updated_at, updated.updated_at)

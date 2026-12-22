@@ -9,6 +9,17 @@ export const COLLECTION_FIELDS = {
 export const COMMIT = /^[0-9a-f]{40}$/
 const record = value => value !== null && typeof value === 'object' && !Array.isArray(value)
 
+// Hub shows the date of the selected HF commit, even when main has moved on.
+export function updateChatLastModified(model, { sha, lastModified }) {
+  if (model.kind !== 'chat' || model.definition.revision !== sha ||
+      typeof lastModified !== 'string' || !Number.isFinite(Date.parse(lastModified))) return false
+  const date = new Date(lastModified).toISOString()
+  if (model.metadata?.lastModified === date) return false
+  model.metadata ??= {}
+  model.metadata.lastModified = date
+  return true
+}
+
 export function validateCatalog(catalog, options) {
   if (!record(catalog) || catalog.schema_version !== 1 || !record(catalog.models) || !record(catalog.collections)) {
     throw new Error('Invalid Atomic Chat model catalog version or structure')

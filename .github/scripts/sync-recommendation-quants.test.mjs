@@ -4,12 +4,14 @@ import { checkGlimmerHeader, syncQuants } from './sync-recommendation-quants.mjs
 
 const old = 'a'.repeat(40)
 const head = 'b'.repeat(40)
+const lastModified = '2026-12-21T13:56:50.000Z'
 const hash = 'c'.repeat(64)
 const file = (path) => ({ rfilename: path, lfs: { size: 100, sha256: hash } })
 const model = {
   kind: 'chat',
   format: 'gguf',
   definition: { model_name: 'owner/R', revision: old },
+  metadata: { lastModified: '2026-12-19T00:22:18.000Z', likes: 18 },
   variants: { recommended: { quant: 'Q4_K_M' }, engine: { files: ['q4.gguf'] } },
   files: [{ path: 'q4.gguf', size: 100, sha256: hash, model_id: 'owner/legacy', lazy_tensor_bytes: 20 }]
 }
@@ -35,12 +37,13 @@ test('syncs only selected GGUF models once, preserving choices and pinned file e
   const requested = []
   const get = async (repo) => {
     requested.push(repo)
-    return { sha: head, siblings }
+    return { sha: head, siblings, lastModified }
   }
   const result = await syncQuants(catalog, get, assert.fail)
   assert.deepEqual(requested, ['owner/R'])
   assert.equal(result.added, 3)
   assert.equal(result.catalog.models.R.definition.revision, head)
+  assert.deepEqual(result.catalog.models.R.metadata, { lastModified, likes: 18 })
   assert.deepEqual(result.catalog.models.R.files, [
     ...model.files,
     ...[...shards, file('mmproj-F16.gguf')].map((f) => ({
@@ -56,6 +59,21 @@ test('syncs only selected GGUF models once, preserving choices and pinned file e
   const again = await syncQuants(result.catalog, get, assert.fail)
   assert.equal(again.added, 0)
   assert.deepEqual(again.catalog, result.catalog)
+})
+
+test('repairs a stale Hub date only for the pinned commit, without changing files', async () => {
+  const sync = (input, sha, date) => syncQuants(input, async () => ({
+    sha, lastModified: date, siblings: [file('q4.gguf')]
+  }), assert.fail)
+  for (const [sha, date] of [[head, lastModified], [old, undefined], [old, 'invalid']]) {
+    assert.deepEqual((await sync(catalog, sha, date)).catalog, catalog)
+  }
+  const result = await sync(catalog, old, lastModified)
+  assert.equal(result.refreshed, 1)
+  assert.equal(result.added, 0)
+  assert.notEqual(result.catalog.updated_at, catalog.updated_at)
+  assert.deepEqual(result.catalog.models.R, { ...model, metadata: { lastModified, likes: 18 } })
+  assert.equal((await sync(result.catalog, old, lastModified)).refreshed, 0)
 })
 
 test('Glimmer 1.5 sync adds weights but waits for vision support before adding projectors', async () => {
@@ -189,7 +207,7 @@ test('a replaced Atomic Engine weight retains the verified release pin while ano
       return { sha: old, siblings: [file('q4.gguf')] }
     }
     const siblings = repo === 'owner/R' ? [file('replacement.gguf')] : [file('q4.gguf'), file('new.gguf')]
-    return { sha: head, siblings }
+    return { sha: head, siblings, lastModified }
   }
   const result = await syncQuants(input, get, assert.fail)
   assert.deepEqual(result.catalog.models.R, model)
