@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { isDeepStrictEqual } from 'node:util'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { COMMIT, validateCatalog } from './model-catalog.mjs'
+import { COMMIT, updateChatLastModified, validateCatalog } from './model-catalog.mjs'
 import { canonicalJSON } from './runtime-descriptor-immutability.mjs'
 import { withoutStrata } from './strata-legacy-catalog.mjs'
 
@@ -205,7 +205,10 @@ export async function syncQuants(catalog, getMetadata, warn = console.warn, tier
         }
       }
       const files = discoverFiles(model, upstream)
-      if (isDeepStrictEqual(files, model.files)) continue
+      if (isDeepStrictEqual(files, model.files)) {
+        if (updateChatLastModified(model, metadata)) refreshed++
+        continue
+      }
       // An explicitly qualified selection must remain byte-identical. The normal
       // Qwen4 Hub cards have independent revisions from the Atomic Engine cards.
       const qualifiedPaths = ['atomic-engine-models', 'atomic-engine-discovery'].flatMap((name) =>
@@ -242,6 +245,7 @@ export async function syncQuants(catalog, getMetadata, warn = console.warn, tier
       added += files.filter((file) => !oldFiles.has(file.path)).length
       model.files = files
       model.definition.revision = metadata.sha
+      updateChatLastModified(model, metadata)
       refreshed++
       console.log(`${repo}: refreshed ${files.length} GGUF file(s) at ${metadata.sha}`)
     } catch (error) {

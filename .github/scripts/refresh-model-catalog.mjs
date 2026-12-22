@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { createHash } from 'node:crypto'
-import { COMMIT, validateCatalog } from './model-catalog.mjs'
+import { COMMIT, updateChatLastModified, validateCatalog } from './model-catalog.mjs'
 
 export async function refreshCatalogSource(input, id, repo, revision, { fetch: request = fetch, now = () => new Date() } = {}) {
 if (!id || !repo || !COMMIT.test(revision ?? '')) throw new Error('Use a model id, owner/repo and full commit SHA')
@@ -54,6 +54,7 @@ await visit(model.definition)
 await visit(model.variants, model.definition.repo === repo)
 await visit(model.files, (model.definition.repo ?? model.definition.model_name) === repo)
 if (!changed) throw new Error(`${id} does not reference ${repo}`)
+if (model.definition.model_name === repo) updateChatLastModified(model, metadata)
 catalog.updated_at = now().toISOString()
 const refers = value => !!value && typeof value === 'object' && (value.model === id || Object.values(value).some(refers))
 for (const collection of Object.values(catalog.collections)) if (refers(collection)) collection.header.updated_at = catalog.updated_at
