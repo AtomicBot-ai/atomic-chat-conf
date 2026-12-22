@@ -1,7 +1,7 @@
 {
   "$schema": "./llamacpp-upstream-releases-schema.json",
   "schema_version": 1,
-  "updated_at": "2026-12-22T06:30:45Z",
+  "updated_at": "2026-12-22T06:45:52Z",
   "upstream_repo": "ggml-org/llama.cpp",
   "download_base": "https://github.com/AtomicBot-ai/atomic-chat-conf/releases/download",
   "releases": [
@@ -16,213 +16,102 @@
           "name": "llama-b13597-bin-macos-arm64.tar.gz",
           "sha256": "7d05f1461cd9a27ec0ac95d8b7e2056f2a0b69f8fbbb801a74064fbfc24363e9",
           "size": 17915619,
-          "validation": "candidate"
+          "validation": "approved"
         },
         {
           "name": "llama-b13597-bin-ubuntu-arm64.tar.gz",
           "sha256": "a4e8c22931fdd87fcc7b726be1a3a68105f482279c33df319bf70dbc49a8aa4a",
           "size": 20220658,
-          "validation": "candidate"
+          "validation": "approved"
         },
         {
           "name": "llama-b13597-bin-ubuntu-cuda-12.8-x64.tar.gz",
           "sha256": "0cb679f32be951cf3778ae05bcf9dc86129203de52454c26c42ce8fea7a59cac",
           "size": 253985999,
-          "validation": "candidate"
+          "validation": "approved"
         },
         {
           "name": "llama-b13597-bin-ubuntu-cuda-13.5-arm64.tar.gz",
           "sha256": "26ce2d7580ff593d32876bc5e74227da918cf6b908d199bc30a495914c49e23a",
           "size": 233025695,
-          "validation": "candidate"
+          "validation": "approved"
         },
         {
           "name": "llama-b13597-bin-ubuntu-cuda-13.5-x64.tar.gz",
           "sha256": "ad7b395c931782c7b84d7f8d33f18bf198e310a2da20d1f5e12b0a61c709c0c2",
           "size": 237841707,
-          "validation": "candidate"
+          "validation": "approved"
         },
         {
           "name": "llama-b13597-bin-ubuntu-vulkan-arm64.tar.gz",
           "sha256": "0edd94259bb22cf3475170b1e67263fa153e1d792396841c9a851a89620ebbd2",
           "size": 24885415,
-          "validation": "candidate"
+          "validation": "approved"
         },
         {
           "name": "llama-b13597-bin-ubuntu-vulkan-x64.tar.gz",
           "sha256": "f5119c920bc32c7be7b5ff0e56a8bc7df738ccb40132d96f0792a73edbd6bc6e",
           "size": 29466023,
-          "validation": "candidate"
+          "validation": "approved"
         },
         {
           "name": "llama-b13597-bin-ubuntu-x64.tar.gz",
           "sha256": "293962eee48528f6db337469c03056ab02c59c910e8951a18ba9022d304470d5",
           "size": 24794785,
-          "validation": "candidate"
+          "validation": "approved"
         },
         {
           "name": "llama-b13597-bin-win-cpu-arm64.zip",
           "sha256": "f8903989dc2882709f645206ea4d451d6f4791e75c886caa5f4f4acc9c617dc9",
           "size": 12278108,
-          "validation": "candidate"
+          "validation": "approved"
         },
         {
           "name": "llama-b13597-bin-win-cpu-x64.zip",
           "sha256": "e773b88c013fadd5106366477e2ed3e2b2fb706a1506b3897ca47e4bf5fdc744",
           "size": 20222018,
-          "validation": "candidate"
+          "validation": "approved"
         },
         {
           "name": "llama-b13597-bin-win-cuda-12.4-x64.zip",
           "sha256": "c1630a4f993b689c84379bd34c919ecc17ac6547f976f51ecfc8eb13d8d6bf04",
           "size": 399309140,
-          "validation": "candidate"
+          "validation": "approved"
         },
         {
           "name": "llama-b13597-bin-win-cuda-13.5-arm64.zip",
           "sha256": "5e56de4441b8ede28dbfeb5d75efe9c939a8bb636b78d07bcb44590547f87b2f",
           "size": 223212561,
-          "validation": "candidate"
+          "validation": "approved"
         },
         {
           "name": "llama-b13597-bin-win-cuda-13.5-x64.zip",
           "sha256": "804a00a7caf430d246ef1427c856a034f0ccbe3697198bddbeb22bac88895b3a",
           "size": 231458477,
-          "validation": "candidate"
+          "validation": "approved"
         },
         {
           "name": "llama-b13597-bin-win-opencl-adreno-arm64.zip",
           "sha256": "dbb0b2cdbf4c2d2732abfef4371fb7a6682397c0759e7ee4c18ed26d45c0b795",
           "size": 13218392,
-          "validation": "candidate"
+          "validation": "approved"
         },
         {
           "name": "llama-b13597-bin-win-rocm-10.0-x64.zip",
           "sha256": "c18bad9ec8ec00484dafb81d0ac2965eda2cbcce6a847a90793818dc64d4a835",
           "size": 452188396,
-          "validation": "candidate"
+          "validation": "approved"
         },
         {
           "name": "llama-b13597-bin-win-vulkan-arm64.zip",
           "sha256": "d8d54fcdc3fc3dcc57f27d98d012e4288555c13e8562b110121963e6352ca571",
           "size": 16577547,
-          "validation": "candidate"
+          "validation": "approved"
         },
         {
           "name": "llama-b13597-bin-win-vulkan-x64.zip",
           "sha256": "e376ab4734dacaa00e238dbb9e57b42903b4f4e89b24a5abbd5e5a042867f8fe",
           "size": 22751341,
-          "validation": "candidate"
-        }
-      ]
-    },
-    {
-      "tag": "b13494",
-      "commit": "22089e2be17c78565b3a63f3d3a2285ff008f83e",
-      "published_at": "2026-12-19T02:29:50Z",
-      "min_core_version": "0.26.7",
-      "notes_url": "https://github.com/ggml-org/llama.cpp/releases/tag/b13494",
-      "assets": [
-        {
-          "name": "llama-b13494-bin-macos-arm64.tar.gz",
-          "sha256": "3d2162f837a00f05387695e905588f06fbf8720721644609668f2b4dbd0c80c1",
-          "size": 17869447,
-          "validation": "approved"
-        },
-        {
-          "name": "llama-b13494-bin-ubuntu-arm64.tar.gz",
-          "sha256": "179c2aaeb235d3831b5f15a227c6a8adefcece5e9a95059697d8b1503719ce4e",
-          "size": 20201873,
-          "validation": "approved"
-        },
-        {
-          "name": "llama-b13494-bin-ubuntu-cuda-12.8-x64.tar.gz",
-          "sha256": "61188948e25ae88fb22334c82de41ef35598121f562ccccae15a93f0f92a5b4f",
-          "size": 253896585,
-          "validation": "approved"
-        },
-        {
-          "name": "llama-b13494-bin-ubuntu-cuda-13.5-arm64.tar.gz",
-          "sha256": "be49e03709879d92e2ef76b22827f6b50f8af7df2c32cf051499a36a93ae4b90",
-          "size": 233269276,
-          "validation": "approved"
-        },
-        {
-          "name": "llama-b13494-bin-ubuntu-cuda-13.5-x64.tar.gz",
-          "sha256": "24f9759b71a07a7e4b3a1f410a58f224202a06fddb6de5d69bed42dd1464fa52",
-          "size": 238046326,
-          "validation": "approved"
-        },
-        {
-          "name": "llama-b13494-bin-ubuntu-vulkan-arm64.tar.gz",
-          "sha256": "52319e4a8e89c91e90c314a7c5daac521d016ef74fb9172c6470ccd6a94c00ec",
-          "size": 24749739,
-          "validation": "approved"
-        },
-        {
-          "name": "llama-b13494-bin-ubuntu-vulkan-x64.tar.gz",
-          "sha256": "02f80114263ec5af6f4f63a2d981d592a878aba49e28a331ba198afcb650f2a2",
-          "size": 29358883,
-          "validation": "approved"
-        },
-        {
-          "name": "llama-b13494-bin-ubuntu-x64.tar.gz",
-          "sha256": "915b07b75f909bde5609a7632738b19c3beff3f802b0af9cf014d39669248cb1",
-          "size": 24789697,
-          "validation": "approved"
-        },
-        {
-          "name": "llama-b13494-bin-win-cpu-arm64.zip",
-          "sha256": "45fdd206b36ca027cb73e9744de87c008ecbdf34c9f8e44a755511b49112c171",
-          "size": 12234864,
-          "validation": "approved"
-        },
-        {
-          "name": "llama-b13494-bin-win-cpu-x64.zip",
-          "sha256": "463ebfa729a7b5b249f155fb0347fe2c8dc89c9aea5dfafa6f9f99db3cf64c1e",
-          "size": 20175013,
-          "validation": "approved"
-        },
-        {
-          "name": "llama-b13494-bin-win-cuda-12.4-x64.zip",
-          "sha256": "23d2b1b4aacbaef05d877117708824853b4aaa0fb19e749e0d5518c6ad8a3191",
-          "size": 399155186,
-          "validation": "approved"
-        },
-        {
-          "name": "llama-b13494-bin-win-cuda-13.5-arm64.zip",
-          "sha256": "63e247ff32cd069da810100a0436881423907a17d98916f03e440f7dc4cddb7a",
-          "size": 223535444,
-          "validation": "approved"
-        },
-        {
-          "name": "llama-b13494-bin-win-cuda-13.5-x64.zip",
-          "sha256": "b258223f33a2257181bc296feaced12f456615ad91beee3411ac6c1b78d39906",
-          "size": 231749667,
-          "validation": "approved"
-        },
-        {
-          "name": "llama-b13494-bin-win-opencl-adreno-arm64.zip",
-          "sha256": "c06476acc9c3b22baeaff2509d9c066f1dcaf46ea7e823903ab7c481dbeadd77",
-          "size": 13058666,
-          "validation": "approved"
-        },
-        {
-          "name": "llama-b13494-bin-win-rocm-10.0-x64.zip",
-          "sha256": "cf4711e4dbb3e4f7f424ea7cc212f2177018620109e8a93e0810ca739a8ba66e",
-          "size": 451298618,
-          "validation": "approved"
-        },
-        {
-          "name": "llama-b13494-bin-win-vulkan-arm64.zip",
-          "sha256": "c157adabe328a4965f405c9e0407b8cd69b8473bf0b574e5b996e97799efa53e",
-          "size": 15535050,
-          "validation": "approved"
-        },
-        {
-          "name": "llama-b13494-bin-win-vulkan-x64.zip",
-          "sha256": "59ec0ca0a4ae2b9a7a88386c205a7a79d077b97a4223813e7a7c90f7bf814cd6",
-          "size": 22645402,
           "validation": "approved"
         }
       ]
