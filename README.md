@@ -3477,7 +3477,8 @@ For offline schema tests, set `AJV_CLI` to an installed
 
 ### Atomic Engine
 
-The Hub collection `atomic-engine-models` references exact GGUF files on the Qwen4 and DeepSeek V4.1 Flash 1214 cards.
+The Hub collection `atomic-engine-models` references exact GGUF files on the Qwen4,
+DeepSeek V4.1 Flash 1214 and NemoChonk Nano cards.
 The release manifest lists the quants qualified for each target. Base and
 Uncensored models use distinct model IDs because some shards are byte-identical.
 The Hub filter takes its other GGUF choices from the `strata-poly` families
@@ -3580,10 +3581,23 @@ last production release and the qualification results for the new archive.
 | `windows-x86_64-cuda13` | `sm_86`, `sm_89`, `sm_120` | `580.65` |
 | `linux-x86_64-cuda13` | `sm_86`, `sm_89`, `sm_120` | `580.65` |
 
+Revision r12 uses adapter 4. On Linux and Windows CUDA 13 it adds
+NemoChonk Nano Preview text chat with reasoning. The Hub lists Q4_K_M
+as one choice with two ordered shards and IQ2_M as a single file.
+Keep the optional `dflash2/model.safetensors` pin on each Nano quant.
+Core verifies an existing local file before allowing the worker to use it.
+The variant-level draft still belongs to Qwen4.
+
+The Nano GGUF window is 1,048,576 tokens including the answer. Auto can
+select a shorter window to fit memory. Use the worker's `READY` value for
+the active session. Check both weights on each CUDA target before promotion.
+Record the actual window and check retrieval separately from allocation.
+Clients without adapter 4 continue to select their previous release.
+
 Revision r10 updates Windows CUDA only. It rechecks available memory when
 KV cache growth is refused just after the expert cache shrinks. All Windows
 launch options, GPU requirements and model pins carry over from r9.
-Linux and macOS clients still select r9. The next full candidate uses r9
+Linux and macOS clients still select r9. The r12 candidate uses r9
 as its template so it includes all three targets.
 
 Revision r9 reuses the r8 archives. It adds Linux support for SM 8.6 and 8.9.
