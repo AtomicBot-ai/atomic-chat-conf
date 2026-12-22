@@ -7,6 +7,7 @@ const json = (path) => JSON.parse(readFileSync(new URL('../../' + path, import.m
 const repo = 'AtomicChat/Qwen4-35B-A3B-GGUF'
 const uncensored = 'AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF'
 const rco = 'AtomicChat/Qwen4-35B-A3B-Uncensored-GSQ-RCO-GGUF'
+const nano = 'AtomicChat/NemoChonk-Nano-95B-A7B-GGUF'
 const deepseek = [
   'AtomicChat/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF',
   'AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF',
@@ -183,7 +184,7 @@ test('prepares r2-compatible launch options and complete quant pins from matchin
 })
 
 test('discovery weights have immutable downloads and grant no release eligibility', () => {
-  assert.deepEqual([...allowed.keys()], [rco, repo, uncensored, ...deepseek].map((id) => 'chat:' + id))
+  assert.deepEqual([...allowed.keys()], [rco, repo, uncensored, ...deepseek, nano].map((id) => 'chat:' + id))
   const entries = catalog.collections['atomic-engine-discovery'].entries
   for (const { model, variant } of entries) {
     const card = catalog.models[model]
@@ -441,4 +442,52 @@ test('r8 selects Auto 3 only for CUDA drafting and adds the twelve standalone RC
       assert.equal(v.quants.some((q) => q.runtime === 'maya-ds4'), cuda)
     }
   }
+})
+
+test('r12 reproduces the CUDA-only Nano pins without changing other model selections', () => {
+  const tag = 'atomic-v0.1.66-r12'
+  const release = releases.find((r) => r.tag === tag)
+  const base = releases.find((r) => r.tag === 'atomic-v0.1.66-r9')
+  const revision = 'f264bca2db8f8815c7d4b79930e26cc713561256'
+  const index = {
+    schema_version: 1, tag,
+    artifacts: release.variants.map((v) => ({
+      target: v.target, engine_version: '0.1.66', source_revision: revision,
+      filename: v.engine.name, executable_paths: [v.executable, v.maya_executable].filter(Boolean),
+      ...pin(v.engine),
+    })),
+  }
+  const previous = { releases: releases.slice(releases.indexOf(release) + 1) }
+  assert.deepEqual(prepareAtomicEngine(index, revision, catalog, previous), release)
+  assert.equal(release.adapter_version, 4)
+  assert.equal(release.minimum_core_version, '0.26.8')
+  const card = catalog.models['chat:' + nano]
+  assert.equal(card.definition.revision, '2c976a2ae843a4847bb681f62ece2e378c495f6e')
+  for (const v of release.variants) {
+    const prior = base.variants.find((p) => p.target === v.target)
+    const other = v.quants.filter((q) => q.runtime !== 'nemochonk')
+    assert.deepEqual({ ...v, engine: prior.engine, quants: other }, prior)
+    const models = v.quants.filter((q) => q.runtime === 'nemochonk')
+    if (!v.target.endsWith('-cuda13')) {
+      assert.deepEqual(models, [])
+      continue
+    }
+    assert.deepEqual(models.map((q) => q.model_id), ['Q4_K_M', 'IQ2_M'].map((suffix) =>
+      'AtomicChat/NemoChonk-Nano-95B-A7B-Preview-' + suffix))
+    assert.deepEqual(models.map((q) => q.weights.length), [2, 1])
+    for (const q of models) {
+      assert.equal(q.model_repo, nano)
+      assert.equal(q.context_length, 1048576)
+      assert.deepEqual([q.reasoning, q.tools, q.mtp], [true, false, false])
+      assert.deepEqual(q.dflash2, {
+        size: 1843449008, sha256: '7c0a4ac72bc969c3dcef2f78ad68e23997580f71423c361c5f7cb50af8c071e1',
+      })
+    }
+  }
+  const broken = structuredClone(catalog)
+  const selection = broken.models['chat:' + nano].variants['atomic-engine']
+  delete selection.dflash2
+  assert.throws(() => catalogQuants(broken), /Invalid Nano selection/)
+  selection.files.shift()
+  assert.throws(() => catalogQuants(broken), /Incomplete shard set/)
 })

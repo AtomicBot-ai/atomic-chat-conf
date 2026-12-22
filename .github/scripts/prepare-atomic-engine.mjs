@@ -41,7 +41,8 @@ export function catalogQuants(catalog) {
     const selection = card?.variants?.[variant]
     const paths = selection?.files
     const maya = selection?.runtime === 'maya-ds4'
-    if (selection?.runtime !== undefined && !maya) throw new Error('Unknown runtime for ' + model)
+    const nano = selection?.runtime === 'nemochonk'
+    if (selection?.runtime !== undefined && !maya && !nano) throw new Error('Unknown runtime for ' + model)
     if (!model.startsWith('chat:') || card?.format !== 'gguf' || !paths?.length)
       throw new Error('Invalid Atomic Engine catalog variant: ' + model)
     const ids = new Set()
@@ -69,6 +70,23 @@ export function catalogQuants(catalog) {
         model_repo: model.slice('chat:'.length),
         model_id,
         weights: files.map(({ size, sha256 }) => ({ size, sha256 })),
+      }
+      if (nano) {
+        const { context_length, dflash2 } = selection
+        const draft = dflash2?.['dflash2/model.safetensors']
+        if (!Number.isSafeInteger(context_length) || context_length < 2 || context_length > 2147483647 - 2048 ||
+            !Number.isSafeInteger(draft?.size) || draft.size <= 0 || !/^[a-f0-9]{64}$/.test(draft.sha256))
+          throw new Error('Invalid Nano selection for ' + model)
+        quants.push({
+          ...pin,
+          runtime: selection.runtime,
+          context_length,
+          dflash2: { size: draft.size, sha256: draft.sha256 },
+          mtp: false,
+          tools: false,
+          reasoning: true,
+        })
+        continue
       }
       if (maya) {
         if (!Number.isSafeInteger(selection.context_length) || selection.context_length <= 0 ||
@@ -114,7 +132,9 @@ export function prepareAtomicEngine(index, revision, catalog, previous) {
   const template = previous.releases.find((r) => r.tag !== 'atomic-v0.1.66-r10')
   if (!template) throw new Error('Missing published Atomic Engine release template')
   const pins = catalogQuants(catalog)
-  const maya = template.adapter_version === 3 ||
+  // Older tags must reproduce their original workers even after new Hub cards land.
+  const nano = index.tag === 'atomic-v0.1.66-r12' || template.adapter_version === 4
+  const maya = template.adapter_version >= 3 ||
     index.artifacts.some((a) => a.executable_paths?.includes('maya-ds4') || a.executable_paths?.includes('maya-ds4.exe'))
   const variants = template.variants.map((base) => {
     const rows = index.artifacts.filter((a) => a.target === base.target)
@@ -159,6 +179,8 @@ export function prepareAtomicEngine(index, revision, catalog, previous) {
           quants.push(q)
       }
     }
+    if (nano && base.target.endsWith('-cuda13'))
+      quants.push(...pins.filter((pin) => pin.runtime === 'nemochonk'))
     return {
       ...base,
       ...(worker ? { maya_executable: worker } : {}),
@@ -173,8 +195,9 @@ export function prepareAtomicEngine(index, revision, catalog, previous) {
   })
   return {
     tag: index.tag,
-    minimum_core_version: maya && template.adapter_version === 2 ? '0.26.0' : template.minimum_core_version,
-    adapter_version: maya ? 3 : 2,
+    minimum_core_version: nano && template.adapter_version < 4 ? '0.26.8' :
+      maya && template.adapter_version === 2 ? '0.26.0' : template.minimum_core_version,
+    adapter_version: nano ? 4 : maya ? 3 : 2,
     variants,
   }
 }

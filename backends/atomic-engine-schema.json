@@ -164,19 +164,30 @@
           "pattern": "^[a-zA-Z0-9_-][\\w.-]*/[a-zA-Z0-9_-][\\w.-]*$"
         },
         "runtime": {
-          "const": "maya-ds4"
+          "enum": [
+            "maya-ds4",
+            "nemochonk"
+          ]
         },
         "dspark": {
           "$ref": "#/definitions/companion"
         },
         "projectors": {
           "$ref": "#/definitions/companion"
+        },
+        "dflash2": {
+          "$ref": "#/definitions/file"
         }
       },
       "if": {
         "required": [
           "runtime"
-        ]
+        ],
+        "properties": {
+          "runtime": {
+            "const": "maya-ds4"
+          }
+        }
       },
       "then": {
         "required": [
@@ -194,7 +205,43 @@
           "dspark": false,
           "projectors": false
         }
-      }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "runtime": {
+                "const": "nemochonk"
+              }
+            },
+            "required": [
+              "runtime"
+            ]
+          },
+          "then": {
+            "properties": {
+              "context_length": {
+                "minimum": 2,
+                "maximum": 2147481599
+              },
+              "tools": {
+                "const": false
+              },
+              "mtp": {
+                "const": false
+              },
+              "reasoning": {
+                "const": true
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "dflash2": false
+            }
+          }
+        }
+      ]
     },
     "variant": {
       "type": "object",
@@ -327,7 +374,9 @@
           "quants": {
             "items": {
               "properties": {
-                "runtime": false
+                "runtime": {
+                  "const": "nemochonk"
+                }
               }
             }
           }
@@ -355,6 +404,34 @@
               }
             }
           }
+        },
+        {
+          "if": {
+            "properties": {
+              "quants": {
+                "contains": {
+                  "properties": {
+                    "runtime": {
+                      "const": "nemochonk"
+                    }
+                  },
+                  "required": [
+                    "runtime"
+                  ]
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "target": {
+                "enum": [
+                  "windows-x86_64-cuda13",
+                  "linux-x86_64-cuda13"
+                ]
+              }
+            }
+          }
         }
       ]
     },
@@ -375,7 +452,8 @@
         "adapter_version": {
           "enum": [
             2,
-            3
+            3,
+            4
           ]
         },
         "variants": {
@@ -407,7 +485,45 @@
             }
           }
         }
-      }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "adapter_version": {
+                "enum": [
+                  2,
+                  3
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "variants": {
+                "items": {
+                  "properties": {
+                    "quants": {
+                      "items": {
+                        "not": {
+                          "properties": {
+                            "runtime": {
+                              "const": "nemochonk"
+                            }
+                          },
+                          "required": [
+                            "runtime"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "companion": {
       "type": "array",
