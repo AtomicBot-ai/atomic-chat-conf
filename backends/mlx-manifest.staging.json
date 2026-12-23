@@ -1,15 +1,15 @@
 {
   "$schema": "./mlx-schema.json",
   "upstream_repo": "AtomicBot-ai/atomic-chat-conf",
-  "tag_name": "mlxvlm-macos-arm64-31f3e26",
-  "upstream_tag": "v0.8.5",
-  "published_at": "2026-12-16T10:30:06Z",
+  "tag_name": "mlxvlm-macos-arm64-ff39b37",
+  "upstream_tag": "v0.8.6",
+  "published_at": "2026-12-23T14:10:29Z",
   "assets": [
     {
       "backend": "macos-arm64",
       "name": "mlxvlm-mlx-server-macos-arm64.tar.gz",
-      "sha256": "8ac41306e0625d269d63da01ef75b4e5b74996a4cf615a3713ac6ac533d5eee6",
-      "size": 242978868
+      "sha256": "fa15fa129d3eed6199fec5dff4c3fff98309f32117f54d981110d6feb24ce760",
+      "size": 245797135
     }
   ]
 }
