@@ -285,6 +285,40 @@
                 }
               }
             }
+          },
+          "onboarding_cards": {
+            "type": "object",
+            "propertyNames": {
+              "pattern": "^[a-z0-9._-]+/[a-z0-9._-]+$|^strata:qwen38$"
+            },
+            "additionalProperties": {
+              "type": "object",
+              "required": [
+                "en"
+              ],
+              "additionalProperties": {
+                "type": "object",
+                "required": [
+                  "label",
+                  "description"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "label": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 30,
+                    "pattern": "\\S"
+                  },
+                  "description": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 140,
+                    "pattern": "\\S"
+                  }
+                }
+              }
+            }
           }
         }
       },

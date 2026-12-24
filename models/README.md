@@ -19,6 +19,14 @@ Their schemas carry `deprecated: true` as an editor annotation. The data files r
 
 Edit `catalog.json`, update selected HF metadata with `.github/scripts/refresh-model-catalog.mjs` when needed, then run `node .github/scripts/export-model-catalog.mjs` from the repository root. Run `make validate`; it checks semantic equality offline. Client bundled copies are generated with the same command's `--baseline` option.
 
+## Simple setup card copy
+
+Edit `collections.recommended.onboarding_cards` in `catalog.json` to change desktop onboarding text on the next catalog refresh. Each key is the lowercase repository ID with the edition suffix removed. For example, both Qwen4 editions use `atomicchat/qwen4-35b-a3b-gguf`. Spark uses the regular repository key. The Flash Next offer on Strata uses `strata:qwen38` for all quantizations.
+
+Supply `en`, `fr` and `ru` objects with a short `label` (up to 30 characters) and a plain-text `description` (up to 140 characters). The desktop tries the exact locale, its base language and then English. Keep the text accurate for both editions. Include a card when adding a recommendation to any hardware tier. The compatibility exports omit this map.
+
+## Recommendation sync
+
 The **Sync recommendation quants** GitHub Actions workflow scans the GGUF chat repositories referenced by staff picks, recommendations and hardware tiers every four hours. It also accepts a manual run or a `model-published` repository dispatch to this repository. A successful update appends GGUF weights and projectors from one HF commit, preserves the curated default quants and engine file lists, and publishes the validated catalog to the default branch. If a pinned file changed or a shard set is incomplete, the job reports the affected repository and retains its previous revision. Other repositories can still update in that run. Staff picks using the Maya worker keep their manually qualified file lists, including DSpark and the projector. Update these cards with the [Atomic Engine manifest](../README.md#adding-compatible-weights-to-an-installed-build).
 
 For Muse Glimmer 1.5, the sync checks the GGUF header of each new or changed weight at its pinned revision. Files with empty headers wait for a later sync. The Uncensored card excludes standard copies and LoRA adapters. Both cards exclude projectors until their categories include `vision`.

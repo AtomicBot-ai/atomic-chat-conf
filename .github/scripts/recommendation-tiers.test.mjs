@@ -115,3 +115,23 @@ test('additive vocabulary keeps schema v1 and all existing ids', () => {
   assert.equal(Object.keys(manifest.tiers).length, 22)
   assert.deepEqual(Object.keys(manifest.tiers).sort(), Object.keys(schema.properties.tiers.properties).sort())
 })
+
+test('Simple setup covers every recommended family and hardware tier', () => {
+  const { onboarding_cards: cards } = read('../../models/catalog.json').collections.recommended
+  const rows = [
+    ...manifest.recommendations,
+    ...manifest.low_spec_recommendations,
+    ...Object.values(manifest.tiers).flat(),
+  ]
+  const keys = new Set(rows.map(({ model_name }) =>
+    model_name.toLowerCase().replace(/-uncensored(?=-gguf$|-mlx$|$)/, '')
+  ))
+  keys.add('strata:qwen38')
+  for (const key of keys) assert.ok(cards[key], key)
+  for (const [key, translations] of Object.entries(cards)) {
+    for (const locale of ['en', 'ru', 'fr']) {
+      const copy = translations[locale]
+      assert.ok(copy?.label.trim() && copy.description.trim(), key + '/' + locale)
+    }
+  }
+})

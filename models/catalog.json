@@ -1,7 +1,7 @@
 {
   "$schema": "./schema.catalog.json",
   "schema_version": 1,
-  "updated_at": "2026-12-24T17:34:02.005Z",
+  "updated_at": "2026-12-24T18:37:56.946Z",
   "models": {
     "strata-qwen4-35b-a3b-ud-q4-k-xl": {
       "kind": "strata-qwen4-v2",
@@ -50668,6 +50668,330 @@
             "variant": "Q8_0"
           }
         ]
+      },
+      "onboarding_cards": {
+        "atomicchat/qwen4-35b-a3b-gguf": {
+          "en": {
+            "label": "Everyday & agents",
+            "description": "Chat, work with images and let an agent handle multi-step tasks."
+          },
+          "ru": {
+            "label": "Чат и агенты",
+            "description": "Общайтесь, разбирайте изображения и поручайте агенту задачи в несколько шагов."
+          },
+          "fr": {
+            "label": "Chat et agents",
+            "description": "Discutez, analysez des images et confiez des tâches en plusieurs étapes à un agent."
+          }
+        },
+        "atomicchat/muse-glimmer-1.5-30b-gguf": {
+          "en": {
+            "label": "Reasoning",
+            "description": "Compare options, check assumptions and work through complex problems step by step."
+          },
+          "ru": {
+            "label": "Анализ",
+            "description": "Сравнивайте варианты, проверяйте гипотезы и решайте сложные задачи по шагам."
+          },
+          "fr": {
+            "label": "Raisonnement",
+            "description": "Comparez des options, vérifiez vos hypothèses et résolvez des problèmes étape par étape."
+          }
+        },
+        "strata:qwen38": {
+          "en": {
+            "label": "Coding",
+            "description": "Write, review and debug code with a 100B+ model running on your PC."
+          },
+          "ru": {
+            "label": "Программирование",
+            "description": "Пишите и проверяйте код на своём ПК с моделью на 100+ млрд параметров."
+          },
+          "fr": {
+            "label": "Code",
+            "description": "Écrivez et déboguez du code sur votre PC avec un modèle de plus de 100 milliards de paramètres."
+          }
+        },
+        "atomicchat/lfm2.5-24b-a2b-gguf": {
+          "en": {
+            "label": "Fast replies",
+            "description": "Draft messages, rewrite text and get quick answers as you work."
+          },
+          "ru": {
+            "label": "Быстрые ответы",
+            "description": "Пишите сообщения, редактируйте текст и быстро получайте ответы во время работы."
+          },
+          "fr": {
+            "label": "Réponses rapides",
+            "description": "Rédigez des messages, reformulez vos textes et obtenez des réponses rapides."
+          }
+        },
+        "atomicchat/lfm3-1.7b-gguf": {
+          "en": {
+            "label": "Lightweight",
+            "description": "Ask quick questions and draft short replies with little memory."
+          },
+          "ru": {
+            "label": "Мало памяти",
+            "description": "Задавайте простые вопросы и пишите короткие ответы при небольшом объёме памяти."
+          },
+          "fr": {
+            "label": "Modèle léger",
+            "description": "Posez des questions et rédigez des réponses courtes avec peu de mémoire."
+          }
+        },
+        "liquidai/lfm2.5-1.2b-instruct-gguf": {
+          "en": {
+            "label": "Short tasks",
+            "description": "Rephrase a sentence, correct a typo or get a quick definition."
+          },
+          "ru": {
+            "label": "Короткие задачи",
+            "description": "Перефразируйте предложение, исправьте опечатку или уточните значение слова."
+          },
+          "fr": {
+            "label": "Tâches courtes",
+            "description": "Reformulez une phrase, corrigez une faute ou cherchez une définition."
+          }
+        },
+        "liquidai/lfm2.5-2.6b-gguf": {
+          "en": {
+            "label": "Writing",
+            "description": "Polish a draft, summarize notes and adjust the tone of a message."
+          },
+          "ru": {
+            "label": "Работа с текстом",
+            "description": "Редактируйте черновики, обобщайте заметки и меняйте тон сообщения."
+          },
+          "fr": {
+            "label": "Rédaction",
+            "description": "Améliorez un brouillon, résumez vos notes et ajustez le ton de vos messages."
+          }
+        },
+        "liquidai/lfm2.5-vl-450m-gguf": {
+          "en": {
+            "label": "Images",
+            "description": "Describe a photo or ask about details in a screenshot."
+          },
+          "ru": {
+            "label": "Изображения",
+            "description": "Получите описание фотографии или задайте вопрос по скриншоту."
+          },
+          "fr": {
+            "label": "Images",
+            "description": "Décrivez une photo ou posez des questions sur une capture d’écran."
+          }
+        },
+        "atomicchat/qwen3.5-4b-gguf": {
+          "en": {
+            "label": "Everyday chat",
+            "description": "Get help with daily questions, emails and short summaries."
+          },
+          "ru": {
+            "label": "Общение",
+            "description": "Задавайте повседневные вопросы, пишите письма и составляйте краткие обзоры."
+          },
+          "fr": {
+            "label": "Au quotidien",
+            "description": "Posez vos questions, écrivez des e-mails et préparez de courts résumés."
+          }
+        },
+        "atomicchat/ling-3.0-flash-gguf": {
+          "en": {
+            "label": "Analysis",
+            "description": "Break down a problem, weigh trade-offs and plan the next steps."
+          },
+          "ru": {
+            "label": "Анализ",
+            "description": "Разберите задачу по частям, оцените плюсы и минусы и составьте план действий."
+          },
+          "fr": {
+            "label": "Analyse",
+            "description": "Décomposez un problème, évaluez les compromis et planifiez les prochaines étapes."
+          }
+        },
+        "unsloth/nvidia-nemotron-3-super-120b-a12b-gguf": {
+          "en": {
+            "label": "Agent workflows",
+            "description": "Plan complex tasks and use tools to carry them out in stages."
+          },
+          "ru": {
+            "label": "Задачи для агента",
+            "description": "Планируйте сложные задачи и выполняйте их поэтапно с помощью инструментов."
+          },
+          "fr": {
+            "label": "Agents",
+            "description": "Planifiez des tâches complexes et utilisez des outils pour les réaliser par étapes."
+          }
+        },
+        "atomicchat/qwen3.8-27b-gguf": {
+          "en": {
+            "label": "Chat & images",
+            "description": "Ask about a screenshot, summarize a document or draft a reply."
+          },
+          "ru": {
+            "label": "Чат и изображения",
+            "description": "Разберите скриншот, кратко перескажите документ или составьте ответ."
+          },
+          "fr": {
+            "label": "Chat et images",
+            "description": "Analysez une capture d’écran, résumez un document ou rédigez une réponse."
+          }
+        },
+        "atomicchat/qwen3.8-flash-next-gguf": {
+          "en": {
+            "label": "Coding",
+            "description": "Trace a bug, review a change or write tests for your code."
+          },
+          "ru": {
+            "label": "Программирование",
+            "description": "Найдите ошибку, проверьте изменения или напишите тесты для кода."
+          },
+          "fr": {
+            "label": "Programmation",
+            "description": "Trouvez un bug, vérifiez une modification ou écrivez des tests."
+          }
+        },
+        "atomicchat/nvidia-nemotron-3.5-bolt-e4b-gguf": {
+          "en": {
+            "label": "Fast replies",
+            "description": "Get a quick answer, shorten a message or turn notes into a checklist."
+          },
+          "ru": {
+            "label": "Быстрые ответы",
+            "description": "Получите быстрый ответ, сократите сообщение или составьте чек-лист из заметок."
+          },
+          "fr": {
+            "label": "Réponses rapides",
+            "description": "Obtenez une réponse rapide, raccourcissez un message ou créez une liste à partir de notes."
+          }
+        },
+        "unsloth/gemma-4-12b-it-qat-gguf": {
+          "en": {
+            "label": "Documents & images",
+            "description": "Read charts, extract details from a screenshot and summarize reports."
+          },
+          "ru": {
+            "label": "Документы и изображения",
+            "description": "Изучайте графики, находите детали на скриншотах и составляйте сводки по отчётам."
+          },
+          "fr": {
+            "label": "Documents et images",
+            "description": "Lisez des graphiques, repérez les détails d’une capture d’écran et résumez des rapports."
+          }
+        },
+        "atomicchat/qwen3.6-27b-gguf": {
+          "en": {
+            "label": "Reasoning",
+            "description": "Break a problem into steps and check the logic behind each one."
+          },
+          "ru": {
+            "label": "Рассуждения",
+            "description": "Разбейте задачу на шаги и проверьте логику каждого из них."
+          },
+          "fr": {
+            "label": "Raisonnement",
+            "description": "Décomposez un problème en étapes et vérifiez la logique de chacune."
+          }
+        },
+        "atomicchat/qwen3.6-35b-a3b-gguf": {
+          "en": {
+            "label": "Everyday & agents",
+            "description": "Plan a project, organize notes and delegate tasks to an agent."
+          },
+          "ru": {
+            "label": "Чат и агенты",
+            "description": "Составьте план проекта, упорядочьте заметки и поручите задачи агенту."
+          },
+          "fr": {
+            "label": "Chat et agents",
+            "description": "Planifiez un projet, organisez vos notes et déléguez des tâches à un agent."
+          }
+        },
+        "unsloth/gpt-oss-120b-gguf": {
+          "en": {
+            "label": "Complex reasoning",
+            "description": "Compare solutions, work through math problems and explain the result."
+          },
+          "ru": {
+            "label": "Сложные задачи",
+            "description": "Сравните подходы, решите задачу по математике и разберите результат."
+          },
+          "fr": {
+            "label": "Raisonnement avancé",
+            "description": "Comparez des solutions, résolvez des problèmes de maths et expliquez le résultat."
+          }
+        },
+        "atomicchat/gemma-4-e4b-it-gguf": {
+          "en": {
+            "label": "Chat & images",
+            "description": "Ask about a photo or get help drafting a short message."
+          },
+          "ru": {
+            "label": "Чат и изображения",
+            "description": "Задайте вопрос о фото или попросите помочь с коротким сообщением."
+          },
+          "fr": {
+            "label": "Chat et images",
+            "description": "Posez une question sur une photo ou rédigez un court message."
+          }
+        },
+        "atomicchat/qwen3.5-9b-gguf": {
+          "en": {
+            "label": "Everyday chat",
+            "description": "Brainstorm ideas, translate a paragraph or summarize a conversation."
+          },
+          "ru": {
+            "label": "Общение",
+            "description": "Обсудите идеи, переведите абзац или подведите итоги разговора."
+          },
+          "fr": {
+            "label": "Chat quotidien",
+            "description": "Trouvez des idées, traduisez un paragraphe ou résumez une conversation."
+          }
+        },
+        "mlx-community/qwen3.5-9b-mlx-4bit": {
+          "en": {
+            "label": "Everyday chat",
+            "description": "Brainstorm ideas, translate a paragraph or summarize a conversation."
+          },
+          "ru": {
+            "label": "Общение",
+            "description": "Обсудите идеи, переведите абзац или подведите итоги разговора."
+          },
+          "fr": {
+            "label": "Chat quotidien",
+            "description": "Trouvez des idées, traduisez un paragraphe ou résumez une conversation."
+          }
+        },
+        "atomicchat/qwen3-coder-30b-a3b-gguf": {
+          "en": {
+            "label": "Coding",
+            "description": "Explain unfamiliar code, implement a function or fix a failing test."
+          },
+          "ru": {
+            "label": "Программирование",
+            "description": "Разберитесь в чужом коде, напишите функцию или исправьте падающий тест."
+          },
+          "fr": {
+            "label": "Programmation",
+            "description": "Comprenez du code existant, écrivez une fonction ou corrigez un test."
+          }
+        },
+        "atomicchat/inkling-2-mini-gguf": {
+          "en": {
+            "label": "Reasoning",
+            "description": "Work through a tricky question and check each step of the solution."
+          },
+          "ru": {
+            "label": "Рассуждения",
+            "description": "Разберите сложный вопрос и проверьте каждый шаг решения."
+          },
+          "fr": {
+            "label": "Raisonnement",
+            "description": "Étudiez une question difficile et vérifiez chaque étape de la solution."
+          }
+        }
       }
     },
     "atomic-prism-models": {
