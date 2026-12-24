@@ -26,9 +26,8 @@ for (const [suffix, unifiedMin, vramMin, repo, pin] of cases) {
       assert.equal(list[0].quant, pin)
       assert.equal(list.length, 3)
       assert.equal(new Set(list.map((r) => r.model_name)).size, list.length)
-      for (const family of ['Qwen4-35B-A3B-Uncensored', 'Inkling-2-Mini-Uncensored']) {
-        assert.ok(list.some((r) => r.model_name === `AtomicChat/${family}-GGUF` && r.mmproj_quant === 'F16'))
-      }
+      assert.ok(list.some(r => r.model_name === 'AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF' && r.mmproj_quant === 'F16'))
+      assert.ok(list.some(r => r.model_name === 'AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF'))
       for (const rec of list) {
         assert.ok(staffPicks.picks.some((m) => m.model_name === rec.model_name), 'candidate must come from local catalog')
         const proof = evidence.models.find((m) => m.repo === rec.model_name)
@@ -84,13 +83,26 @@ test('desktop tiers pin three distinct downloads including a first-party Uncenso
   assert.ok(manifest.recommendations.some(r => r.model_name === 'AtomicChat/LFM3-1.7B-Uncensored-GGUF'))
 })
 
-test('Qwen4 and Inkling recommendations use first-party Uncensored releases except the standard Qwen4 staff pick', () => {
-  const otherPicks = staffPicks.picks.filter(p => p.model_name !== 'AtomicChat/Qwen4-35B-A3B-GGUF')
-  const pools = [...Object.values(manifest.tiers), manifest.recommendations, manifest.low_spec_recommendations, otherPicks]
-  for (const list of pools) {
-    for (const { model_name } of list) {
-      if (/Qwen4|Inkling/i.test(model_name))
-        assert.match(model_name, /^AtomicChat\/(Qwen4-35B-A3B|Inkling-2-Mini)-Uncensored-GGUF$/)
+test('Glimmer pins resolve both editions and the same quant without a vision projector', () => {
+  const { models } = read('../../models/catalog.json')
+  const rows = [...Object.values(manifest.tiers).flat(), ...manifest.recommendations, ...manifest.low_spec_recommendations]
+  assert.ok(rows.every(row => !row.model_name.includes('Inkling')))
+  for (const row of rows.filter(r => /Qwen4|Muse-Glimmer/.test(r.model_name))) {
+    assert.match(row.model_name, /^AtomicChat\/(Qwen4-35B-A3B|Muse-Glimmer-1\.5-30B)-Uncensored-GGUF$/)
+  }
+  const pins = rows.filter(r => r.model_name.includes('Muse-Glimmer'))
+  assert.equal(pins.length, 19)
+  for (const {model_name, quant, mmproj_quant} of pins) {
+    assert.equal(mmproj_quant, undefined)
+    for (const repo of [model_name, model_name.replace('-Uncensored', '')]) {
+      const model = models['chat:' + repo]
+      const proof = evidence.models.find(m => m.repo === repo)
+      assert.equal(model.definition.revision, proof.revision)
+      const [file] = proof.quants.find(q => q.pin === quant).files
+      const actual = model.files.find(f => f.path === file.path)
+      assert.equal(actual.model_id, repo.replace(/-GGUF$/, '-' + quant))
+      assert.equal(actual.size, file.size)
+      assert.equal(actual.sha256, file.sha256)
     }
   }
 })

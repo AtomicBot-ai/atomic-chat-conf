@@ -1,7 +1,7 @@
 {
   "$schema": "./schema.json",
   "schema_version": 1,
-  "updated_at": "2026-12-07T15:03:57Z",
+  "updated_at": "2026-12-24T17:34:02.005Z",
   "recommendations": [
     {
       "model_name": "AtomicChat/Qwen3.5-4B-GGUF",
@@ -15,10 +15,9 @@
       "mmproj_quant": "F16"
     },
     {
-      "model_name": "AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
-      "description_key": "hub:recVisionKnowledge",
-      "quant": "IQ4_XS",
-      "mmproj_quant": "F16"
+      "model_name": "AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF",
+      "description_key": "hub:recMathReasoning",
+      "quant": "IQ4_XS"
     },
     {
       "model_name": "AtomicChat/LFM2.5-24B-A2B-GGUF",
@@ -129,10 +128,9 @@
         "mmproj_quant": "F16"
       },
       {
-        "model_name": "AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
-        "description_key": "hub:recVisionKnowledge",
-        "quant": "IQ2_S",
-        "mmproj_quant": "F16"
+        "model_name": "AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF",
+        "description_key": "hub:recMathReasoning",
+        "quant": "IQ3_S"
       }
     ],
     "vram_12": [
@@ -143,10 +141,9 @@
         "mmproj_quant": "F16"
       },
       {
-        "model_name": "AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
-        "description_key": "hub:recVisionKnowledge",
-        "quant": "IQ2_M",
-        "mmproj_quant": "F16"
+        "model_name": "AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF",
+        "description_key": "hub:recMathReasoning",
+        "quant": "IQ2_M"
       },
       {
         "model_name": "AtomicChat/LFM3-1.7B-Uncensored-GGUF",
@@ -156,10 +153,9 @@
     ],
     "vram_16": [
       {
-        "model_name": "AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
-        "description_key": "hub:recVisionKnowledge",
-        "quant": "IQ2_S",
-        "mmproj_quant": "F16"
+        "model_name": "AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF",
+        "description_key": "hub:recMathReasoning",
+        "quant": "IQ2_S"
       },
       {
         "model_name": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
@@ -175,10 +171,9 @@
     ],
     "vram_24": [
       {
-        "model_name": "AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
-        "description_key": "hub:recVisionKnowledge",
-        "quant": "IQ3_S",
-        "mmproj_quant": "F16"
+        "model_name": "AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF",
+        "description_key": "hub:recMathReasoning",
+        "quant": "IQ3_S"
       },
       {
         "model_name": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
@@ -200,10 +195,9 @@
         "mmproj_quant": "F16"
       },
       {
-        "model_name": "AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
-        "description_key": "hub:recVisionKnowledge",
-        "quant": "IQ4_XS",
-        "mmproj_quant": "F16"
+        "model_name": "AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF",
+        "description_key": "hub:recMathReasoning",
+        "quant": "IQ4_XS"
       },
       {
         "model_name": "AtomicChat/LFM2.5-24B-A2B-Uncensored-GGUF",
@@ -219,10 +213,9 @@
         "mmproj_quant": "F16"
       },
       {
-        "model_name": "AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
-        "description_key": "hub:recVisionKnowledge",
-        "quant": "Q5_K",
-        "mmproj_quant": "F16"
+        "model_name": "AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF",
+        "description_key": "hub:recMathReasoning",
+        "quant": "Q5_K_M"
       },
       {
         "model_name": "AtomicChat/LFM2.5-24B-A2B-Uncensored-GGUF",
@@ -238,10 +231,9 @@
         "mmproj_quant": "F16"
       },
       {
-        "model_name": "AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
-        "description_key": "hub:recVisionKnowledge",
-        "quant": "Q6_K",
-        "mmproj_quant": "F16"
+        "model_name": "AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF",
+        "description_key": "hub:recMathReasoning",
+        "quant": "Q6_K"
       },
       {
         "model_name": "AtomicChat/LFM2.5-24B-A2B-Uncensored-GGUF",
@@ -257,10 +249,9 @@
         "mmproj_quant": "F16"
       },
       {
-        "model_name": "AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
-        "description_key": "hub:recVisionKnowledge",
-        "quant": "Q8_0",
-        "mmproj_quant": "F16"
+        "model_name": "AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF",
+        "description_key": "hub:recMathReasoning",
+        "quant": "Q8_0"
       },
       {
         "model_name": "AtomicChat/LFM2.5-24B-A2B-Uncensored-GGUF",
@@ -287,10 +278,9 @@
     ],
     "unified_16": [
       {
-        "model_name": "AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
-        "description_key": "hub:recVisionKnowledge",
-        "quant": "IQ2_S",
-        "mmproj_quant": "F16"
+        "model_name": "AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF",
+        "description_key": "hub:recMathReasoning",
+        "quant": "IQ2_S"
       },
       {
         "model_name": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
@@ -306,10 +296,9 @@
     ],
     "unified_24": [
       {
-        "model_name": "AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
-        "description_key": "hub:recVisionKnowledge",
-        "quant": "IQ3_S",
-        "mmproj_quant": "F16"
+        "model_name": "AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF",
+        "description_key": "hub:recMathReasoning",
+        "quant": "IQ3_S"
       },
       {
         "model_name": "AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF",
@@ -331,10 +320,9 @@
         "mmproj_quant": "F16"
       },
       {
-        "model_name": "AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
-        "description_key": "hub:recVisionKnowledge",
-        "quant": "IQ4_XS",
-        "mmproj_quant": "F16"
+        "model_name": "AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF",
+        "description_key": "hub:recMathReasoning",
+        "quant": "IQ4_XS"
       },
       {
         "model_name": "AtomicChat/LFM2.5-24B-A2B-Uncensored-GGUF",
@@ -350,10 +338,9 @@
         "mmproj_quant": "F16"
       },
       {
-        "model_name": "AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
-        "description_key": "hub:recVisionKnowledge",
-        "quant": "Q5_K",
-        "mmproj_quant": "F16"
+        "model_name": "AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF",
+        "description_key": "hub:recMathReasoning",
+        "quant": "Q5_K_M"
       },
       {
         "model_name": "AtomicChat/LFM2.5-24B-A2B-Uncensored-GGUF",
@@ -369,10 +356,9 @@
         "mmproj_quant": "F16"
       },
       {
-        "model_name": "AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
-        "description_key": "hub:recVisionKnowledge",
-        "quant": "Q6_K",
-        "mmproj_quant": "F16"
+        "model_name": "AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF",
+        "description_key": "hub:recMathReasoning",
+        "quant": "Q6_K"
       },
       {
         "model_name": "AtomicChat/LFM2.5-24B-A2B-Uncensored-GGUF",
@@ -388,10 +374,9 @@
         "mmproj_quant": "F16"
       },
       {
-        "model_name": "AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
-        "description_key": "hub:recVisionKnowledge",
-        "quant": "Q8_0",
-        "mmproj_quant": "F16"
+        "model_name": "AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF",
+        "description_key": "hub:recMathReasoning",
+        "quant": "Q8_0"
       },
       {
         "model_name": "AtomicChat/LFM2.5-24B-A2B-Uncensored-GGUF",
@@ -412,10 +397,9 @@
         "mmproj_quant": "F16"
       },
       {
-        "model_name": "AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
-        "description_key": "hub:recVisionKnowledge",
-        "quant": "Q8_0",
-        "mmproj_quant": "F16"
+        "model_name": "AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF",
+        "description_key": "hub:recMathReasoning",
+        "quant": "Q8_0"
       }
     ],
     "vram_128_plus": [
@@ -431,10 +415,9 @@
         "mmproj_quant": "F16"
       },
       {
-        "model_name": "AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
-        "description_key": "hub:recVisionKnowledge",
-        "quant": "Q8_0",
-        "mmproj_quant": "F16"
+        "model_name": "AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF",
+        "description_key": "hub:recMathReasoning",
+        "quant": "Q8_0"
       }
     ],
     "unified_128": [
@@ -450,10 +433,9 @@
         "mmproj_quant": "F16"
       },
       {
-        "model_name": "AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
-        "description_key": "hub:recVisionKnowledge",
-        "quant": "Q8_0",
-        "mmproj_quant": "F16"
+        "model_name": "AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF",
+        "description_key": "hub:recMathReasoning",
+        "quant": "Q8_0"
       }
     ],
     "unified_128_plus": [
@@ -469,10 +451,9 @@
         "mmproj_quant": "F16"
       },
       {
-        "model_name": "AtomicChat/Inkling-2-Mini-Uncensored-GGUF",
-        "description_key": "hub:recVisionKnowledge",
-        "quant": "Q8_0",
-        "mmproj_quant": "F16"
+        "model_name": "AtomicChat/Muse-Glimmer-1.5-30B-Uncensored-GGUF",
+        "description_key": "hub:recMathReasoning",
+        "quant": "Q8_0"
       }
     ]
   }

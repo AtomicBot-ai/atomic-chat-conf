@@ -349,9 +349,10 @@ Ship the client with the new vocabulary before publishing this manifest;
 schema version stays 1 because old clients ignore unknown tier keys and keep
 using `*_64_plus` and the original recommendation lists.
 
-Each tier pins three distinct downloads. Qwen4 and Inkling recommendations use
+Each tier pins three distinct downloads. Qwen4 and Muse Glimmer recommendations use
 AtomicChat Uncensored builds. On an 8 GiB card with 16 GiB of RAM the picker
-offers LFM3 1.7B, Qwen4 Uncensored IQ2_XS and Inkling 2 Mini Uncensored IQ2_S.
+offers LFM3 1.7B, Qwen4 Uncensored IQ2_XS and Muse Glimmer 1.5 30B Uncensored IQ3_S.
+Both Glimmer editions use the same quant in their own repository without a projector.
 With 8 GiB of RAM the last two slots fall back to Qwen3.5 4B and LFM3 1.7B
 Uncensored. Shared GPU memory counts once. The 24 GiB tiers also offer
 LFM2.5 24B Uncensored.
@@ -369,7 +370,7 @@ The December 2026 refresh uses the [December 1 Hub download snapshot](https://hu
 to select AtomicChat chat GGUF builds with at least 50,000 monthly downloads for
 Staff Picks. Dedicated Strata, Prism and media models have their own catalogs.
 The hardware tiers also include smaller standard builds from the selected families.
-Inkling leads the 16 and 24 GiB tiers. Qwen4 leads the 32 through
+Muse Glimmer leads the 16 and 24 GiB tiers. Qwen4 leads the 32 through
 sub-128 GiB tiers, and Ling 3.0 Flash leads the nominal 128 GiB tier.
 
 ### How to add or update a recommendation
