@@ -242,6 +242,9 @@ Providers with a `key_check` today:
   the Hub's [Auth endpoint](https://huggingface.co/.well-known/openapi.md);
   [`huggingface_hub`](https://github.com/huggingface/huggingface_hub/blob/v2.2.0/src/huggingface_hub/hf_api.py)
   reads its 401 as "Invalid user token" and notes it is strictly rate-limited.
+- `trustedrouter` — `{ "path": "/key" }`, i.e. `GET https://api.trustedrouter.com/v1/key`,
+  which reports the calling key's usage ([docs](https://trustedrouter.com/docs?utm_source=atomic-chat))
+  and answers 401 for a missing or invalid key.
 
 `aimlapi` and `edenai` document their model lists as needing no key, and
 `nvidia` documents no key-information endpoint; none of the three documents a
