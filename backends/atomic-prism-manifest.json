@@ -1,7 +1,7 @@
 {
   "$schema": "./atomic-prism-schema.json",
   "schema_version": 1,
-  "updated_at": "2026-12-28T06:30:02Z",
+  "updated_at": "2026-12-28T06:35:37Z",
   "upstream_repo": "PrismML-Eng/llama.cpp",
   "releases": [
     {
@@ -24,14 +24,14 @@
           "name": "llama-prism-b12397-30256a2-bin-ubuntu-x64.tar.gz",
           "size": 19955316,
           "sha256": "d05d3aae1e0c6e6473c34778765419ea40ff220f90fb213559d148b7a5aec314",
-          "validation": "candidate"
+          "validation": "approved"
         },
         {
           "backend": "linux-cuda-12.4-x64",
           "name": "llama-prism-b12397-30256a2-bin-linux-cuda-12.4-x64.tar.gz",
           "size": 372251851,
           "sha256": "1e64a57dea39c5081a4ed05bc184631af9f55d91895d54eb2d1e4712c6c667fb",
-          "validation": "candidate",
+          "validation": "approved",
           "min_driver": "525.60.13"
         },
         {
@@ -39,7 +39,7 @@
           "name": "llama-prism-b12397-30256a2-bin-linux-cuda-12.8-x64.tar.gz",
           "size": 235317957,
           "sha256": "e93cd5df3da6f78ef2d00015a38fe781baf3156424a3d34032ee3e5612412da5",
-          "validation": "candidate",
+          "validation": "approved",
           "min_driver": "525.60.13"
         },
         {
@@ -47,7 +47,7 @@
           "name": "llama-prism-b12397-30256a2-bin-linux-cuda-13.3-x64.tar.gz",
           "size": 230627201,
           "sha256": "560969605d0bc64c889909a99afeddf712836481870c71106c3de04bf8af292b",
-          "validation": "candidate",
+          "validation": "approved",
           "min_driver": "580",
           "min_compute_capability": "7.5"
         },
@@ -56,42 +56,42 @@
           "name": "llama-prism-b12397-30256a2-bin-ubuntu-rocm-7.2-x64.tar.gz",
           "size": 213156844,
           "sha256": "777717f3d697ffabfeac04153407eadb0443609acbecd9721f6e5fd637a91cc1",
-          "validation": "candidate"
+          "validation": "approved"
         },
         {
           "backend": "linux-vulkan-x64",
           "name": "llama-prism-b12397-30256a2-bin-ubuntu-vulkan-x64.tar.gz",
           "size": 34136202,
           "sha256": "0a133ff9f8b84d3e86a8a6cdfa057d90fd3dfb11603ed16add04e4a1f3a35bdd",
-          "validation": "candidate"
+          "validation": "approved"
         },
         {
           "backend": "macos-arm64",
           "name": "llama-prism-b12397-30256a2-bin-macos-arm64.tar.gz",
           "size": 13484029,
           "sha256": "50d2fed19763ec3e56a574531a292116efe50dad27e02536d8eedf342c4b073a",
-          "validation": "candidate"
+          "validation": "approved"
         },
         {
           "backend": "macos-x64",
           "name": "llama-prism-b12397-30256a2-bin-macos-x64.tar.gz",
           "size": 13289995,
           "sha256": "cd359902378fa3d3cc6f2fa904d55541d8f4bd56b0160d3f9d06c609bc21be35",
-          "validation": "candidate"
+          "validation": "approved"
         },
         {
           "backend": "win-cpu-x64",
           "name": "llama-prism-b12397-30256a2-bin-win-cpu-x64.zip",
           "size": 19413666,
           "sha256": "ecf5a4388c3669a0b9c3799e4af248595125ade73e99ed6116adb5d83757c319",
-          "validation": "candidate"
+          "validation": "approved"
         },
         {
           "backend": "win-cuda-12.4-x64",
           "name": "llama-prism-b12397-30256a2-bin-win-cuda-12.4-x64.zip",
           "size": 353482430,
           "sha256": "a0a2051edbda888297c4ded658164692e4f8482cc1b591a48141e21979aa85d4",
-          "validation": "candidate",
+          "validation": "approved",
           "min_driver": "551.61",
           "companion_backend": "win-cudart-12.4-x64"
         },
@@ -100,7 +100,7 @@
           "name": "llama-prism-b12397-30256a2-bin-win-cuda-13.3-x64.zip",
           "size": 222667322,
           "sha256": "77adf6e71d36d2fe0f1d3a423961d5b017178fa3a446b166105b501a4280b280",
-          "validation": "candidate",
+          "validation": "approved",
           "min_driver": "581.15",
           "min_compute_capability": "7.5",
           "companion_backend": "win-cudart-13.3-x64"
@@ -110,7 +110,7 @@
           "name": "cudart-llama-bin-win-cuda-12.4-x64.zip",
           "size": 391443627,
           "sha256": "8c79a9b226de4b3cacfd1f83d24f962d0773be79f1e7b75c6af4ded7e32ae1d6",
-          "validation": "candidate",
+          "validation": "approved",
           "companion": true
         },
         {
@@ -118,7 +118,7 @@
           "name": "cudart-llama-bin-win-cuda-13.3-x64.zip",
           "size": 390970417,
           "sha256": "1462a050eb4c684921ba51dcc4cc488a036674c3e73e9945ee705b854808d03e",
-          "validation": "candidate",
+          "validation": "approved",
           "companion": true
         },
         {
@@ -126,14 +126,14 @@
           "name": "llama-prism-b12397-30256a2-bin-win-hip-radeon-x64.zip",
           "size": 391742710,
           "sha256": "1a664cd05fc64cf1d2422931d3152c3f4ca6fae6997697a0e5610fd1fee25f8a",
-          "validation": "candidate"
+          "validation": "approved"
         },
         {
           "backend": "win-vulkan-x64",
           "name": "llama-prism-b12397-30256a2-bin-win-vulkan-x64.zip",
           "size": 26908663,
           "sha256": "003e7960fec6b9178dda8be25516a5f77dbaf04250df106b1116becfdd62e7ff",
-          "validation": "candidate"
+          "validation": "approved"
         }
       ]
     },
