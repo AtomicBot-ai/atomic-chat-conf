@@ -2,7 +2,7 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { isDeepStrictEqual } from 'node:util'
-import { COLLECTION_FIELDS, projectCollection, validateCatalog } from './model-catalog.mjs'
+import { atomicEngineBaseline, COLLECTION_FIELDS, projectCollection, validateCatalog } from './model-catalog.mjs'
 
 const directoryFlag = process.argv.indexOf('--directory')
 const directory = directoryFlag < 0 ? new URL('../../models/', import.meta.url) : pathToFileURL(resolve(process.argv[directoryFlag + 1]) + '/')
@@ -10,7 +10,13 @@ const catalog = validateCatalog(JSON.parse(readFileSync(new URL('catalog.json', 
 // An older release may qualify different files. Carry only the audited mirror
 // metadata, preserving the release's original model and variant selection.
 const releaseFlag = process.argv.indexOf('--mirror-baseline-from')
+const engineFlag = process.argv.indexOf('--atomic-engine-baseline-from')
 let baseline = catalog
+if (engineFlag >= 0) {
+  if (releaseFlag >= 0 || !process.argv.includes('--baseline'))
+    throw new Error('Use --atomic-engine-baseline-from <client-catalog> with --baseline <output> only')
+  baseline = atomicEngineBaseline(catalog, JSON.parse(readFileSync(resolve(process.argv[engineFlag + 1]), 'utf8')))
+}
 if (releaseFlag >= 0) {
   baseline = validateCatalog(JSON.parse(readFileSync(resolve(process.argv[releaseFlag + 1]), 'utf8')))
   for (const [id, model] of Object.entries(baseline.models)) {
@@ -44,7 +50,7 @@ for (let i = 0; i < process.argv.length; i++) if (process.argv[i] === '--baselin
 }
 
 // A release-only refresh never rewrites historical exports.
-if (releaseFlag >= 0) process.exit(failed ? 1 : 0)
+if (releaseFlag >= 0 || engineFlag >= 0) process.exit(failed ? 1 : 0)
 
 // New collections have no released legacy URL. Never create a second FLM catalog.
 const exports = ['recommended', ...Object.keys(COLLECTION_FIELDS)]

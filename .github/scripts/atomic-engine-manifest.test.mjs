@@ -7,6 +7,8 @@ const json = (path) => JSON.parse(readFileSync(new URL('../../' + path, import.m
 const repo = 'AtomicChat/Qwen4-35B-A3B-GGUF'
 const uncensored = 'AtomicChat/Qwen4-35B-A3B-Uncensored-GGUF'
 const rco = 'AtomicChat/Qwen4-35B-A3B-Uncensored-GSQ-RCO-GGUF'
+const muse = 'AtomicChat/Muse-Glimmer-1.5-30B-GGUF'
+const nano = 'AtomicChat/NemoChonk-Nano-95B-A7B-GGUF'
 const deepseek = [
   'AtomicChat/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF',
   'AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF',
@@ -16,8 +18,10 @@ const catalog = json('models/catalog.json')
 const r7Catalog = structuredClone(catalog)
 r7Catalog.models['chat:' + deepseek[1]] = json('.github/fixtures/atomic-engine-r7-uncensored.json')
 const { releases, extra_quants = [], extra_weight_layouts = [] } = json('backends/atomic-engine-manifest.json')
+const legacyEntries = catalog.collections['atomic-engine-models'].entries
+const v5Entries = catalog.collections['atomic-engine-v5-models'].entries
 const allowed = new Map(
-  catalog.collections['atomic-engine-models'].entries.map(({ model, variant }) => [
+  [...legacyEntries, ...v5Entries].map(({ model, variant }) => [
     model,
     catalog.models[model].variants[variant].files,
   ])
@@ -78,8 +82,10 @@ test('Atomic Engine references the existing Qwen4 chat card and every released q
         const historical = quant.model_repo === deepseek[1] &&
           r7Catalog.models[id].files.some((f) => f.model_id === quant.model_id)
         const source = historical ? r7Catalog : catalog
+        const sharedId = quant.runtime === 'muse-glimmer' && variant.target.endsWith('-cuda13')
+          ? quant.model_id.replace('1.5', '1_5') : quant.model_id
         const weights = source.models[id].files
-          .filter((f) => f.model_id === quant.model_id)
+          .filter((f) => f.model_id === sharedId)
           .sort((a, b) => a.path.localeCompare(b.path))
         assert.ok(weights.length, quant.model_id)
         assert.ok(
@@ -183,7 +189,11 @@ test('prepares r2-compatible launch options and complete quant pins from matchin
 })
 
 test('discovery weights have immutable downloads and grant no release eligibility', () => {
-  assert.deepEqual([...allowed.keys()], [rco, repo, uncensored, ...deepseek].map((id) => 'chat:' + id))
+  assert.deepEqual(legacyEntries.map(ref => ref.model), [rco, repo, uncensored, ...deepseek].map(id => 'chat:' + id))
+  assert.deepEqual(v5Entries, [muse, nano].map(id => ({ model: 'chat:' + id, variant: 'atomic-engine' })))
+  const leaked = structuredClone(catalog)
+  leaked.collections['atomic-engine-models'].entries.push(v5Entries[0])
+  assert.throws(() => catalogQuants(leaked), /Incompatible engine collection/)
   const entries = catalog.collections['atomic-engine-discovery'].entries
   for (const { model, variant } of entries) {
     const card = catalog.models[model]
@@ -441,4 +451,74 @@ test('r8 selects Auto 3 only for CUDA drafting and adds the twelve standalone RC
       assert.equal(v.quants.some((q) => q.runtime === 'maya-ds4'), cuda)
     }
   }
+})
+
+const r16Index = json('.github/fixtures/atomic-engine-r16.json')
+const revision = 'b3c5b043fa7b7940de4203ecb454c61761e75ebe'
+const previous = { releases: releases.slice(releases.findIndex(r => r.tag === r16Index.tag) + 1) }
+
+test('r16 regenerates from the package index and preserves the full r9 matrix and split layouts', () => {
+  const release = releases.find(r => r.tag === r16Index.tag)
+  const base = releases.find(r => r.tag === 'atomic-v0.1.66-r9')
+  assert.deepEqual(prepareAtomicEngine(r16Index, revision, catalog, previous), release)
+  assert.equal(release.adapter_version, 5)
+  assert.equal(release.minimum_core_version, '0.26.10')
+  assert.deepEqual(release.variants.map(v => v.target), base.variants.map(v => v.target))
+  assert.deepEqual(extra_weight_layouts.filter(l => l.tag === release.tag),
+    extra_weight_layouts.filter(l => l.tag === base.tag).map(l => ({ ...l, tag: release.tag })))
+  const assets = catalog.models['chat:' + muse].variants['atomic-engine'].muse_assets
+  assert.equal(assets.repo, muse)
+  assert.equal(assets.revision, '2c196a1998a5cc4555840d64655386d1014014ea')
+  assert.deepEqual(assets.files.map(f => f.size), [6412, 6544, 282636])
+  assert.equal(catalog.models['chat:' + nano].definition.revision, '2c976a2ae843a4847bb681f62ece2e378c495f6e')
+  assert.equal(catalog.models['chat:' + muse].definition.revision, '619390072127e77440c743b493326064e7d00146')
+  for (const { target, engine, muse_assets, quants, ...rest } of release.variants) {
+    const prior = base.variants.find(v => v.target === target)
+    const metal = target.endsWith('-metal')
+    const windows = target.startsWith('windows-')
+    const original = quants.filter(q => !q.runtime || q.runtime === 'maya-ds4')
+    assert.deepEqual({ target, engine: prior.engine, quants: original, ...rest }, prior)
+    const names = metal ? ['selector.bin', 'vocab.bin'] : windows ? ['muse-rep.bin'] : ['muse-rep.bin', 'selector.bin']
+    assert.deepEqual(muse_assets, { ...assets, files: names.map(name => assets.files.find(f => f.name === name)) })
+    const glimmer = quants.filter(q => q.runtime === 'muse-glimmer')
+    const id = 'AtomicChat/Muse-Glimmer-1.5-30B-' + (metal ? 'IQ4_XS' : 'GSQ-RCO-7460M-IQ2_XXS_XS')
+    assert.deepEqual(glimmer.map(q => q.model_id), [id])
+    const [q] = glimmer
+    assert.deepEqual([q.model_repo, q.context_length, q.reasoning, q.tools, q.mtp], [muse, 32768, false, true, false])
+    assert.deepEqual(q.dflash2, windows ? undefined : {
+      size: 1573620736, sha256: 'ade49be1cfe1eb9c697431ebd0c86533529207ce19bebc8b98d1ecabe755611a',
+      revision: '619390072127e77440c743b493326064e7d00146',
+    })
+    const nanos = quants.filter(q => q.runtime === 'nemochonk')
+    const suffixes = metal ? ['IQ2_M'] : ['IQ2_M', 'Q4_K_M', 'MXFP4_MOE']
+    assert.deepEqual(nanos.map(q => q.model_id), suffixes.map(suffix => 'AtomicChat/NemoChonk-Nano-95B-A7B-Preview-' + suffix))
+    assert.deepEqual(nanos.map(q => q.weights.length), metal ? [1] : [1, 2, 2])
+    for (const n of nanos) {
+      assert.deepEqual([n.model_repo, n.context_length, n.reasoning, n.tools, n.mtp], [nano, 1048576, true, true, false])
+      assert.deepEqual(n.dflash2, {
+        size: 1843449008, sha256: '7c0a4ac72bc969c3dcef2f78ad68e23997580f71423c361c5f7cb50af8c071e1',
+        revision: '2c976a2ae843a4847bb681f62ece2e378c495f6e',
+      })
+    }
+  }
+})
+
+test('r16 rejects missing targets, unpinned assets, unsupported weights and incomplete splits', () => {
+  const prepare = (data, index = r16Index) => prepareAtomicEngine(index, revision, data, previous)
+  assert.throws(() => prepare(catalog, { ...r16Index, artifacts: r16Index.artifacts.slice(1) }), /mismatched release asset/)
+  const mutate = (repo, change, error) => {
+    const data = structuredClone(catalog)
+    change(data.models['chat:' + repo].variants['atomic-engine'])
+    assert.throws(() => prepare(data), error)
+  }
+  mutate(muse, v => { v.muse_assets.files[1].name = '../selector.bin' }, /Invalid Muse asset/)
+  mutate(muse, v => { v.muse_assets.revision = 'main' }, /Invalid Muse assets/)
+  mutate(muse, v => v.files.push('Muse-Glimmer-1.5-30B-IQ2_M.gguf'), /Invalid muse-glimmer/)
+  mutate(muse, v => { delete v.dflash2 }, /Invalid muse-glimmer/)
+  mutate(muse, v => { v.tools = false }, /Invalid muse-glimmer/)
+  mutate(muse, v => { v.context_length = 4096 }, /Invalid muse-glimmer/)
+  mutate(nano, v => { v.tools = false }, /Invalid nemochonk/)
+  mutate(nano, v => { delete v.dflash2['dflash2/model.safetensors'].revision }, /Invalid nemochonk/)
+  mutate(nano, v => v.files.pop(), /Incomplete shard set/)
+  mutate(nano, v => v.files.shift(), /Missing or duplicate/)
 })

@@ -7,6 +7,8 @@ export const COLLECTION_FIELDS = {
   'litert-lm-models': 'models', 'geniex-models': 'models', 'foundry-local-models': 'models',
 }
 export const COMMIT = /^[0-9a-f]{40}$/
+export const engineCollections = ['atomic-engine-models', 'atomic-engine-v5-models']
+const engineCatalogs = [...engineCollections, 'atomic-engine-discovery']
 const record = value => value !== null && typeof value === 'object' && !Array.isArray(value)
 
 // Hub shows the date of the selected HF commit, even when main has moved on.
@@ -62,11 +64,49 @@ export function validateCatalog(catalog, options) {
     }
   }
   for (const name of ['recommended', ...Object.keys(COLLECTION_FIELDS)]) projectCollection(catalog, name)
-  if (catalog.collections['atomic-engine-discovery']) projectCollection(catalog, 'atomic-engine-discovery')
+  for (const name of engineCatalogs)
+    if (catalog.collections[name]) projectCollection(catalog, name)
   projectFastflowlm(catalog, options)
   projectStrata(catalog, options?.strataCandidate)
   validateSplashCatalog(catalog)
   return catalog
+}
+
+/** Add the two adapter 5 runtimes without changing the client's other release selections. */
+export function atomicEngineBaseline(catalog, client) {
+  const result = structuredClone(client)
+  // The upstream llama.cpp toggle uses the same Muse release, with two draft choices.
+  const museDrafts = 'auxiliary:AtomicChat/Muse-Glimmer-1.5-30B-GGUF'
+  if (catalog.models[museDrafts]) result.models[museDrafts] = structuredClone(catalog.models[museDrafts])
+  const name = 'atomic-engine-v5-models'
+  const source = catalog.collections[name]
+  result.collections[name] = structuredClone(source)
+  // Migrate pre-release snapshots that exposed these references to older readers.
+  const legacy = result.collections['atomic-engine-models']
+  if (legacy) legacy.entries = legacy.entries.filter(ref => !source.entries.some(v5 => v5.model === ref.model))
+  result.updated_at = catalog.updated_at
+  for (const { model, variant } of source.entries) {
+    const current = catalog.models[model]
+    const selection = current.variants[variant]
+    const card = result.models[model] ??= { ...structuredClone(current), files: [], variants: {} }
+    if (card.definition.revision !== current.definition.revision)
+      throw new Error('Conflicting shared model pins for ' + model)
+    // Earlier Nano previews already have the same weight pins but predate tool calling.
+    if (selection.runtime === 'nemochonk') {
+      card.definition.summary = current.definition.summary
+      card.definition.categories = [...new Set([...(card.definition.categories ?? []), ...current.definition.categories])]
+    }
+    for (const path of selection.files) {
+      const pin = current.files.find(file => file.path === path)
+      const prior = card.files.find(file => file.path === path)
+      if (!pin?.model_id || (prior && (prior.size !== pin.size || prior.sha256 !== pin.sha256)))
+        throw new Error('Conflicting shared model pins for ' + model)
+      if (prior) prior.model_id = pin.model_id
+      else card.files.push(structuredClone(pin))
+    }
+    card.variants[variant] = structuredClone(selection)
+  }
+  return validateCatalog(result)
 }
 
 /** Restore the historical wire shape, including which entries did not expose revision. */
@@ -75,11 +115,16 @@ export function projectCollection(catalog, name, pinned = false) {
   if (name === 'fastflowlm-models') return projectFastflowlm(catalog)
   const collection = catalog.collections[name]
   if (!record(collection) || !record(collection.header)) throw new Error(`Missing model collection ${name}`)
-  const atomic = name === 'atomic-engine-models' || name === 'atomic-engine-discovery'
+  const atomic = engineCatalogs.includes(name)
   const model = (id, variant) => {
     const entry = catalog.models[id]
     if (!entry) throw new Error(`Unknown model reference ${id}`)
     if (typeof variant !== 'string' || !record(entry.variants[variant])) throw new Error(`Unknown model variant ${variant} of ${id}`)
+    if (atomic) {
+      const v5 = ['muse-glimmer', 'nemochonk'].includes(entry.variants['atomic-engine']?.runtime)
+      if (v5 !== (name === 'atomic-engine-v5-models') || (v5 && variant !== 'atomic-engine'))
+        throw new Error(`Incompatible engine collection ${name} for ${id}`)
+    }
     const expectedKind = name === 'recommended' || name === 'staff-picks' || atomic ? 'chat' : name === 'atomic-prism-models' ? 'prism' : name.replace(/-models$/, '')
     if (entry.kind !== expectedKind) throw new Error(`Invalid model kind in ${name}`)
     const data = structuredClone(entry.definition)

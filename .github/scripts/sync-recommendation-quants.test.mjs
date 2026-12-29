@@ -195,6 +195,15 @@ test('Maya staff picks keep their qualified shards, DSpark and projector during 
   assert.equal(result.refreshed, 0)
 })
 
+test('an adapter 5 weight shared with a recommendation retains its qualified pin', async () => {
+  const input = structuredClone(catalog)
+  input.collections['atomic-engine-v5-models'] = { entries: [{ model: 'R', variant: 'engine' }] }
+  const result = await syncQuants(input, async (_, revision) => revision
+    ? { sha: old, siblings: [file('q4.gguf')] }
+    : { sha: head, siblings: [file('replacement.gguf')], lastModified }, assert.fail)
+  assert.deepEqual(result.catalog.models.R, model)
+})
+
 test('a replaced Atomic Engine weight retains the verified release pin while another model advances', async () => {
   const input = structuredClone(catalog)
   input.collections['atomic-engine-models'] = { entries: [{ model: 'R', variant: 'engine' }] }

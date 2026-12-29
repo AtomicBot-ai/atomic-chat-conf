@@ -6,7 +6,7 @@ import { spawnSync } from 'node:child_process'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { readFileSync, writeFileSync, mkdtempSync, rmSync } from 'node:fs'
-import { COLLECTION_FIELDS, validateCatalog, projectCollection } from './model-catalog.mjs'
+import { atomicEngineBaseline, COLLECTION_FIELDS, validateCatalog, projectCollection } from './model-catalog.mjs'
 const catalog = JSON.parse(readFileSync(new URL('../../models/catalog.json', import.meta.url), 'utf8'))
 const legacyCollections = ['recommended', ...Object.keys(COLLECTION_FIELDS)]
 
@@ -134,4 +134,68 @@ test('the audio export preserves its pinned source and refreshes the repository 
   const updated = await refreshCatalogSource(catalog, id, model.repo, model.revision, { fetch: async () => Response.json(metadata) })
   assert.equal(updated.models[id].definition.quants[0].sha256, quant.sha256)
   assert.deepEqual(projectCollection(updated, 'audio').models.find(m => m.id === model.id).quants, model.quants)
+})
+
+test('engine baseline refresh upserts only Muse and Nano without changing client pins or order', () => {
+  const client = structuredClone(catalog)
+  const name = 'atomic-engine-models'
+  const v5 = 'atomic-engine-v5-models'
+  delete client.collections[v5]
+  const variant = 'atomic-engine'
+  const muse = 'chat:AtomicChat/Muse-Glimmer-1.5-30B-GGUF'
+  const nano = 'chat:AtomicChat/NemoChonk-Nano-95B-A7B-GGUF'
+  const qwen = 'chat:AtomicChat/Qwen4-35B-A3B-GGUF'
+  const drafts = 'auxiliary:AtomicChat/Muse-Glimmer-1.5-30B-GGUF'
+  delete client.models[drafts]
+  const spark = 'auxiliary:rtx-spark:test'
+  client.models[spark] = { kind: 'auxiliary', definition: {}, format: 'gguf', variants: { default: {} } }
+  client.models[qwen].variants[variant].files.length = 3
+  client.models[qwen].definition.revision = 'a'.repeat(40)
+  client.collections[name].entries = [{ model: muse, variant: 'default' }, { model: qwen, variant }]
+  delete client.models[nano]
+  const card = client.models[muse]
+  card.variants.IQ4_XS = { quant: 'IQ4_XS' }
+  card.metadata.likes = 123
+  const [first, second] = card.variants[variant].files
+  const shared = card.files.find(file => file.path === first)
+  delete shared.model_id
+  card.files = card.files.filter(file => file.path !== second)
+  delete card.variants[variant]
+
+  const expected = structuredClone(client)
+  expected.collections[name].entries = [{ model: qwen, variant }]
+  expected.collections[v5] = catalog.collections[v5]
+  expected.models[nano] = catalog.models[nano]
+  expected.models[drafts] = catalog.models[drafts]
+  assert.deepEqual(catalog.models[drafts].definition.required, [
+    'dflash-Muse-Glimmer-1.5-30B-Q4_0.gguf',
+    'dflash-Muse-Glimmer-1.5-30B-Q8_0.gguf',
+  ])
+  expected.models[muse].variants[variant] = catalog.models[muse].variants[variant]
+  expected.models[muse].files.find(file => file.path === first).model_id = 'AtomicChat/Muse-Glimmer-1.5-30B-IQ4_XS'
+  expected.models[muse].files.push(catalog.models[muse].files.find(file => file.path === second))
+  const result = atomicEngineBaseline(catalog, client)
+  assert.deepEqual(result, expected)
+  const preview = structuredClone(result)
+  const oldMuse = preview.models[muse].variants[variant]
+  oldMuse.context_length = 4096
+  delete oldMuse.tools
+  oldMuse.summary = 'Text chat with final answers only.'
+  preview.models[nano].definition.summary = 'Text chat with reasoning.'
+  preview.models[nano].definition.categories = ['general', 'reasoning']
+  delete preview.models[nano].variants[variant].tools
+  const refreshed = atomicEngineBaseline(catalog, preview)
+  assert.deepEqual(refreshed, expected)
+  const newMuse = refreshed.models[muse].variants[variant]
+  assert.equal(newMuse.tools, true)
+  assert.equal(newMuse.context_length, 32768)
+  assert.match(newMuse.summary, /tool calling/)
+  assert.equal(refreshed.models[nano].variants[variant].tools, true)
+  assert.ok(refreshed.models[nano].definition.categories.includes('tools'))
+  assert.match(refreshed.models[nano].definition.summary, /tool calling/)
+  assert.deepEqual(atomicEngineBaseline(catalog, refreshed), expected)
+  result.collections[name].entries.push({ model: nano, variant })
+  assert.throws(() => validateCatalog(result), /Incompatible engine collection/)
+  shared.size++
+  assert.throws(() => atomicEngineBaseline(catalog, client), /Conflicting shared model pins/)
 })

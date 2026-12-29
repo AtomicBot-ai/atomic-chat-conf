@@ -3247,6 +3247,18 @@ node .github/scripts/export-model-catalog.mjs --baseline ../Atomic-Chat/core/src
 
 Add `--check` to validate those copies offline. Publish compatible conf data, release core, then update the clients' exact core pins and lockfiles before releasing either client.
 
+For a client with independent release selections, use the command below to add
+or update the optional `atomic-engine-v5-models` collection, selected files
+and `atomic-engine` variants for Muse Glimmer and NemoChonk Nano. It refreshes
+the Nano summary and adds missing categories to existing preview cards. The exporter
+moves any preview references out of the legacy collection while keeping its
+other entries in order. The export takes the catalog timestamp and preserves
+the client's Qwen4 pins, other variants, metadata and RTX Spark records.
+A conflicting revision or selected file stops the export. Legacy exports stay unchanged.
+
+```sh
+node .github/scripts/export-model-catalog.mjs --atomic-engine-baseline-from <existing-client-catalog> --baseline <output-catalog>
+```
 
 ## FastFlowLM builds and host environment
 
@@ -3477,7 +3489,13 @@ For offline schema tests, set `AJV_CLI` to an installed
 
 ### Atomic Engine
 
-The Hub collection `atomic-engine-models` references exact GGUF files on the Qwen4 and DeepSeek V4.1 Flash 1214 cards.
+The Hub collection `atomic-engine-models` selects Qwen4 and DeepSeek V4.1 Flash 1214.
+Released clients use every reference in that collection to offer a launch action.
+Keep Muse Glimmer 1.5 and NemoChonk Nano exclusively in the optional
+`atomic-engine-v5-models` collection. Older readers ignore it. Adapter 5 clients
+read both collections from the same snapshot and filter the new selections by
+platform. A snapshot without the new collection offers no adapter 5 launches.
+The regular GGUF card keeps its full file list for other engines.
 The release manifest lists the quants qualified for each target. Base and
 Uncensored models use distinct model IDs because some shards are byte-identical.
 The Hub filter takes its other GGUF choices from the `strata-poly` families
@@ -3486,7 +3504,7 @@ counts as one choice. Prefer an AtomicChat release of the same checkpoint and
 quant when its weight layout matches the loader. Use the discovery variant's
 `files` list when a shared repository also contains other weights.
 Keep the upstream source for sizes with a different layout. The Run action
-and release generator use only `atomic-engine-models`.
+and release generator use only the two launch collections above.
 
 #### Adding compatible weights to an installed build
 
@@ -3580,11 +3598,57 @@ last production release and the qualification results for the new archive.
 | `windows-x86_64-cuda13` | `sm_86`, `sm_89`, `sm_120` | `580.65` |
 | `linux-x86_64-cuda13` | `sm_86`, `sm_89`, `sm_120` | `580.65` |
 
+**Revision r16** requires adapter 5 and Core 0.26.10 or later.
+The [package index](.github/fixtures/atomic-engine-r16.json) for
+`b3c5b043fa7b7940de4203ecb454c61761e75ebe` supplies the archive pins.
+The release retains the r9 GPU and driver limits, Qwen4 and Maya selections
+and both alternate Metal layouts. This rollout has an explicit qualification
+exception. Linux CUDA and the complete per-platform quant matrix still need
+native launch, generation, draft and tool checks. The upstream llama.cpp
+inference checks do not qualify atomic-engine.
+
+| Target | Muse GGUF suffix | Required files under `muse-assets/` | Nano GGUF suffixes |
+| --- | --- | --- | --- |
+| Metal | `IQ4_XS` | `selector.bin`, `vocab.bin` | `IQ2_M` |
+| Linux CUDA 13 | `GSQ-RCO-7460M-IQ2_XXS_XS` | `muse-rep.bin`, `selector.bin` | `IQ2_M`, `Q4_K_M`, `MXFP4_MOE` |
+| Windows CUDA 13 | `GSQ-RCO-7460M-IQ2_XXS_XS` | `muse-rep.bin` | `IQ2_M`, `Q4_K_M`, `MXFP4_MOE` |
+
+The generator requires `tools: true` on both adapter 5 `atomic-engine` variants.
+Neither runtime uses MTP. Core preserves `tools: false` on earlier local
+adapter 5 installations. Include both tool calls and tool results in the
+remaining qualification checks.
+
+Muse supports OpenAI function tools with `tool_choice` set to `auto` or `none`.
+Strict schemas and forced calls are unsupported. Reasoning stays disabled.
+The manifest sets a maximum of 32,768 tokens for Muse with tools. Core defaults
+to 4,096 tokens on memory-constrained devices. Earlier Muse installations
+without tools retain their 4,096-token maximum.
+Pin its [worker files](https://huggingface.co/AtomicChat/Muse-Glimmer-1.5-30B-GGUF/tree/2c196a1998a5cc4555840d64655386d1014014ea/muse-assets)
+independently of its [weights](https://huggingface.co/AtomicChat/Muse-Glimmer-1.5-30B-GGUF/tree/619390072127e77440c743b493326064e7d00146).
+
+[Nano](https://huggingface.co/AtomicChat/NemoChonk-Nano-95B-A7B-GGUF/tree/2c976a2ae843a4847bb681f62ece2e378c495f6e)
+supports reasoning and tool calling on every adapter 5 target and quant listed
+above. Adapter 4 Nano always requires `tools: false`.
+The Nano GGUF training limit is 1,048,576 tokens. Use
+`--context-cap` and take the active window from `READY`. Q4_K_M and MXFP4_MOE
+each require two ordered shards.
+
+Core downloads a draft at the first eligible model load by default. Set
+`download_dflash2` to `false` to use only verified local drafts. Each adapter 5
+`quant.dflash2` pins size, SHA-256 and revision in `model_repo`. Nano uses
+`dflash2/model.safetensors` on all three targets. Muse uses
+`dflash-Muse-Glimmer-1.5-30B-Q4_0.gguf` on Metal and eligible Linux GPUs.
+On Linux, Core checks the selected GPU against the r16 profiles before
+downloading the draft. RTX 3070 uses the repetition network without a
+neighboring draft so Auto can stream layers from RAM when needed. Keep
+these files out of weight choices. Adapter 4 Nano pins omit the revision.
+The variant-level `dflash2` remains exclusive to Qwen4.
+
 Revision r10 updates Windows CUDA only. It rechecks available memory when
 KV cache growth is refused just after the expert cache shrinks. All Windows
 launch options, GPU requirements and model pins carry over from r9.
-Linux and macOS clients still select r9. The next full candidate uses r9
-as its template so it includes all three targets.
+Clients on earlier compatible Core versions still select r9 on Linux and
+macOS. Revision r16 uses r9 as its template to include all three targets.
 
 Revision r9 reuses the r8 archives. It adds Linux support for SM 8.6 and 8.9.
 Core downloads by tag, so publish the same three archives under r9 before
