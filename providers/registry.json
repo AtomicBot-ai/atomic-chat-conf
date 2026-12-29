@@ -1,7 +1,7 @@
 {
   "$schema": "./schema.json",
   "schema_version": 1,
-  "updated_at": "2026-12-16T00:00:00Z",
+  "updated_at": "2026-12-17T00:00:00Z",
   "providers": [
     {
       "active": true,
@@ -1479,6 +1479,54 @@
         }
       ],
       "supports_model_listing": true
+    },
+    {
+      "active": true,
+      "api_key": "",
+      "base_url": "https://api.hopscotchlabs.ai/v1",
+      "explore_models_url": "https://hopscotchlabs.ai/models",
+      "provider": "hopscotch",
+      "settings": [
+        {
+          "key": "api-key",
+          "title": "API Key",
+          "description": "Hopscotch uses API keys for authentication. Create one at [hopscotchlabs.ai/keys](https://platform.hopscotchlabs.ai/keys).",
+          "controller_type": "input",
+          "controller_props": {
+            "placeholder": "Insert API Key",
+            "value": "",
+            "type": "password",
+            "input_actions": ["unobscure", "copy"]
+          }
+        },
+        {
+          "key": "base-url",
+          "title": "Base URL",
+          "description": "The base OpenAI-compatible endpoint to use. See the [Hopscotch docs](https://docs.hopscotchlabs.ai/integrations/overview) for more information.",
+          "controller_type": "input",
+          "controller_props": {
+            "placeholder": "https://api.hopscotchlabs.ai/v1",
+            "value": "https://api.hopscotchlabs.ai/v1"
+          }
+        }
+      ],
+      "models": [
+        {
+          "id": "z-ai/glm-5.3",
+          "name": "GLM-5.3",
+          "version": "1.0",
+          "description": "Zhipu GLM-5.3 through Hopscotch. 1M context, tool calling.",
+          "capabilities": ["completion", "tools", "reasoning"]
+        },
+        {
+          "id": "google-aistudio/gemini-4-neon",
+          "name": "Gemini 4 Neon",
+          "version": "1.0",
+          "description": "Google Gemini 4 Neon through Hopscotch. 1M context, tool calling.",
+          "capabilities": ["completion", "tools"]
+        }
+      ],
+      "supports_model_listing": false
     }
   ]
 }
