@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { isDeepStrictEqual } from 'node:util'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { COMMIT, updateChatLastModified, validateCatalog } from './model-catalog.mjs'
+import { COMMIT, engineCollections, updateChatLastModified, validateCatalog } from './model-catalog.mjs'
 import { canonicalJSON } from './runtime-descriptor-immutability.mjs'
 import { withoutStrata } from './strata-legacy-catalog.mjs'
 
@@ -211,7 +211,7 @@ export async function syncQuants(catalog, getMetadata, warn = console.warn, tier
       }
       // An explicitly qualified selection must remain byte-identical. The normal
       // Qwen4 Hub cards have independent revisions from the Atomic Engine cards.
-      const qualifiedPaths = ['atomic-engine-models', 'atomic-engine-discovery'].flatMap((name) =>
+      const qualifiedPaths = [...engineCollections, 'atomic-engine-discovery'].flatMap((name) =>
         (updated.collections[name]?.entries ?? [])
           .filter((ref) => ref.model === id)
           .flatMap((ref) => model.variants[ref.variant].files ?? model.files.map((file) => file.path))

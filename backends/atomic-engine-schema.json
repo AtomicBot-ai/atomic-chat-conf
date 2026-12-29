@@ -43,7 +43,20 @@
             }
           },
           "quants": {
-            "$ref": "#/definitions/variant/properties/quants"
+            "allOf": [
+              {
+                "$ref": "#/definitions/variant/properties/quants"
+              },
+              {
+                "items": {
+                  "properties": {
+                    "runtime": {
+                      "const": "maya-ds4"
+                    }
+                  }
+                }
+              }
+            ]
           }
         }
       }
@@ -164,19 +177,50 @@
           "pattern": "^[a-zA-Z0-9_-][\\w.-]*/[a-zA-Z0-9_-][\\w.-]*$"
         },
         "runtime": {
-          "const": "maya-ds4"
+          "enum": [
+            "maya-ds4",
+            "nemochonk",
+            "muse-glimmer"
+          ]
         },
         "dspark": {
           "$ref": "#/definitions/companion"
         },
         "projectors": {
           "$ref": "#/definitions/companion"
+        },
+        "dflash2": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "size",
+            "sha256"
+          ],
+          "properties": {
+            "size": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "revision": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{40}$"
+            }
+          }
         }
       },
       "if": {
         "required": [
           "runtime"
-        ]
+        ],
+        "properties": {
+          "runtime": {
+            "const": "maya-ds4"
+          }
+        }
       },
       "then": {
         "required": [
@@ -194,7 +238,48 @@
           "dspark": false,
           "projectors": false
         }
-      }
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"model_repo": {"const": "AtomicChat/Muse-Glimmer-1.5-30B-GGUF"}}},
+          "then": {"required": ["runtime"], "properties": {"runtime": {"const": "muse-glimmer"}}}
+        },
+        {
+          "if": {"properties": {"model_repo": {"const": "AtomicChat/NemoChonk-Nano-95B-A7B-GGUF"}}},
+          "then": {"required": ["runtime"], "properties": {"runtime": {"const": "nemochonk"}}}
+        },
+        {
+          "if": {"required": ["runtime"], "properties": {"runtime": {"const": "nemochonk"}}},
+          "then": {
+            "properties": {
+              "model_repo": {"const": "AtomicChat/NemoChonk-Nano-95B-A7B-GGUF"},
+              "context_length": {"minimum": 2, "maximum": 2147481599},
+              "mtp": {"const": false},
+              "reasoning": {"const": true},
+              "model_id": {
+                "enum": [
+                  "AtomicChat/NemoChonk-Nano-95B-A7B-Preview-IQ2_M",
+                  "AtomicChat/NemoChonk-Nano-95B-A7B-Preview-Q4_K_M",
+                  "AtomicChat/NemoChonk-Nano-95B-A7B-Preview-MXFP4_MOE"
+                ]
+              }
+            }
+          },
+          "else": {
+            "if": {"required": ["runtime"], "properties": {"runtime": {"const": "muse-glimmer"}}},
+            "then": {
+              "properties": {
+                "model_repo": {"const": "AtomicChat/Muse-Glimmer-1.5-30B-GGUF"},
+                "context_length": {"const": 32768},
+                "tools": {"const": true},
+                "mtp": {"const": false},
+                "reasoning": {"const": false}
+              }
+            },
+            "else": {"properties": {"dflash2": false}}
+          }
+        }
+      ]
     },
     "variant": {
       "type": "object",
@@ -291,6 +376,9 @@
               "$ref": "#/definitions/file"
             }
           }
+        },
+        "muse_assets": {
+          "$ref": "#/definitions/muse_assets"
         }
       },
       "if": {
@@ -327,7 +415,12 @@
           "quants": {
             "items": {
               "properties": {
-                "runtime": false
+                "runtime": {
+                  "enum": [
+                    "muse-glimmer",
+                    "nemochonk"
+                  ]
+                }
               }
             }
           }
@@ -335,26 +428,141 @@
       },
       "allOf": [
         {
-          "if": {
-            "required": [
-              "dflash2"
-            ]
-          },
+          "if": {"required": ["dflash2"]},
           "then": {
             "properties": {
-              "target": {
-                "enum": [
-                  "windows-x86_64-cuda13",
-                  "linux-x86_64-cuda13"
-                ]
+              "target": {"enum": ["windows-x86_64-cuda13", "linux-x86_64-cuda13"]},
+              "mtp_args": {"const": ["--spec-auto"]}
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "quants": {
+                "contains": {"required": ["runtime"], "properties": {"runtime": {"const": "muse-glimmer"}}}
+              }
+            }
+          },
+          "then": {
+            "required": ["muse_assets"],
+            "properties": {
+              "target": {"enum": ["macos-arm64-metal", "linux-x86_64-cuda13", "windows-x86_64-cuda13"]}
+            }
+          },
+          "else": {"properties": {"muse_assets": false}}
+        },
+        {
+          "if": {"required": ["target"], "properties": {"target": {"const": "macos-arm64-metal"}}},
+          "then": {
+            "properties": {
+              "muse_assets": {
+                "properties": {
+                  "files": {
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "items": [
+                      {"properties": {"name": {"const": "selector.bin"}}},
+                      {"properties": {"name": {"const": "vocab.bin"}}}
+                    ]
+                  }
+                }
               },
-              "mtp_args": {
-                "const": [
-                  "--spec-auto"
-                ]
+              "quants": {
+                "items": {
+                  "if": {
+                    "required": ["runtime"],
+                    "properties": {"runtime": {"const": "muse-glimmer"}}
+                  },
+                  "then": {
+                    "properties": {"model_id": {"const": "AtomicChat/Muse-Glimmer-1.5-30B-IQ4_XS"}},
+                    "required": ["dflash2"]
+                  },
+                  "else": {
+                    "if": {
+                      "required": ["runtime"],
+                      "properties": {"runtime": {"const": "nemochonk"}}
+                    },
+                    "then": {
+                      "properties": {
+                        "model_id": {"const": "AtomicChat/NemoChonk-Nano-95B-A7B-Preview-IQ2_M"}
+                      }
+                    }
+                  }
+                }
               }
             }
           }
+        },
+        {
+          "if": {"required": ["target"], "properties": {"target": {"const": "linux-x86_64-cuda13"}}},
+          "then": {
+            "properties": {
+              "muse_assets": {
+                "properties": {
+                  "files": {
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "items": [
+                      {"properties": {"name": {"const": "muse-rep.bin"}}},
+                      {"properties": {"name": {"const": "selector.bin"}}}
+                    ]
+                  }
+                }
+              },
+              "quants": {
+                "items": {
+                  "if": {
+                    "required": ["runtime"],
+                    "properties": {"runtime": {"const": "muse-glimmer"}}
+                  },
+                  "then": {
+                    "properties": {
+                      "model_id": {"const": "AtomicChat/Muse-Glimmer-1.5-30B-GSQ-RCO-7460M-IQ2_XXS_XS"}
+                    },
+                    "required": ["dflash2"]
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "required": ["target"],
+            "properties": {"target": {"const": "windows-x86_64-cuda13"}}
+          },
+          "then": {
+            "properties": {
+              "muse_assets": {
+                "properties": {
+                  "files": {
+                    "minItems": 1,
+                    "maxItems": 1,
+                    "items": [{"properties": {"name": {"const": "muse-rep.bin"}}}]
+                  }
+                }
+              },
+              "quants": {
+                "items": {
+                  "if": {
+                    "required": ["runtime"],
+                    "properties": {"runtime": {"const": "muse-glimmer"}}
+                  },
+                  "then": {
+                    "properties": {
+                      "model_id": {"const": "AtomicChat/Muse-Glimmer-1.5-30B-GSQ-RCO-7460M-IQ2_XXS_XS"},
+                      "dflash2": false
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {"properties": {"target": {"pattern": "-cuda12$"}}},
+          "then": {"properties": {"quants": {"items": {"properties": {"runtime": false}}}}}
         }
       ]
     },
@@ -375,7 +583,9 @@
         "adapter_version": {
           "enum": [
             2,
-            3
+            3,
+            4,
+            5
           ]
         },
         "variants": {
@@ -407,7 +617,79 @@
             }
           }
         }
-      }
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"adapter_version": {"maximum": 3}}},
+          "then": {
+            "properties": {
+              "variants": {
+                "items": {
+                  "properties": {"quants": {"items": {"properties": {"runtime": {"const": "maya-ds4"}}}}}
+                }
+              }
+            }
+          },
+          "else": {
+            "if": {"required": ["adapter_version"], "properties": {"adapter_version": {"const": 4}}},
+            "then": {
+              "properties": {
+                "variants": {
+                  "items": {
+                    "allOf": [
+                      {
+                        "properties": {
+                          "quants": {
+                            "items": {
+                              "properties": {
+                                "runtime": {"enum": ["maya-ds4", "nemochonk"]},
+                                "dflash2": {"$ref": "#/definitions/file"}
+                              },
+                              "if": {"required": ["runtime"], "properties": {"runtime": {"const": "nemochonk"}}},
+                              "then": {"properties": {"tools": {"const": false}}}
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "if": {
+                          "required": ["target"],
+                          "properties": {"target": {"const": "macos-arm64-metal"}}
+                        },
+                        "then": {
+                          "properties": {
+                            "quants": {"items": {"properties": {"runtime": {"const": "maya-ds4"}}}}
+                          }
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "variants": {
+                  "items": {
+                    "properties": {
+                      "quants": {
+                        "items": {
+                          "properties": {"dflash2": {"required": ["revision"]}},
+                          "if": {
+                            "required": ["runtime"],
+                            "properties": {"runtime": {"const": "nemochonk"}}
+                          },
+                          "then": {"required": ["dflash2"], "properties": {"tools": {"const": true}}}
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "companion": {
       "type": "array",
@@ -426,6 +708,28 @@
             }
           }
         ]
+      }
+    },
+    "muse_assets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["repo", "revision", "files"],
+      "properties": {
+        "repo": {"const": "AtomicChat/Muse-Glimmer-1.5-30B-GGUF"},
+        "revision": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+        "files": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "size", "sha256"],
+            "properties": {
+              "name": {"enum": ["muse-rep.bin", "selector.bin", "vocab.bin"]},
+              "size": {"type": "integer", "minimum": 1},
+              "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+            }
+          }
+        }
       }
     }
   }

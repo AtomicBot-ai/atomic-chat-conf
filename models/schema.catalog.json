@@ -66,6 +66,7 @@
           },
           "variants": {
             "type": "object",
+            "properties": { "atomic-engine": { "$ref": "#/definitions/atomic_engine" } },
             "minProperties": 1,
             "additionalProperties": {
               "type": "object"
@@ -289,6 +290,25 @@
         }
       },
       "properties": {
+        "atomic-engine-v5-models": {
+          "$ref": "#/properties/collections/properties/atomic-engine-models"
+        },
+        "atomic-engine-models": {
+          "allOf": [
+            {"$ref": "#/properties/collections/additionalProperties"},
+            {
+              "required": ["entries"],
+              "properties": {
+                "header": {"required": ["schema_version"], "properties": {"schema_version": {"const": 1}}},
+                "entries": {
+                  "minItems": 1,
+                  "uniqueItems": true,
+                  "items": {"properties": {"variant": {"const": "atomic-engine"}}}
+                }
+              }
+            }
+          ]
+        },
         "splash-models": {
           "$ref": "#/definitions/splash_collection"
         },
@@ -1497,6 +1517,116 @@
               }
             }
           }
+        }
+      ]
+    },
+    "atomic_draft": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["size", "sha256", "revision"],
+      "properties": {
+        "size": {"type": "integer", "minimum": 1},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "revision": {"type": "string", "pattern": "^[0-9a-f]{40}$"}
+      }
+    },
+    "atomic_muse_assets": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["repo", "revision", "files"],
+      "properties": {
+        "repo": {"const": "AtomicChat/Muse-Glimmer-1.5-30B-GGUF"},
+        "revision": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+        "files": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "size", "sha256"],
+            "properties": {
+              "name": {"enum": ["muse-rep.bin", "selector.bin", "vocab.bin"]},
+              "size": {"type": "integer", "minimum": 1},
+              "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+            }
+          },
+          "allOf": [
+            {
+              "contains": {"required": ["name"], "properties": {"name": {"const": "muse-rep.bin"}}}
+            },
+            {
+              "contains": {"required": ["name"], "properties": {"name": {"const": "selector.bin"}}}
+            },
+            {
+              "contains": {"required": ["name"], "properties": {"name": {"const": "vocab.bin"}}}
+            }
+          ]
+        }
+      }
+    },
+    "atomic_engine": {
+      "type": "object",
+      "required": ["files"],
+      "properties": {
+        "runtime": {"enum": ["maya-ds4", "nemochonk", "muse-glimmer"]},
+        "files": {
+          "type": "array",
+          "uniqueItems": true,
+          "minItems": 1,
+          "items": {"type": "string", "pattern": "^(?!.*(?:^|/)dflash[-/]).+\\.gguf$"}
+        }
+      },
+      "allOf": [
+        {
+          "if": {"required": ["context_length"]},
+          "then": {"required": ["runtime"]}
+        },
+        {
+          "if": {"required": ["runtime"], "properties": {"runtime": {"const": "muse-glimmer"}}},
+          "then": {
+            "required": ["context_length", "tools", "muse_assets", "dflash2"],
+            "properties": {
+              "context_length": {"const": 32768},
+              "tools": {"const": true},
+              "muse_assets": {"$ref": "#/definitions/atomic_muse_assets"},
+              "dflash2": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["dflash-Muse-Glimmer-1.5-30B-Q4_0.gguf"],
+                "properties": {
+                  "dflash-Muse-Glimmer-1.5-30B-Q4_0.gguf": {"$ref": "#/definitions/atomic_draft"}
+                }
+              },
+              "files": {"minItems": 2, "maxItems": 2}
+            }
+          },
+          "else": {"properties": {"muse_assets": false}}
+        },
+        {
+          "if": {"required": ["runtime"], "properties": {"runtime": {"const": "nemochonk"}}},
+          "then": {
+            "required": ["context_length", "tools", "dflash2"],
+            "properties": {
+              "context_length": {"const": 1048576},
+              "tools": {"const": true},
+              "dflash2": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["dflash2/model.safetensors"],
+                "properties": {"dflash2/model.safetensors": {"$ref": "#/definitions/atomic_draft"}}
+              },
+              "files": {"minItems": 5, "maxItems": 5}
+            }
+          }
+        },
+        {
+          "if": {"required": ["runtime"], "properties": {"runtime": {"const": "maya-ds4"}}},
+          "then": {
+            "required": ["context_length", "dspark", "projector"],
+            "properties": {"dflash2": false}
+          },
+          "else": {"properties": {"dspark": false, "projector": false}}
         }
       ]
     }
