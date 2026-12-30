@@ -41328,7 +41328,7 @@
       "definition": {
         "model_name": "AtomicChat/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF",
         "title": "DeepSeek V4.1 Flash 1214 GSQ-RCO",
-        "summary": "DeepSeek V4.1 Flash 1214 GSQ-RCO with tool use, reasoning, optional DSpark and image input on NVIDIA CUDA 13.",
+        "summary": "DeepSeek V4.1 Flash 1214 GSQ-RCO on NVIDIA CUDA 13. In atomic-engine, IQ2_XXS requires R2. IQ1_M, IQ2_XS and Q2_K-Fast use R2 with a compatible build and catalog, or Maya on r21. R2 uses greedy text generation with required DSpark and optional MICRO.",
         "icon": "deepseek",
         "format": "gguf",
         "categories": [
@@ -41597,7 +41597,7 @@
       "definition": {
         "model_name": "AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF",
         "title": "DeepSeek V4.1 Flash 1214 Uncensored GSQ-RCO",
-        "summary": "DeepSeek V4.1 Flash 1214 Uncensored GSQ-RCO with tool use, reasoning, optional DSpark and image input on NVIDIA CUDA 13.",
+        "summary": "DeepSeek V4.1 Flash 1214 Uncensored GSQ-RCO on NVIDIA CUDA 13. In atomic-engine, IQ2_XXS requires R2. IQ1_M, IQ2_XS and Q2_K-Fast use R2 with a compatible build and catalog, or Maya on r21. R2 uses greedy text generation with required DSpark and optional MICRO.",
         "icon": "deepseek",
         "format": "gguf",
         "categories": [
