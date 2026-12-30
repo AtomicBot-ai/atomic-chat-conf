@@ -1,7 +1,7 @@
 {
   "$schema": "./schema.json",
   "schema_version": 1,
-  "updated_at": "2026-12-16T00:00:00Z",
+  "updated_at": "2026-12-30T23:05:30Z",
   "providers": [
     {
       "active": true,
@@ -1475,6 +1475,54 @@
           "name": "OrcaRouter Auto",
           "version": "1.0",
           "description": "OrcaRouter automatic routing to a suitable model for the request.",
+          "capabilities": ["completion", "tools"]
+        }
+      ],
+      "supports_model_listing": true
+    },
+    {
+      "active": true,
+      "api_key": "",
+      "base_url": "https://api.useunbound.ai/v1",
+      "explore_models_url": "https://useunbound.ai/docs/models#text",
+      "provider": "unbound",
+      "settings": [
+        {
+          "key": "api-key",
+          "title": "API Key",
+          "description": "Create an API key in your [Unbound AI account](https://useunbound.ai/settings/api/keys).",
+          "controller_type": "input",
+          "controller_props": {
+            "placeholder": "Insert API Key",
+            "value": "",
+            "type": "password",
+            "input_actions": ["unobscure", "copy"]
+          }
+        },
+        {
+          "key": "base-url",
+          "title": "Base URL",
+          "description": "OpenAI-compatible endpoint for [Unbound AI](https://useunbound.ai/docs).",
+          "controller_type": "input",
+          "controller_props": {
+            "placeholder": "https://api.useunbound.ai/v1",
+            "value": "https://api.useunbound.ai/v1"
+          }
+        }
+      ],
+      "models": [
+        {
+          "id": "deepseek-v4-pro",
+          "name": "DeepSeek V4 Pro",
+          "version": "1.0",
+          "description": "DeepSeek text chat with streaming and tool calling.",
+          "capabilities": ["completion", "tools"]
+        },
+        {
+          "id": "qwen3-6-27b",
+          "name": "Qwen 3.6 27B",
+          "version": "1.0",
+          "description": "Qwen text chat with streaming and tool calling.",
           "capabilities": ["completion", "tools"]
         }
       ],
