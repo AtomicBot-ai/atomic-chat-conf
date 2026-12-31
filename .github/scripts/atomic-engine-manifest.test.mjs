@@ -568,22 +568,27 @@ test('DeepSeek R2 pins all eight current layouts and the shared DSpark on both C
   assert.deepEqual(r2.additional_weights, additional)
 })
 
-test('published r21 preserves r16 layouts and the DeepSeek model window on both CUDA targets', () => {
-  const index = json('.github/fixtures/atomic-engine-r21.json')
-  assert.equal(index.tag, 'atomic-v0.1.66-r21')
-  const base = releases.find(r => r.tag === r16Index.tag)
-  const candidate = prepareAtomicEngine(index, '06df01ef3c6bdfedb77011958adbf7dbda9e1d6c', catalog, { releases: [base] })
-  const { deepseek_r2 } = json('backends/atomic-engine-manifest.json')
-  assert.deepEqual(releases[0], candidate)
-  assert.deepEqual(extra_weight_layouts.filter(l => l.tag === index.tag),
-    extra_weight_layouts.filter(l => l.tag === base.tag).map(l => ({ ...l, tag: index.tag })))
-  assert.equal(candidate.variants.length, base.variants.length)
-  for (const variant of candidate.variants) {
-    const prior = base.variants.find(v => v.target === variant.target)
-    assert.deepEqual({ ...variant, engine: prior.engine }, prior)
-    if (!variant.target.endsWith('-cuda13')) continue
-    const quant = variant.quants.find(q => q.model_id === deepseek_r2.model_id)
-    assert.equal(quant.context_length, 1048576)
-    assert.equal(quant.dspark.length, 1)
-  }
-})
+for (const [rev, previousRev, commit] of [
+  ['r21', 'r16', '06df01ef3c6bdfedb77011958adbf7dbda9e1d6c'],
+  ['r23', 'r21', '1e14e329f80d26abd27d14e924448c2380fd9716'],
+]) {
+  test(`${rev} preserves ${previousRev} layouts and the DeepSeek model window on both CUDA targets`, () => {
+    const index = json(`.github/fixtures/atomic-engine-${rev}.json`)
+    assert.equal(index.tag, 'atomic-v0.1.66-' + rev)
+    const base = releases.find(r => r.tag === 'atomic-v0.1.66-' + previousRev)
+    const candidate = prepareAtomicEngine(index, commit, catalog, { releases: [base] })
+    const { deepseek_r2 } = json('backends/atomic-engine-manifest.json')
+    assert.deepEqual(releases.find(r => r.tag === index.tag), candidate)
+    assert.deepEqual(extra_weight_layouts.filter(l => l.tag === index.tag),
+      extra_weight_layouts.filter(l => l.tag === base.tag).map(l => ({ ...l, tag: index.tag })))
+    assert.equal(candidate.variants.length, base.variants.length)
+    for (const variant of candidate.variants) {
+      const prior = base.variants.find(v => v.target === variant.target)
+      assert.deepEqual({ ...variant, engine: prior.engine }, prior)
+      if (!variant.target.endsWith('-cuda13')) continue
+      const quant = variant.quants.find(q => q.model_id === deepseek_r2.model_id)
+      assert.equal(quant.context_length, 1048576)
+      assert.equal(quant.dspark.length, 1)
+    }
+  })
+}

@@ -3569,6 +3569,13 @@ Uncensored layouts with `uncensored.micro` set to true. A legacy false
 value keeps those layouts in full mode. Qualify B40 against full mode
 on Uncensored because the predictor comes from the original checkpoint.
 
+The [r23 package index](.github/fixtures/atomic-engine-r23.json) matches
+commit `1e14e329f80d26abd27d14e924448c2380fd9716`. It keeps the r21
+targets, adapter and model pins. Core 0.26.11 can select R2 for all eight
+layouts on the CUDA targets using the worker's quantization list. The
+worker accounts for remaining VRAM when planning the next compact block.
+Keep the r21 entry available for existing installations.
+
 The [published r21 package index](.github/fixtures/atomic-engine-r21.json)
 matches commit `06df01ef3c6bdfedb77011958adbf7dbda9e1d6c`. It keeps
 the r16 targets, adapter 5, minimum Core 0.26.10, GPU and driver limits
