@@ -3546,6 +3546,47 @@ and different hashes. The fixture records both source revisions so a later
 catalog update cannot change the pins silently. Core through 0.26.2 ignores
 this field. A supporting core picks up additions and withdrawals on refresh.
 
+#### DeepSeek 1214 in the shared worker
+
+The top-level `deepseek_r2` entry in [the manifest](backends/atomic-engine-manifest.json)
+pins the shared worker protocol and the MICRO and DSpark revisions. Both
+IQ2_XXS checkpoints require R2. The optional `additional_weights` map covers
+IQ1_M, IQ2_XS and Q2_K-Fast on both cards. Use the current catalog IDs,
+including `-v2-` for Uncensored IQ2_XS and Q2_K-Fast. Each value is the
+SHA-256 of the seven shard hashes in file order followed by the shared
+DSpark hash, all lowercase hex joined by commas without spaces or a newline.
+Keep published release records and Maya pins unchanged.
+
+On Windows and Linux CUDA 13, require `strata-poly --ds41-r2-info` to print
+`DS41_POLY 1 B40 VERIFY_SWAP` (use `strata-poly.exe` on Windows). The six
+additional layouts also require `--ds41-r2-quants` to report
+`IQ2_XXS IQ1_M IQ2_XS Q2_K-Fast` on one line. They stay on Maya with r21
+or an older catalog. Once selected, R2 requires seven verified shards and
+DSpark. Missing inputs, startup failures and unsupported requests fail
+without switching to Maya. Both cards use the shared, verified MICRO file
+for B40 when available. The current profile enables it for all four
+Uncensored layouts with `uncensored.micro` set to true. A legacy false
+value keeps those layouts in full mode. Qualify B40 against full mode
+on Uncensored because the predictor comes from the original checkpoint.
+
+The [r23 package index](.github/fixtures/atomic-engine-r23.json) matches
+commit `1e14e329f80d26abd27d14e924448c2380fd9716`. It keeps the r21
+targets, adapter and model pins. Core 0.26.11 can select R2 for all eight
+layouts on the CUDA targets using the worker's quantization list. The
+worker accounts for remaining VRAM when planning the next compact block.
+Keep the r21 entry available for existing installations.
+
+The [published r21 package index](.github/fixtures/atomic-engine-r21.json)
+matches commit `06df01ef3c6bdfedb77011958adbf7dbda9e1d6c`. It keeps
+the r16 targets, adapter 5, minimum Core 0.26.10, GPU and driver limits
+and both alternate Metal layouts. The worker marker is unchanged.
+The new DeepSeek policy requires a Core and app with R2 support.
+Native qualification remains pending. Check both IQ2_XXS checkpoints,
+Auto without a context argument, an explicit `--max-context 32768`,
+the reported READY window and an out-of-memory request on both CUDA targets.
+Verify the remaining quantizations with Maya on r21. Qualify all eight
+layouts on both targets before publishing a worker with the expanded list.
+
 #### Releasing an Atomic Engine revision
 
 1. **Allocate a fresh tag.** Use the next unused `atomic-vMAJOR.MINOR.PATCH-rN`

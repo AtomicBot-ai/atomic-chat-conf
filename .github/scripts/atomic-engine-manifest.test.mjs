@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
@@ -522,3 +523,72 @@ test('r16 rejects missing targets, unpinned assets, unsupported weights and inco
   mutate(nano, v => v.files.pop(), /Incomplete shard set/)
   mutate(nano, v => v.files.shift(), /Missing or duplicate/)
 })
+
+test('DeepSeek R2 pins all eight current layouts and the shared DSpark on both CUDA targets', () => {
+  const { deepseek_r2: r2 } = json('backends/atomic-engine-manifest.json')
+  assert.deepEqual(r2, json('backends/atomic-engine-schema.json').properties.deepseek_r2.const)
+  assert.equal(r2.worker, 'DS41_POLY 1 B40 VERIFY_SWAP')
+  assert.equal(r2.archive, undefined)
+  assert.equal(r2.uncensored.micro, true)
+  assert.equal(r2.micro.sha256, '59d18299467d1a79f02b4c857a66101bbc2be816a7cee8ab4191d318d0196934')
+  assert.equal(r2.micro_revision, '931c0558b3d0e441276e4f3b8ae09a1ed9370cf8')
+  assert.equal(r2.uncensored.model_repo, deepseek[1])
+  const additional = {}
+  for (const repo of deepseek) {
+    const card = catalog.models['chat:' + repo]
+    const selection = card.variants['atomic-engine']
+    const draft = card.files.find(f => f.path === selection.dspark)
+    assert.equal(draft.sha256, 'd469e2c3f121d89beeb6967e9c4e487372a7d96654bcb6c5c3e7304d2322cb6c')
+    const files = selection.files.map(path => card.files.find(f => f.path === path))
+    for (const name of ['IQ2_XXS', 'IQ1_M', 'IQ2_XS', 'Q2_K-Fast']) {
+      const v2 = repo === deepseek[1] && ['IQ2_XS', 'Q2_K-Fast'].includes(name)
+      const id = repo.slice(0, -5) + (v2 ? '-v2-' : '-') + name
+      const weights = files.filter(f => f.model_id === id).map(pin)
+      assert.equal(weights.length, 7, id)
+      const pins = [...weights, draft].map(f => f.sha256).join(',')
+      const digest = createHash('sha256').update(pins).digest('hex')
+      if (name !== 'IQ2_XXS') additional[id] = digest
+      else if (repo === deepseek[0]) {
+        assert.equal(r2.model_id, id)
+        assert.equal(digest, '9904b1d5f067bd85f147feadf16423c0685f72f5f1094ed52fd4e4d7c806a008')
+      } else {
+        assert.equal(r2.uncensored.model_id, id)
+        assert.equal(r2.uncensored.weights_sha256, digest)
+      }
+      for (const os of ['windows', 'linux']) {
+        const variant = releases[0].variants.find(v => v.target === os + '-x86_64-cuda13')
+        const quant = variant.quants.find(q => q.model_id === id)
+        assert.equal(quant.runtime, 'maya-ds4') // Immutable release metadata.
+        assert.equal(quant.model_repo, repo)
+        assert.deepEqual(quant.weights, weights, id)
+        assert.deepEqual(quant.dspark, [{ name: draft.path, ...pin(draft) }], id)
+      }
+    }
+  }
+  assert.deepEqual(r2.additional_weights, additional)
+})
+
+for (const [rev, previousRev, commit] of [
+  ['r21', 'r16', '06df01ef3c6bdfedb77011958adbf7dbda9e1d6c'],
+  ['r23', 'r21', '1e14e329f80d26abd27d14e924448c2380fd9716'],
+]) {
+  test(`${rev} preserves ${previousRev} layouts and the DeepSeek model window on both CUDA targets`, () => {
+    const index = json(`.github/fixtures/atomic-engine-${rev}.json`)
+    assert.equal(index.tag, 'atomic-v0.1.66-' + rev)
+    const base = releases.find(r => r.tag === 'atomic-v0.1.66-' + previousRev)
+    const candidate = prepareAtomicEngine(index, commit, catalog, { releases: [base] })
+    const { deepseek_r2 } = json('backends/atomic-engine-manifest.json')
+    assert.deepEqual(releases.find(r => r.tag === index.tag), candidate)
+    assert.deepEqual(extra_weight_layouts.filter(l => l.tag === index.tag),
+      extra_weight_layouts.filter(l => l.tag === base.tag).map(l => ({ ...l, tag: index.tag })))
+    assert.equal(candidate.variants.length, base.variants.length)
+    for (const variant of candidate.variants) {
+      const prior = base.variants.find(v => v.target === variant.target)
+      assert.deepEqual({ ...variant, engine: prior.engine }, prior)
+      if (!variant.target.endsWith('-cuda13')) continue
+      const quant = variant.quants.find(q => q.model_id === deepseek_r2.model_id)
+      assert.equal(quant.context_length, 1048576)
+      assert.equal(quant.dspark.length, 1)
+    }
+  })
+}

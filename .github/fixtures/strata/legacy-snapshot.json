@@ -6,12 +6,12 @@
     "path": ".github/fixtures/fastflowlm/legacy-model-catalog.ts",
     "sha256": "f8e2df32d4d36db6d33181b8f8b433a465b5ef026156a4becdd92b9242bd73bb"
   },
-  "catalog_without_strata_sha256": "c8afcc3142d40b7e8d30bbd41a7c87521252109233e9317e7fd480b48f613b4c",
+  "catalog_without_strata_sha256": "c65d79ecbcab6dc4ef8c2fd17e74efdd31ded88ec4feb59ff97c8bc255ba0f85",
   "legacy_files": {
     "models/recommended.json": "c548a1f6afae62037232d01f66e14fac2a12db597fd9967329c2b9d5eeec5b5b",
     "models/audio.json": "c848d21045caa4d520f6ae4a6a5abeea703b8dcc2403790fa818a50ae89ada00",
     "models/atomic-prism-models.json": "6fac16e2446450228e121d4382830d8989b959147dc5c718e805c9c19b17c034",
-    "models/staff-picks.json": "d87ddda8e7db34afe842fc5b82f1545395f8505e107fd178065afc5f3b59784f",
+    "models/staff-picks.json": "68e26df1c366b2f963d8539d286363664eb40600724c4c6d5e0e184f6d01cbb5",
     "models/diffusion.json": "483572f6f9cc0cb36f92d3be8bc7a15142098bc361df8436363a2ceaaeef62db",
     "models/embedding.json": "f2850a39fc203380ab83edc0a5bb3b0e9129cabd03ca3429c41da162d657098c",
     "models/decision.json": "b4ee0d93db9da9174b1b0bb5ef6df8741437a3d1aae786262a98050ea98ee4b1",
@@ -36,6 +36,7 @@
     "Restore standard Qwen4 35B A3B as the second Hub staff pick",
     "Refresh Qwen4 llama.cpp downloads independently of installed Atomic Engine releases",
     "Record the qualified Qwen4 MTP-v2 files and revision date for Atomic Engine r4",
-    "List both DeepSeek V4.1 Flash 1214 cards after Qwen4 in Windows and Linux Staff Picks"
+    "List both DeepSeek V4.1 Flash 1214 cards after Qwen4 in Windows and Linux Staff Picks",
+    "Describe R2, DSpark and shared MICRO on both DeepSeek 1214 cards"
   ]
 }

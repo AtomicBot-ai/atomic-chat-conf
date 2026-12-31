@@ -14,6 +14,33 @@
     "schema_version": {
       "const": 1
     },
+    "deepseek_r2": {
+      "const": {
+        "worker": "DS41_POLY 1 B40 VERIFY_SWAP",
+        "model_id": "AtomicChat/DeepSeek-V4.1-Flash-1214-GSQ-RCO-IQ2_XXS",
+        "uncensored": {
+          "model_id": "AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-IQ2_XXS",
+          "model_repo": "AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF",
+          "weights_sha256": "ad8f2177b0ceb93efe3121115d9cad21ab79bc14a92ad26762d5484dbe04e045",
+          "micro": true
+        },
+        "additional_weights": {
+          "AtomicChat/DeepSeek-V4.1-Flash-1214-GSQ-RCO-IQ2_XS": "e71bfe26b3658d2a55af6824c87b0f7d2c056eb5ed7fcac2b727dbab7e6ad605",
+          "AtomicChat/DeepSeek-V4.1-Flash-1214-GSQ-RCO-Q2_K-Fast": "b4a8f10e8ee18b3c17ba405411a2a1e24e37576d5720381fd4ebd603eb0ce055",
+          "AtomicChat/DeepSeek-V4.1-Flash-1214-GSQ-RCO-IQ1_M": "f4be5c1e7e9318d3fa5be55cb60a2bcd92f2c93857015247c89613e2e62bf34f",
+          "AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-v2-IQ2_XS": "ca5f3458d54f21695275c41c19ff8093fce4d55436df94fb57f8def4c98921d3",
+          "AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-v2-Q2_K-Fast": "d39eadbb52af10644bab2564d843714f054f0f61cc216a0dae6a826eb2d41b25",
+          "AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-IQ1_M": "3e1767db5ba71956e322050a8b4e4afa52c0d3c55667f5ac2b0b46ab6468cad1"
+        },
+        "micro": {
+          "name": "micro1214-59d18299467d.bin",
+          "size": 583356,
+          "sha256": "59d18299467d1a79f02b4c857a66101bbc2be816a7cee8ab4191d318d0196934"
+        },
+        "micro_revision": "931c0558b3d0e441276e4f3b8ae09a1ed9370cf8",
+        "draft_revision": "9186e7a54f02a25b8853b21ce8af438806eaf36f"
+      }
+    },
     "releases": {
       "type": "array",
       "items": {
