@@ -1,7 +1,7 @@
 {
   "$schema": "./schema.json",
   "schema_version": 1,
-  "updated_at": "2026-12-16T00:00:00Z",
+  "updated_at": "2026-12-26T00:00:00Z",
   "providers": [
     {
       "active": true,
@@ -1478,6 +1478,154 @@
           "capabilities": ["completion", "tools"]
         }
       ],
+      "supports_model_listing": true
+    },
+    {
+      "active": true,
+      "api_key": "",
+      "base_url": "https://api.trustedrouter.com/v1",
+      "explore_models_url": "https://trustedrouter.com/models?utm_source=atomic-chat",
+      "provider": "trustedrouter",
+      "key_check": { "path": "/key" },
+      "settings": [
+        {
+          "key": "api-key",
+          "title": "API Key",
+          "description": "TrustedRouter uses API keys for authentication. Visit your [API Keys](https://trustedrouter.com/console/api-keys?utm_source=atomic-chat) page to retrieve the API key you'll use in your requests.",
+          "controller_type": "input",
+          "controller_props": {
+            "placeholder": "Insert API Key",
+            "value": "",
+            "type": "password",
+            "input_actions": ["unobscure", "copy"]
+          }
+        },
+        {
+          "key": "base-url",
+          "title": "Base URL",
+          "description": "The base OpenAI-compatible endpoint to use. See the [TrustedRouter documentation](https://trustedrouter.com/docs?utm_source=atomic-chat) for more information.",
+          "controller_type": "input",
+          "controller_props": {
+            "placeholder": "https://api.trustedrouter.com/v1",
+            "value": "https://api.trustedrouter.com/v1"
+          }
+        }
+      ],
+      "models": [
+        {
+          "id": "anthropic/claude-opus-5.6",
+          "name": "Claude Opus 5.6",
+          "version": "1.0",
+          "description": "Anthropic Opus model for complex reasoning and agentic coding. 1M ctx, vision + tools.",
+          "capabilities": ["completion", "tools", "vision", "reasoning"]
+        },
+        {
+          "id": "anthropic/claude-sonnet-5.6",
+          "name": "Claude Sonnet 5.6",
+          "version": "1.0",
+          "description": "Anthropic Sonnet model that balances speed and capability. 1M ctx, vision + tools.",
+          "capabilities": ["completion", "tools", "vision", "reasoning"]
+        },
+        {
+          "id": "openai/gpt-6.3-astra",
+          "name": "GPT-6.3 Astra",
+          "version": "1.0",
+          "description": "OpenAI model for complex reasoning and coding. 1M ctx, vision + tools.",
+          "capabilities": ["completion", "tools", "vision", "reasoning"]
+        },
+        {
+          "id": "openai/gpt-6.2-sol",
+          "name": "GPT-6.2 Sol",
+          "version": "1.0",
+          "description": "OpenAI general-purpose model, lower priced than Astra. 1M ctx, vision + tools.",
+          "capabilities": ["completion", "tools", "vision", "reasoning"]
+        },
+        {
+          "id": "google/gemini-4-neon",
+          "name": "Gemini 4 Neon",
+          "version": "1.0",
+          "description": "Google multimodal reasoning model. 1M ctx, vision + tools.",
+          "capabilities": ["completion", "tools", "vision", "reasoning"]
+        },
+        {
+          "id": "google/gemini-3.8-flash",
+          "name": "Gemini 3.8 Flash",
+          "version": "1.0",
+          "description": "Google Flash model for fast multimodal chat. 1M ctx, vision + tools.",
+          "capabilities": ["completion", "tools", "vision", "reasoning"]
+        },
+        {
+          "id": "x-ai/grok-4.7",
+          "name": "Grok 4.7",
+          "version": "1.0",
+          "description": "xAI reasoning model. 500K ctx, vision + tools.",
+          "capabilities": ["completion", "tools", "vision", "reasoning"]
+        },
+        {
+          "id": "deepseek/deepseek-v4-pro",
+          "name": "DeepSeek V4 Pro",
+          "version": "1.0",
+          "description": "DeepSeek MoE for reasoning, coding, and long-horizon agents. 1M ctx, tools.",
+          "capabilities": ["completion", "tools", "reasoning"]
+        },
+        {
+          "id": "deepseek/deepseek-v4-flash",
+          "name": "DeepSeek V4 Flash",
+          "version": "1.0",
+          "description": "Efficiency-optimized DeepSeek MoE for fast, low-cost chat. 1M ctx, tools.",
+          "capabilities": ["completion", "tools", "reasoning"]
+        },
+        {
+          "id": "qwen/qwen4-35b-a3b",
+          "name": "Qwen4 35B A3B",
+          "version": "1.0",
+          "description": "Open-weight Qwen MoE. 1M ctx, vision + tools.",
+          "capabilities": ["completion", "tools", "vision", "reasoning"]
+        },
+        {
+          "id": "moonshotai/kimi-k3",
+          "name": "Kimi K3",
+          "version": "1.0",
+          "description": "Moonshot AI model for coding and agents. 1M ctx, vision + tools.",
+          "capabilities": ["completion", "tools", "vision", "reasoning"]
+        },
+        {
+          "id": "z-ai/glm-5.4",
+          "name": "GLM 5.4",
+          "version": "1.0",
+          "description": "Z.ai model for reasoning and coding. 1M ctx, vision + tools.",
+          "capabilities": ["completion", "tools", "vision", "reasoning"]
+        },
+        {
+          "id": "mistralai/mistral-large-4",
+          "name": "Mistral Large 4",
+          "version": "1.0",
+          "description": "Mistral flagship. 1M ctx, vision + tools.",
+          "capabilities": ["completion", "tools", "vision", "reasoning"]
+        },
+        {
+          "id": "meta/muse-spark-1.3",
+          "name": "Muse Spark 1.3",
+          "version": "1.0",
+          "description": "Meta multimodal model. 1M ctx, vision + tools.",
+          "capabilities": ["completion", "tools", "vision", "reasoning"]
+        },
+        {
+          "id": "minimax/minimax-m4",
+          "name": "MiniMax M4",
+          "version": "1.0",
+          "description": "MiniMax flagship for reasoning and coding. 1M ctx, vision + tools.",
+          "capabilities": ["completion", "tools", "vision", "reasoning"]
+        },
+        {
+          "id": "trustedrouter/auto",
+          "name": "TrustedRouter Auto",
+          "version": "1.0",
+          "description": "Picks a model and provider for each request, so the price varies. 1M ctx, vision + tools.",
+          "capabilities": ["completion", "tools", "vision"]
+        }
+      ],
+      "custom_header": [{ "header": "X-Title", "value": "Atomic Chat" }],
       "supports_model_listing": true
     }
   ]
