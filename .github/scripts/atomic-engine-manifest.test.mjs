@@ -571,6 +571,7 @@ test('DeepSeek R2 pins all eight current layouts and the shared DSpark on both C
 for (const [rev, previousRev, commit] of [
   ['r21', 'r16', '06df01ef3c6bdfedb77011958adbf7dbda9e1d6c'],
   ['r23', 'r21', '1e14e329f80d26abd27d14e924448c2380fd9716'],
+  ['r24', 'r23', '7e54cce8b0fa5828986a49d7c2e3695857c7f4c6'],
 ]) {
   test(`${rev} preserves ${previousRev} layouts and the DeepSeek model window on both CUDA targets`, () => {
     const index = json(`.github/fixtures/atomic-engine-${rev}.json`)

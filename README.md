@@ -3569,6 +3569,14 @@ Uncensored layouts with `uncensored.micro` set to true. A legacy false
 value keeps those layouts in full mode. Qualify B40 against full mode
 on Uncensored because the predictor comes from the original checkpoint.
 
+The [r24 package index](.github/fixtures/atomic-engine-r24.json) matches
+commit `7e54cce8b0fa5828986a49d7c2e3695857c7f4c6`. The shared CUDA worker
+selects built-in RL40 in Auto for the calibrated IQ2_XXS expert layout
+and the original MICRO digest. Core still passes the same MICRO file.
+The B40 protocol marker, model pins and adapter stay unchanged.
+Look for `DS41_MICRO source=builtin-rl40` in worker logs. Explicit B40
+keeps the previous predictor. Keep r23 available to existing clients.
+
 The [r23 package index](.github/fixtures/atomic-engine-r23.json) matches
 commit `1e14e329f80d26abd27d14e924448c2380fd9716`. It keeps the r21
 targets, adapter and model pins. Core 0.26.11 can select R2 for all eight

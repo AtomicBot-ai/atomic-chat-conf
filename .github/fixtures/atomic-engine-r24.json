@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "tag": "atomic-v0.1.66-r24",
+  "artifacts": [
+    {
+      "target": "linux-x86_64-cuda13",
+      "platform": "linux-x86_64",
+      "backend": "cuda",
+      "variant": "cuda13",
+      "engine_version": "0.1.66",
+      "source_revision": "7e54cce8b0fa5828986a49d7c2e3695857c7f4c6",
+      "filename": "atomic-engine-0.1.66-linux-x86_64-cuda13.tar.gz",
+      "size": 685000273,
+      "sha256": "f343db93121d7acd0d8225ac1688d1b4af584af6d0fb379e620a01ef4a02b5e4",
+      "executable_paths": [
+        "strata-poly",
+        "maya-ds4"
+      ]
+    },
+    {
+      "target": "macos-arm64-metal",
+      "platform": "macos-arm64",
+      "backend": "metal",
+      "variant": "",
+      "engine_version": "0.1.66",
+      "source_revision": "7e54cce8b0fa5828986a49d7c2e3695857c7f4c6",
+      "filename": "atomic-engine-0.1.66-macos-arm64-metal.tar.gz",
+      "size": 4080572,
+      "sha256": "061173ebb53e41d82fbe1e8ea21faa575804c7ab90e11fd6db1e6ef881878785",
+      "executable_paths": [
+        "strata-poly"
+      ]
+    },
+    {
+      "target": "windows-x86_64-cuda13",
+      "platform": "windows-x86_64",
+      "backend": "cuda",
+      "variant": "cuda13",
+      "engine_version": "0.1.66",
+      "source_revision": "7e54cce8b0fa5828986a49d7c2e3695857c7f4c6",
+      "filename": "atomic-engine-0.1.66-windows-x86_64-cuda13.zip",
+      "size": 654536250,
+      "sha256": "2e07505d15a021a465ff8d7c7a574dadf572f78d64d80a7be3bb9519777286d2",
+      "executable_paths": [
+        "strata-poly.exe",
+        "maya-ds4.exe"
+      ]
+    }
+  ]
+}
