@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto'
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
+import { isDeepStrictEqual } from 'node:util'
 import { catalogQuants, prepareAtomicEngine } from './prepare-atomic-engine.mjs'
 
 const json = (path) => JSON.parse(readFileSync(new URL('../../' + path, import.meta.url), 'utf8'))
@@ -15,8 +16,15 @@ const deepseek = [
   'AtomicChat/DeepSeek-V4.1-Flash-1214-Uncensored-GSQ-RCO-GGUF',
 ]
 const catalog = json('models/catalog.json')
+// Replay releases through r24 against their original single-file Qwen4 pins.
+const single = json('.github/fixtures/atomic-engine-qwen4-uncensored-single.json')
+const releaseCatalog = structuredClone(catalog)
+const originalQwen = releaseCatalog.models['chat:' + uncensored]
+originalQwen.definition.revision = single.revision
+originalQwen.files = single.files
+originalQwen.variants['atomic-engine'].files = single.files.map(f => f.path)
 // The author replaced shards 4–7 in place. Replay immutable r7 against its original card.
-const r7Catalog = structuredClone(catalog)
+const r7Catalog = structuredClone(releaseCatalog)
 r7Catalog.models['chat:' + deepseek[1]] = json('.github/fixtures/atomic-engine-r7-uncensored.json')
 const { releases, extra_quants = [], extra_weight_layouts = [] } = json('backends/atomic-engine-manifest.json')
 const legacyEntries = catalog.collections['atomic-engine-models'].entries
@@ -34,8 +42,13 @@ test('r7 Metal accepts both complete Qwen4 Uncensored IQ2_XS splits alongside th
   const model_id = 'AtomicChat/Qwen4-35B-A3B-Uncensored-AD-IQ2_XS'
   const snapshots = json('.github/fixtures/atomic-engine-r7-qwen4-iq2-xs.json')
   const layouts = extra_weight_layouts.filter((l) => l.tag === tag && l.model_id === model_id)
-  assert.deepEqual(layouts, snapshots.map(({ files }) => ({
-    tag, targets: ['macos-arm64-metal'], model_id, weights: files.map(pin),
+  assert.deepEqual(layouts, snapshots.map(({ files, revision }) => ({
+    tag,
+    targets: revision === catalog.models['chat:' + uncensored].definition.revision
+      ? ['macos-arm64-metal', 'windows-x86_64-cuda13', 'linux-x86_64-cuda13']
+      : ['macos-arm64-metal'],
+    model_id,
+    weights: files.map(pin),
   })))
   const seen = new Set()
   for (const layout of extra_weight_layouts) {
@@ -49,6 +62,31 @@ test('r7 Metal accepts both complete Qwen4 Uncensored IQ2_XS splits alongside th
       const key = [layout.tag, target, layout.model_id, ...layout.weights.map((p) => p.sha256)].join('/')
       assert.ok(!seen.has(key), key)
       seen.add(key)
+    }
+  }
+})
+
+test('Qwen4 Uncensored downloads use complete pinned splits without replacing installed single files', () => {
+  const id = 'chat:' + uncensored
+  const card = catalog.models[id]
+  assert.equal(card.definition.revision, 'f1b1e0298dcd581a42a7c82878a447ac0750cea4')
+  assert.deepEqual(allowed.get(id), card.files.map(f => f.path))
+  const current = catalogQuants(catalog).filter(q => q.model_repo === uncensored)
+  assert.deepEqual(current.map(q => q.model_id), single.files.map(f => f.model_id))
+  for (const { model_id, weights } of current) {
+    const files = card.files.filter(f => f.model_id === model_id)
+    const stem = model_id.slice('AtomicChat/'.length)
+    assert.deepEqual(files.map(f => f.path), ['00001', '00002'].map(n => stem + '-' + n + '-of-00002.gguf'))
+    assert.deepEqual(weights, files.map(pin))
+    for (const { tag, variants } of releases) {
+      for (const { target, quants } of variants) {
+        const quant = quants.find(q => q.model_id === model_id)
+        if (!quant || isDeepStrictEqual(quant.weights, weights)) continue
+        const alternatives = extra_weight_layouts.filter(l =>
+          l.tag === tag && l.model_id === model_id && l.targets.includes(target)
+        )
+        assert.ok(alternatives.some(l => isDeepStrictEqual(l.weights, weights)), [tag, target, model_id].join(' '))
+      }
     }
   }
 })
@@ -82,7 +120,8 @@ test('Atomic Engine references the existing Qwen4 chat card and every released q
         // The two pre-v2 Uncensored downloads remain valid for existing installations.
         const historical = quant.model_repo === deepseek[1] &&
           r7Catalog.models[id].files.some((f) => f.model_id === quant.model_id)
-        const source = historical ? r7Catalog : catalog
+        const singleFile = quant.model_repo === uncensored && quant.weights.length === 1
+        const source = historical ? r7Catalog : singleFile ? releaseCatalog : catalog
         const sharedId = quant.runtime === 'muse-glimmer' && variant.target.endsWith('-cuda13')
           ? quant.model_id.replace('1.5', '1_5') : quant.model_id
         const weights = source.models[id].files
@@ -410,7 +449,7 @@ test('r8 selects Auto 3 only for CUDA drafting and adds the twelve standalone RC
       filename: v.engine.name, executable_paths: [v.executable, v.maya_executable].filter(Boolean),
       size: 12, sha256: 'b'.repeat(64),
     })),
-  }, revision, catalog, { releases: [r7] })
+  }, revision, releaseCatalog, { releases: [r7] })
   const card = catalog.models['chat:' + rco]
   const names = ['IQ1_S', 'IQ2_XXS', 'IQ2_S', 'Q2_K_XL', 'IQ2_XS', 'IQ3_XXS',
     'IQ3_S', 'IQ4_XS', 'Q4_K_M', 'Q5_K_M', 'Q6_K', 'Q8_0']
@@ -461,7 +500,7 @@ const previous = { releases: releases.slice(releases.findIndex(r => r.tag === r1
 test('r16 regenerates from the package index and preserves the full r9 matrix and split layouts', () => {
   const release = releases.find(r => r.tag === r16Index.tag)
   const base = releases.find(r => r.tag === 'atomic-v0.1.66-r9')
-  assert.deepEqual(prepareAtomicEngine(r16Index, revision, catalog, previous), release)
+  assert.deepEqual(prepareAtomicEngine(r16Index, revision, releaseCatalog, previous), release)
   assert.equal(release.adapter_version, 5)
   assert.equal(release.minimum_core_version, '0.26.10')
   assert.deepEqual(release.variants.map(v => v.target), base.variants.map(v => v.target))
@@ -577,7 +616,7 @@ for (const [rev, previousRev, commit] of [
     const index = json(`.github/fixtures/atomic-engine-${rev}.json`)
     assert.equal(index.tag, 'atomic-v0.1.66-' + rev)
     const base = releases.find(r => r.tag === 'atomic-v0.1.66-' + previousRev)
-    const candidate = prepareAtomicEngine(index, commit, catalog, { releases: [base] })
+    const candidate = prepareAtomicEngine(index, commit, releaseCatalog, { releases: [base] })
     const { deepseek_r2 } = json('backends/atomic-engine-manifest.json')
     assert.deepEqual(releases.find(r => r.tag === index.tag), candidate)
     assert.deepEqual(extra_weight_layouts.filter(l => l.tag === index.tag),

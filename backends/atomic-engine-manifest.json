@@ -17196,7 +17196,9 @@
     {
       "tag": "atomic-v0.1.66-r24",
       "targets": [
-        "macos-arm64-metal"
+        "macos-arm64-metal",
+        "windows-x86_64-cuda13",
+        "linux-x86_64-cuda13"
       ],
       "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-AD-IQ2_XS",
       "weights": [
@@ -17230,7 +17232,9 @@
     {
       "tag": "atomic-v0.1.66-r23",
       "targets": [
-        "macos-arm64-metal"
+        "macos-arm64-metal",
+        "windows-x86_64-cuda13",
+        "linux-x86_64-cuda13"
       ],
       "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-AD-IQ2_XS",
       "weights": [
@@ -17264,7 +17268,9 @@
     {
       "tag": "atomic-v0.1.66-r21",
       "targets": [
-        "macos-arm64-metal"
+        "macos-arm64-metal",
+        "windows-x86_64-cuda13",
+        "linux-x86_64-cuda13"
       ],
       "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-AD-IQ2_XS",
       "weights": [
@@ -17298,7 +17304,9 @@
     {
       "tag": "atomic-v0.1.66-r7",
       "targets": [
-        "macos-arm64-metal"
+        "macos-arm64-metal",
+        "windows-x86_64-cuda13",
+        "linux-x86_64-cuda13"
       ],
       "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-AD-IQ2_XS",
       "weights": [
@@ -17332,7 +17340,9 @@
     {
       "tag": "atomic-v0.1.66-r8",
       "targets": [
-        "macos-arm64-metal"
+        "macos-arm64-metal",
+        "windows-x86_64-cuda13",
+        "linux-x86_64-cuda13"
       ],
       "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-AD-IQ2_XS",
       "weights": [
@@ -17366,7 +17376,9 @@
     {
       "tag": "atomic-v0.1.66-r9",
       "targets": [
-        "macos-arm64-metal"
+        "macos-arm64-metal",
+        "windows-x86_64-cuda13",
+        "linux-x86_64-cuda13"
       ],
       "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-AD-IQ2_XS",
       "weights": [
@@ -17400,7 +17412,9 @@
     {
       "tag": "atomic-v0.1.66-r16",
       "targets": [
-        "macos-arm64-metal"
+        "macos-arm64-metal",
+        "windows-x86_64-cuda13",
+        "linux-x86_64-cuda13"
       ],
       "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-AD-IQ2_XS",
       "weights": [
@@ -17411,6 +17425,380 @@
         {
           "size": 11520258240,
           "sha256": "49b857ad091ade192fedea77effbb613853803ec78cfef2a021d0502106ad089"
+        }
+      ]
+    },
+    {
+      "tag": "atomic-v0.1.66-r24",
+      "targets": [
+        "macos-arm64-metal",
+        "windows-x86_64-cuda13",
+        "linux-x86_64-cuda13"
+      ],
+      "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-AD-IQ3_S",
+      "weights": [
+        {
+          "size": 19568091424,
+          "sha256": "62aff77b4b3e26b23c6e1e50c3e9eb6f185585a4b9d5f2361789377de966d0dc"
+        },
+        {
+          "size": 11520258240,
+          "sha256": "49b857ad091ade192fedea77effbb613853803ec78cfef2a021d0502106ad089"
+        }
+      ]
+    },
+    {
+      "tag": "atomic-v0.1.66-r24",
+      "targets": [
+        "macos-arm64-metal",
+        "windows-x86_64-cuda13",
+        "linux-x86_64-cuda13"
+      ],
+      "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-AD-Q4_K_M",
+      "weights": [
+        {
+          "size": 24496398624,
+          "sha256": "0348b2cef11d8364a3c24da4ff85bcedda56e1d2bf32a8c6920f3045b107eb82"
+        },
+        {
+          "size": 14080315584,
+          "sha256": "4efe6316660dd33f098820555c7f94b5c4d8c895421185b228314be08c8fd651"
+        }
+      ]
+    },
+    {
+      "tag": "atomic-v0.1.66-r23",
+      "targets": [
+        "macos-arm64-metal",
+        "windows-x86_64-cuda13",
+        "linux-x86_64-cuda13"
+      ],
+      "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-AD-IQ3_S",
+      "weights": [
+        {
+          "size": 19568091424,
+          "sha256": "62aff77b4b3e26b23c6e1e50c3e9eb6f185585a4b9d5f2361789377de966d0dc"
+        },
+        {
+          "size": 11520258240,
+          "sha256": "49b857ad091ade192fedea77effbb613853803ec78cfef2a021d0502106ad089"
+        }
+      ]
+    },
+    {
+      "tag": "atomic-v0.1.66-r23",
+      "targets": [
+        "macos-arm64-metal",
+        "windows-x86_64-cuda13",
+        "linux-x86_64-cuda13"
+      ],
+      "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-AD-Q4_K_M",
+      "weights": [
+        {
+          "size": 24496398624,
+          "sha256": "0348b2cef11d8364a3c24da4ff85bcedda56e1d2bf32a8c6920f3045b107eb82"
+        },
+        {
+          "size": 14080315584,
+          "sha256": "4efe6316660dd33f098820555c7f94b5c4d8c895421185b228314be08c8fd651"
+        }
+      ]
+    },
+    {
+      "tag": "atomic-v0.1.66-r21",
+      "targets": [
+        "macos-arm64-metal",
+        "windows-x86_64-cuda13",
+        "linux-x86_64-cuda13"
+      ],
+      "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-AD-IQ3_S",
+      "weights": [
+        {
+          "size": 19568091424,
+          "sha256": "62aff77b4b3e26b23c6e1e50c3e9eb6f185585a4b9d5f2361789377de966d0dc"
+        },
+        {
+          "size": 11520258240,
+          "sha256": "49b857ad091ade192fedea77effbb613853803ec78cfef2a021d0502106ad089"
+        }
+      ]
+    },
+    {
+      "tag": "atomic-v0.1.66-r21",
+      "targets": [
+        "macos-arm64-metal",
+        "windows-x86_64-cuda13",
+        "linux-x86_64-cuda13"
+      ],
+      "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-AD-Q4_K_M",
+      "weights": [
+        {
+          "size": 24496398624,
+          "sha256": "0348b2cef11d8364a3c24da4ff85bcedda56e1d2bf32a8c6920f3045b107eb82"
+        },
+        {
+          "size": 14080315584,
+          "sha256": "4efe6316660dd33f098820555c7f94b5c4d8c895421185b228314be08c8fd651"
+        }
+      ]
+    },
+    {
+      "tag": "atomic-v0.1.66-r16",
+      "targets": [
+        "macos-arm64-metal",
+        "windows-x86_64-cuda13",
+        "linux-x86_64-cuda13"
+      ],
+      "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-AD-IQ3_S",
+      "weights": [
+        {
+          "size": 19568091424,
+          "sha256": "62aff77b4b3e26b23c6e1e50c3e9eb6f185585a4b9d5f2361789377de966d0dc"
+        },
+        {
+          "size": 11520258240,
+          "sha256": "49b857ad091ade192fedea77effbb613853803ec78cfef2a021d0502106ad089"
+        }
+      ]
+    },
+    {
+      "tag": "atomic-v0.1.66-r16",
+      "targets": [
+        "macos-arm64-metal",
+        "windows-x86_64-cuda13",
+        "linux-x86_64-cuda13"
+      ],
+      "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-AD-Q4_K_M",
+      "weights": [
+        {
+          "size": 24496398624,
+          "sha256": "0348b2cef11d8364a3c24da4ff85bcedda56e1d2bf32a8c6920f3045b107eb82"
+        },
+        {
+          "size": 14080315584,
+          "sha256": "4efe6316660dd33f098820555c7f94b5c4d8c895421185b228314be08c8fd651"
+        }
+      ]
+    },
+    {
+      "tag": "atomic-v0.1.66-r10",
+      "targets": [
+        "windows-x86_64-cuda13"
+      ],
+      "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-AD-IQ2_XS",
+      "weights": [
+        {
+          "size": 12709689632,
+          "sha256": "ea8aebb0039f5473b6c36191a45b71465df6c14935201aea24a77a38cac508ba"
+        },
+        {
+          "size": 11520258240,
+          "sha256": "49b857ad091ade192fedea77effbb613853803ec78cfef2a021d0502106ad089"
+        }
+      ]
+    },
+    {
+      "tag": "atomic-v0.1.66-r10",
+      "targets": [
+        "windows-x86_64-cuda13"
+      ],
+      "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-AD-IQ3_S",
+      "weights": [
+        {
+          "size": 19568091424,
+          "sha256": "62aff77b4b3e26b23c6e1e50c3e9eb6f185585a4b9d5f2361789377de966d0dc"
+        },
+        {
+          "size": 11520258240,
+          "sha256": "49b857ad091ade192fedea77effbb613853803ec78cfef2a021d0502106ad089"
+        }
+      ]
+    },
+    {
+      "tag": "atomic-v0.1.66-r10",
+      "targets": [
+        "windows-x86_64-cuda13"
+      ],
+      "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-AD-Q4_K_M",
+      "weights": [
+        {
+          "size": 24496398624,
+          "sha256": "0348b2cef11d8364a3c24da4ff85bcedda56e1d2bf32a8c6920f3045b107eb82"
+        },
+        {
+          "size": 14080315584,
+          "sha256": "4efe6316660dd33f098820555c7f94b5c4d8c895421185b228314be08c8fd651"
+        }
+      ]
+    },
+    {
+      "tag": "atomic-v0.1.66-r9",
+      "targets": [
+        "macos-arm64-metal",
+        "windows-x86_64-cuda13",
+        "linux-x86_64-cuda13"
+      ],
+      "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-AD-IQ3_S",
+      "weights": [
+        {
+          "size": 19568091424,
+          "sha256": "62aff77b4b3e26b23c6e1e50c3e9eb6f185585a4b9d5f2361789377de966d0dc"
+        },
+        {
+          "size": 11520258240,
+          "sha256": "49b857ad091ade192fedea77effbb613853803ec78cfef2a021d0502106ad089"
+        }
+      ]
+    },
+    {
+      "tag": "atomic-v0.1.66-r9",
+      "targets": [
+        "macos-arm64-metal",
+        "windows-x86_64-cuda13",
+        "linux-x86_64-cuda13"
+      ],
+      "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-AD-Q4_K_M",
+      "weights": [
+        {
+          "size": 24496398624,
+          "sha256": "0348b2cef11d8364a3c24da4ff85bcedda56e1d2bf32a8c6920f3045b107eb82"
+        },
+        {
+          "size": 14080315584,
+          "sha256": "4efe6316660dd33f098820555c7f94b5c4d8c895421185b228314be08c8fd651"
+        }
+      ]
+    },
+    {
+      "tag": "atomic-v0.1.66-r8",
+      "targets": [
+        "macos-arm64-metal",
+        "windows-x86_64-cuda13",
+        "linux-x86_64-cuda13"
+      ],
+      "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-AD-IQ3_S",
+      "weights": [
+        {
+          "size": 19568091424,
+          "sha256": "62aff77b4b3e26b23c6e1e50c3e9eb6f185585a4b9d5f2361789377de966d0dc"
+        },
+        {
+          "size": 11520258240,
+          "sha256": "49b857ad091ade192fedea77effbb613853803ec78cfef2a021d0502106ad089"
+        }
+      ]
+    },
+    {
+      "tag": "atomic-v0.1.66-r8",
+      "targets": [
+        "macos-arm64-metal",
+        "windows-x86_64-cuda13",
+        "linux-x86_64-cuda13"
+      ],
+      "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-AD-Q4_K_M",
+      "weights": [
+        {
+          "size": 24496398624,
+          "sha256": "0348b2cef11d8364a3c24da4ff85bcedda56e1d2bf32a8c6920f3045b107eb82"
+        },
+        {
+          "size": 14080315584,
+          "sha256": "4efe6316660dd33f098820555c7f94b5c4d8c895421185b228314be08c8fd651"
+        }
+      ]
+    },
+    {
+      "tag": "atomic-v0.1.66-r7",
+      "targets": [
+        "macos-arm64-metal",
+        "windows-x86_64-cuda13",
+        "linux-x86_64-cuda13"
+      ],
+      "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-AD-IQ3_S",
+      "weights": [
+        {
+          "size": 19568091424,
+          "sha256": "62aff77b4b3e26b23c6e1e50c3e9eb6f185585a4b9d5f2361789377de966d0dc"
+        },
+        {
+          "size": 11520258240,
+          "sha256": "49b857ad091ade192fedea77effbb613853803ec78cfef2a021d0502106ad089"
+        }
+      ]
+    },
+    {
+      "tag": "atomic-v0.1.66-r7",
+      "targets": [
+        "macos-arm64-metal",
+        "windows-x86_64-cuda13",
+        "linux-x86_64-cuda13"
+      ],
+      "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-AD-Q4_K_M",
+      "weights": [
+        {
+          "size": 24496398624,
+          "sha256": "0348b2cef11d8364a3c24da4ff85bcedda56e1d2bf32a8c6920f3045b107eb82"
+        },
+        {
+          "size": 14080315584,
+          "sha256": "4efe6316660dd33f098820555c7f94b5c4d8c895421185b228314be08c8fd651"
+        }
+      ]
+    },
+    {
+      "tag": "atomic-v0.1.66-r5",
+      "targets": [
+        "macos-arm64-metal",
+        "windows-x86_64-cuda13",
+        "linux-x86_64-cuda13"
+      ],
+      "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-AD-IQ2_XS",
+      "weights": [
+        {
+          "size": 12709689632,
+          "sha256": "ea8aebb0039f5473b6c36191a45b71465df6c14935201aea24a77a38cac508ba"
+        },
+        {
+          "size": 11520258240,
+          "sha256": "49b857ad091ade192fedea77effbb613853803ec78cfef2a021d0502106ad089"
+        }
+      ]
+    },
+    {
+      "tag": "atomic-v0.1.66-r5",
+      "targets": [
+        "macos-arm64-metal",
+        "windows-x86_64-cuda13",
+        "linux-x86_64-cuda13"
+      ],
+      "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-AD-IQ3_S",
+      "weights": [
+        {
+          "size": 19568091424,
+          "sha256": "62aff77b4b3e26b23c6e1e50c3e9eb6f185585a4b9d5f2361789377de966d0dc"
+        },
+        {
+          "size": 11520258240,
+          "sha256": "49b857ad091ade192fedea77effbb613853803ec78cfef2a021d0502106ad089"
+        }
+      ]
+    },
+    {
+      "tag": "atomic-v0.1.66-r5",
+      "targets": [
+        "macos-arm64-metal",
+        "windows-x86_64-cuda13",
+        "linux-x86_64-cuda13"
+      ],
+      "model_id": "AtomicChat/Qwen4-35B-A3B-Uncensored-AD-Q4_K_M",
+      "weights": [
+        {
+          "size": 24496398624,
+          "sha256": "0348b2cef11d8364a3c24da4ff85bcedda56e1d2bf32a8c6920f3045b107eb82"
+        },
+        {
+          "size": 14080315584,
+          "sha256": "4efe6316660dd33f098820555c7f94b5c4d8c895421185b228314be08c8fd651"
         }
       ]
     }

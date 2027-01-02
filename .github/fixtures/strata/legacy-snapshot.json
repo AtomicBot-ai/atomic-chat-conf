@@ -6,7 +6,7 @@
     "path": ".github/fixtures/fastflowlm/legacy-model-catalog.ts",
     "sha256": "f8e2df32d4d36db6d33181b8f8b433a465b5ef026156a4becdd92b9242bd73bb"
   },
-  "catalog_without_strata_sha256": "c65d79ecbcab6dc4ef8c2fd17e74efdd31ded88ec4feb59ff97c8bc255ba0f85",
+  "catalog_without_strata_sha256": "49b7d7a4680b9367efee046cb2639eeb853edbb14d5c5e89e2722e5a2295f46f",
   "legacy_files": {
     "models/recommended.json": "c548a1f6afae62037232d01f66e14fac2a12db597fd9967329c2b9d5eeec5b5b",
     "models/audio.json": "c848d21045caa4d520f6ae4a6a5abeea703b8dcc2403790fa818a50ae89ada00",
@@ -37,6 +37,7 @@
     "Refresh Qwen4 llama.cpp downloads independently of installed Atomic Engine releases",
     "Record the qualified Qwen4 MTP-v2 files and revision date for Atomic Engine r4",
     "List both DeepSeek V4.1 Flash 1214 cards after Qwen4 in Windows and Linux Staff Picks",
-    "Describe R2, DSpark and shared MICRO on both DeepSeek 1214 cards"
+    "Describe R2, DSpark and shared MICRO on both DeepSeek 1214 cards",
+    "Use split Qwen4 Uncensored IQ2_XS, IQ3_S and Q4_K_M downloads for atomic-engine"
   ]
 }
