@@ -1,7 +1,7 @@
 {
   "$schema": "./schema.json",
   "schema_version": 1,
-  "updated_at": "2026-12-16T00:00:00Z",
+  "updated_at": "2026-12-26T00:00:00Z",
   "providers": [
     {
       "active": true,
@@ -1479,6 +1479,82 @@
         }
       ],
       "supports_model_listing": true
+    },
+    {
+      "active": true,
+      "api_key": "",
+      "base_url": "https://api.martllm.com/v1",
+      "explore_models_url": "https://martllm.com/models?ref=agent:atomic-chat",
+      "provider": "martllm",
+      "settings": [
+        {
+          "key": "api-key",
+          "title": "API Key",
+          "description": "MartLLM uses API keys for authentication. Visit your [API Keys](https://martllm.com/signup?ref=agent:atomic-chat&next=/dashboard/keys) page to create the API key you'll use in your requests.",
+          "controller_type": "input",
+          "controller_props": {
+            "placeholder": "Insert API Key",
+            "value": "",
+            "type": "password",
+            "input_actions": ["unobscure", "copy"]
+          }
+        },
+        {
+          "key": "base-url",
+          "title": "Base URL",
+          "description": "The base OpenAI-compatible endpoint to use. See the [MartLLM OpenAI SDK guide](https://martllm.com/docs/openai-sdk?ref=agent:atomic-chat) for more information.",
+          "controller_type": "input",
+          "controller_props": {
+            "placeholder": "https://api.martllm.com/v1",
+            "value": "https://api.martllm.com/v1"
+          }
+        }
+      ],
+      "models": [
+        {
+          "id": "deepseek/deepseek-v4.1-flash",
+          "name": "DeepSeek V4.1 Flash",
+          "version": "1.0",
+          "description": "DeepSeek fast general model with reasoning. 1M ctx, vision + tools.",
+          "capabilities": ["completion", "tools", "vision", "reasoning"]
+        },
+        {
+          "id": "deepseek/deepseek-v4-pro",
+          "name": "DeepSeek V4 Pro",
+          "version": "1.0",
+          "description": "DeepSeek flagship for advanced reasoning, coding and long-horizon agents. 1M ctx, tools.",
+          "capabilities": ["completion", "tools", "reasoning"]
+        },
+        {
+          "id": "moonshotai/kimi-k3.1-pro",
+          "name": "Kimi K3.1 Pro",
+          "version": "1.0",
+          "description": "Moonshot AI model for agentic coding and long documents. 1M ctx, vision + tools.",
+          "capabilities": ["completion", "tools", "vision", "reasoning"]
+        },
+        {
+          "id": "z-ai/glm-5.4",
+          "name": "GLM 5.4",
+          "version": "1.0",
+          "description": "Z.ai model for coding and agent work. 1M ctx, vision + tools.",
+          "capabilities": ["completion", "tools", "vision", "reasoning"]
+        },
+        {
+          "id": "qwen/qwen3.6-plus",
+          "name": "Qwen 3.6 Plus",
+          "version": "1.0",
+          "description": "Qwen multimodal model for chat, coding and documents. 1M ctx, vision + tools.",
+          "capabilities": ["completion", "tools", "vision", "reasoning"]
+        },
+        {
+          "id": "google/gemini-3.1-pro-preview",
+          "name": "Gemini 3.1 Pro Preview",
+          "version": "1.0",
+          "description": "Google multimodal reasoning model. 1M ctx, vision + tools.",
+          "capabilities": ["completion", "tools", "vision", "reasoning"]
+        }
+      ],
+      "supports_model_listing": false
     }
   ]
 }
