@@ -1,7 +1,7 @@
 {
   "$schema": "./schema.json",
   "schema_version": 1,
-  "updated_at": "2026-12-16T00:00:00Z",
+  "updated_at": "2026-12-30T00:00:00Z",
   "providers": [
     {
       "active": true,
@@ -1479,6 +1479,75 @@
         }
       ],
       "supports_model_listing": true
+    },
+    {
+      "active": true,
+      "api_key": "",
+      "base_url": "https://api.aiapi.network/v1",
+      "explore_models_url": "https://aiapi.network/models",
+      "provider": "aiapi-network",
+      "settings": [
+        {
+          "key": "api-key",
+          "title": "API Key",
+          "description": "AI API (aiapi.network) uses API keys for authentication. See the [quickstart](https://docs.aiapi.network/quickstart) to create an account and an API key.",
+          "controller_type": "input",
+          "controller_props": {
+            "placeholder": "Insert API Key",
+            "value": "",
+            "type": "password",
+            "input_actions": ["unobscure", "copy"]
+          }
+        },
+        {
+          "key": "base-url",
+          "title": "Base URL",
+          "description": "The base OpenAI-compatible endpoint to use. See the [AI API documentation](https://docs.aiapi.network/api-reference/chat-completions) for more information.",
+          "controller_type": "input",
+          "controller_props": {
+            "placeholder": "https://api.aiapi.network/v1",
+            "value": "https://api.aiapi.network/v1"
+          }
+        }
+      ],
+      "models": [
+        {
+          "id": "deepseek-v4.1-flash",
+          "name": "DeepSeek V4.1 Flash",
+          "version": "1.0",
+          "description": "Text model from DeepSeek. Image input, tool calling and reasoning.",
+          "capabilities": ["completion", "tools", "vision", "reasoning"]
+        },
+        {
+          "id": "gpt-6.2-sol",
+          "name": "GPT-6.2 Sol",
+          "version": "1.0",
+          "description": "Text model from OpenAI. Image input, tool calling and reasoning.",
+          "capabilities": ["completion", "tools", "vision", "reasoning"]
+        },
+        {
+          "id": "claude-sonnet-5.6",
+          "name": "Claude Sonnet 5.6",
+          "version": "1.0",
+          "description": "Text model from Anthropic. Image input, tool calling and reasoning.",
+          "capabilities": ["completion", "tools", "vision", "reasoning"]
+        },
+        {
+          "id": "gemini-3.8-flash",
+          "name": "Gemini 3.8 Flash",
+          "version": "1.0",
+          "description": "Text model from Google. Image input, tool calling and reasoning.",
+          "capabilities": ["completion", "tools", "vision", "reasoning"]
+        },
+        {
+          "id": "glm-5.3-flash",
+          "name": "GLM 5.3 Flash",
+          "version": "1.0",
+          "description": "Text model from Z.ai. Image input, tool calling and reasoning.",
+          "capabilities": ["completion", "tools", "vision", "reasoning"]
+        }
+      ],
+      "supports_model_listing": false
     }
   ]
 }
